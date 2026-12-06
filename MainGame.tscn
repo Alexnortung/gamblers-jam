@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://cwllc1lm7eq60"]
+
+[ext_resource type="Material" uid="uid://cxk3tmjxp6rq8" path="res://materials/mat_floor.tres" id="1_bqqt8"]
+[ext_resource type="Material" uid="uid://ny1h6emsdu5a" path="res://materials/mat_wall.tres" id="2_8qpgq"]
+[ext_resource type="Material" uid="uid://bowjmna54hj06" path="res://materials/mat_maze_wall.tres" id="3_pv6b4"]
+[ext_resource type="Material" uid="uid://djou7kv5i3ks" path="res://materials/mat_ceiling.tres" id="4_8dnxm"]
+[ext_resource type="PackedScene" uid="uid://xcacx7m6lg4v" path="res://Assets/PrototypeModels/ceiling_light_round.glb" id="5_8qpgq"]
+
+[sub_resource type="Environment" id="Environment_bqqt8"]
+background_mode = 1
+background_color = Color(0.02745098, 0.03137255, 0.039215688, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.12156863, 0.14117648, 0.1764706, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 3
+ssao_radius = 5.57
+ssao_intensity = 16.0
+ssao_power = 0.36222628
+ssao_horizon = 0.0
+ssao_sharpness = 0.6
+ssao_ao_channel_affect = 0.44
+ssil_radius = 0.01
+ssil_intensity = 3.94
+ssil_sharpness = 1.0
+glow_enabled = true
+glow_levels/1 = 1.39
+glow_levels/2 = 2.54
+glow_levels/6 = 0.7
+glow_bloom = 0.3
+fog_enabled = true
+fog_light_color = Color(0.078431375, 0.09411765, 0.1254902, 1)
+fog_density = 0.035
+
+[sub_resource type="Animation" id="Animation_bqqt8"]
+length = 14.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PreviewCamera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.5, 3.52, 7, 7.02, 10.5, 10.52, 14),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.65, 18.5), Vector3(0, 1.65, 13.5), Vector3(-2.6, 1.65, 10.5), Vector3(-6, 1.65, 10.5), Vector3(0, 1.7, 6), Vector3(0, 1.7, 1.2), Vector3(-1.2, 1.85, -3.5), Vector3(3.5, 1.85, -4.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PreviewCamera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.5, 3.52, 7, 7.02, 10.5, 10.52, 14),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.25, 0), Vector3(-0.05, 1.57, 0), Vector3(-0.05, 1.25, 0), Vector3(0, 0, 0), Vector3(0, 0.45, 0), Vector3(-0.05, -0.75, 0), Vector3(-0.05, -0.25, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8qpgq"]
+_data = {
+&"camera_slideshow": SubResource("Animation_bqqt8")
+}
+
+[node name="MainGame" type="Node3D" unique_id=1876739504]
+
+[node name="PrototypeModels" type="Node3D" parent="." unique_id=1579249878]
+
+[node name="Sketchfab_Scene" parent="PrototypeModels" unique_id=1665324271 instance=ExtResource("5_8qpgq")]
+transform = Transform3D(1, 0, 0, 0, -0.99998915, 0.004677534, 0, -0.004677534, -0.99998915, -0.11081886, 3.5255623, 16.037256)
+
+[node name="Sketchfab_Scene2" parent="PrototypeModels" unique_id=1361777546 instance=ExtResource("5_8qpgq")]
+transform = Transform3D(1, 0, 0, 0, -0.99998915, 0.004677534, 0, -0.004677534, -0.99998915, -0.11081886, 3.5255623, 4.5921173)
+
+[node name="Sketchfab_Scene4" parent="PrototypeModels" unique_id=283421371 instance=ExtResource("5_8qpgq")]
+transform = Transform3D(1, 0, 0, 0, -0.99998915, 0.004677534, 0, -0.004677534, -0.99998915, 7.0881157, 3.5255623, -9.243678)
+
+[node name="Sketchfab_Scene3" parent="PrototypeModels" unique_id=491681592 instance=ExtResource("5_8qpgq")]
+transform = Transform3D(1, 0, 0, 0, -0.99998915, 0.004677534, 0, -0.004677534, -0.99998915, -5.1363177, 3.5255623, 10.4996805)
+
+[node name="MapGeometry" type="Node3D" parent="." unique_id=1682148819]
+
+[node name="Floor" type="CSGCombiner3D" parent="MapGeometry" unique_id=1685279879]
+material_override = ExtResource("1_bqqt8")
+use_collision = true
+
+[node name="FloorBase" type="CSGBox3D" parent="MapGeometry/Floor" unique_id=2107901290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.25, 1)
+size = Vector3(44, 0.5, 42)
+
+[node name="OuterShell" type="CSGCombiner3D" parent="MapGeometry" unique_id=268161700]
+material_override = ExtResource("2_8qpgq")
+use_collision = true
+
+[node name="HallwayWallWest" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=436394403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.75, 11)
+size = Vector3(0.4, 3.5, 18.4)
+
+[node name="HallwayWallEast" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=1831549445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.75, 11)
+size = Vector3(0.4, 3.5, 18.4)
+
+[node name="HallwayEndSouth" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=805228595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 20.2)
+size = Vector3(4.8, 3.5, 0.4)
+
+[node name="RoomWallNorth" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=1720625480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.75, 6.8)
+size = Vector3(6.4, 3.5, 0.4)
+
+[node name="RoomWallSouth" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=1334423773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.75, 14.2)
+size = Vector3(6.4, 3.5, 0.4)
+
+[node name="RoomWallWest" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=1339590470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 1.75, 10.5)
+size = Vector3(0.4, 3.5, 7.8)
+
+[node name="MazeOuterWestAngle" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=1735668559]
+transform = Transform3D(0.7817058, 0, -0.6236474, 0, 1, 0, 0.6236474, 0, 0.7817058, -11.6, 1.75, -5.5)
+size = Vector3(24.45, 3.5, 0.4)
+
+[node name="MazeOuterWestLip" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=1815490292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 1.75, -15.5)
+size = Vector3(0.4, 3.5, 5.4)
+
+[node name="MazeOuterNorth" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=1022901541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.75, -18)
+size = Vector3(36.4, 3.5, 0.4)
+
+[node name="MazeOuterNotchDrop" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=1354401119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.75, -16.5)
+size = Vector3(0.4, 3.5, 3.4)
+
+[node name="MazeOuterNotchTop" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=592291276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.25, 1.75, -15)
+size = Vector3(2.9, 3.5, 0.4)
+
+[node name="MazeOuterNotchSide" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=1222961886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 1.75, -13.5)
+size = Vector3(0.4, 3.5, 3.4)
+
+[node name="MazeOuterEastAngle" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=516259498]
+transform = Transform3D(0.7377264, 0, 0.67509985, 0, 1, 0, -0.67509985, 0, 0.7377264, 9.85, 1.75, -5)
+size = Vector3(21.14, 3.5, 0.4)
+
+[node name="RoomDoorCutout" type="CSGBox3D" parent="MapGeometry/OuterShell" unique_id=1922126761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.25, 10.5)
+operation = 2
+size = Vector3(1.2, 2.5, 2)
+
+[node name="MazeWalls" type="CSGCombiner3D" parent="MapGeometry" unique_id=1227285485]
+material_override = ExtResource("3_pv6b4")
+use_collision = true
+
+[node name="EntranceBaffleBase" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=1398512403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.75, -0.8)
+size = Vector3(4, 3.5, 0.4)
+
+[node name="EntranceBaffleTick" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=708773761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.75, -1.8)
+size = Vector3(0.4, 3.5, 2.2)
+
+[node name="LeftFlankDiag" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=1631594148]
+transform = Transform3D(0.81376225, 0, -0.5811979, 0, 1, 0, 0.5811979, 0, 0.81376225, -14, 1.75, -9.7)
+size = Vector3(8.6, 3.5, 0.4)
+
+[node name="LeftChevronWest" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=448771435]
+transform = Transform3D(0.83205175, 0, 0.55469805, 0, 1, 0, -0.55469805, 0, 0.83205175, -7, 1.75, -6.5)
+size = Vector3(3.8, 3.5, 0.4)
+
+[node name="LeftChevronEast" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=1624475483]
+transform = Transform3D(0.76824576, 0, -0.640155, 0, 1, 0, 0.640155, 0, 0.76824576, -4, 1.75, -6.25)
+size = Vector3(4.1, 3.5, 0.4)
+
+[node name="MidLeftLVert" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=1331857528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.75, -11.25)
+size = Vector3(0.4, 3.5, 2.7)
+
+[node name="MidLeftLHoriz" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=436803532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 1.75, -10)
+size = Vector3(3.7, 3.5, 0.4)
+
+[node name="UpperLeftLongBar" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=1042474047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.75, -14.5)
+size = Vector3(15, 3.5, 0.4)
+
+[node name="UpperLeftTopDivider" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=781450633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.75, -16.25)
+size = Vector3(0.4, 3.5, 3.7)
+
+[node name="CenterSpine" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=951723094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.75, -8)
+size = Vector3(0.4, 3.5, 5.2)
+
+[node name="CenterRightLVert" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=35882907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.75, -9.5)
+size = Vector3(0.4, 3.5, 4.2)
+
+[node name="CenterRightLHoriz" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=2047783738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, 1.75, -11.5)
+size = Vector3(6.5, 3.5, 0.4)
+
+[node name="UpperRightStub" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=259243889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.75, -14.25)
+size = Vector3(0.4, 3.5, 1.8)
+
+[node name="RightCorridorWall" type="CSGBox3D" parent="MapGeometry/MazeWalls" unique_id=737221347]
+transform = Transform3D(0.24255282, 0, 0.9701382, 0, 1, 0, -0.9701382, 0, 0.24255282, 11.5, 1.75, -10.5)
+size = Vector3(8.4, 3.5, 0.4)
+
+[node name="Ceiling" type="CSGCombiner3D" parent="MapGeometry" unique_id=222667381]
+material_override = ExtResource("4_8dnxm")
+use_collision = true
+
+[node name="CeilingBase" type="CSGBox3D" parent="MapGeometry/Ceiling" unique_id=76253767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.75, 1)
+size = Vector3(44, 0.5, 42)
+
+[node name="Lighting" type="Node3D" parent="." unique_id=1289187396]
+transform = Transform3D(0.99999905, 0.001403013, -4.855304e-05, -0.0014029029, 0.9999966, 0.0021935627, 5.163617e-05, -0.0021934924, 0.9999976, 0, 0, 0)
+
+[node name="HallwayLightSouth" type="OmniLight3D" parent="Lighting" unique_id=771080760]
+transform = Transform3D(0.99999994, -4.445866e-10, -5.700713e-09, 2.414069e-10, 0.99999994, 0, 0, 0, 0.99999994, -0.13170606, 2.7304926, 15.999193)
+light_color = Color(1, 0.8509804, 0.65882355, 1)
+light_energy = 1.6
+omni_range = 10.0
+
+[node name="HallwayLightNorth" type="OmniLight3D" parent="Lighting" unique_id=928672205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 4.5)
+light_color = Color(1, 0.8509804, 0.65882355, 1)
+light_energy = 1.4
+omni_range = 10.0
+
+[node name="SideRoomLight" type="OmniLight3D" parent="Lighting" unique_id=1486228633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.1, 10.5)
+light_color = Color(0.72156864, 0.83137256, 1, 1)
+light_energy = 1.5
+omni_range = 9.0
+
+[node name="MazeLightWest" type="OmniLight3D" parent="Lighting" unique_id=1295578754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.1, -10)
+light_color = Color(1, 0.60784316, 0.47843137, 1)
+light_energy = 1.2
+omni_range = 14.0
+
+[node name="MazeLightEast" type="OmniLight3D" parent="Lighting" unique_id=1850354054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.1, -9)
+light_color = Color(1, 0.60784316, 0.47843137, 1)
+light_energy = 1.2
+omni_range = 14.0
+
+[node name="MazeLightCenter" type="OmniLight3D" parent="Lighting" unique_id=1242195322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.1, -5)
+light_color = Color(0.83137256, 0.84705883, 0.9098039, 1)
+omni_range = 12.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1865963390]
+environment = SubResource("Environment_bqqt8")
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=2052411530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 17)
+current = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=505783274]
+libraries/ = SubResource("AnimationLibrary_8qpgq")
+autoplay = &"camera_slideshow"

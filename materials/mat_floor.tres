@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cxk3tmjxp6rq8"]
+
+[ext_resource type="Texture2D" uid="uid://bhhrvlueoc0bt" path="res://Assets/PrototypeAssets/texture_07.png" id="1_qf8ja"]
+
+[resource]
+albedo_color = Color(0.8047426, 0.80474263, 0.8047426, 1)
+albedo_texture = ExtResource("1_qf8ja")
+roughness = 0.88
+uv1_scale = Vector3(0.385, 0.385, 0.385)
+uv1_triplanar = true
