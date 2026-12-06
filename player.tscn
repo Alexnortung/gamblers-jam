@@ -4,6 +4,8 @@
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2golg"]
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2golg"]
+
 [node name="Player" type="CharacterBody3D" unique_id=626170608]
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
@@ -17,3 +19,7 @@ current = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=672841623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_2golg")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1972980390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_2golg")

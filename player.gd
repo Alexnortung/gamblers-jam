@@ -1,10 +1,12 @@
 extends CharacterBody3D
 
 # How fast the player moves in meters per second.
-@export var SPEED = 1.4 # 1.4 is approximately 5km/h so it should feel pretty natural
+@export var SPEED = 2.5 # 1.4 is approximately 5km/h so it should be pretty natural walking speed. But for testing, lets have it a bit higher
 @export var JUMP_VELOCITY = 4.5
 
-var target_velocity = Vector3.ZERO
+@export var mouse_sensitivity = 0.0005
+
+@onready var pivot: Node3D = $Pivot
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -42,3 +44,15 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		# Left/right turns the whole body
+		rotate_y(-event.screen_relative.x * mouse_sensitivity)
+		# Up/down only tilts the head, which also tilts the camera
+		pivot.rotate_x(-event.screen_relative.y * mouse_sensitivity)
+		pivot.rotation.x = clampf(pivot.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+	elif event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
