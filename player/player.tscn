@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c56xhc1q2bhre"]
 
-[ext_resource type="Script" uid="uid://b3tl3qq8ge5pv" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://b3tl3qq8ge5pv" path="res://player/player.gd" id="1_4flbx"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2golg"]
 

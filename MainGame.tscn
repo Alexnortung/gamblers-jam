@@ -5,7 +5,7 @@
 [ext_resource type="Material" uid="uid://bowjmna54hj06" path="res://materials/mat_maze_wall.tres" id="3_pv6b4"]
 [ext_resource type="Material" uid="uid://djou7kv5i3ks" path="res://materials/mat_ceiling.tres" id="4_8dnxm"]
 [ext_resource type="PackedScene" uid="uid://xcacx7m6lg4v" path="res://Assets/PrototypeModels/ceiling_light_round.glb" id="5_8qpgq"]
-[ext_resource type="PackedScene" uid="uid://c56xhc1q2bhre" path="res://player.tscn" id="6_pv6b4"]
+[ext_resource type="PackedScene" uid="uid://c56xhc1q2bhre" path="res://player/player.tscn" id="6_pv6b4"]
 
 [sub_resource type="Environment" id="Environment_bqqt8"]
 background_mode = 1
