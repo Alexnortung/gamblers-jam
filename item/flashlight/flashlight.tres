@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cpdmkhctfhk4v"]
+
+[ext_resource type="PackedScene" uid="uid://c18unj3fjexh4" path="res://item/flashlight/flashlight.tscn" id="1_626hp"]
+[ext_resource type="Script" uid="uid://dspes5rkqkk47" path="res://item/item_data.gd" id="1_mabv1"]
+
+[resource]
+script = ExtResource("1_mabv1")
+name = "Flashlight"
+scene = ExtResource("1_626hp")
+metadata/_custom_type_script = "uid://dspes5rkqkk47"
