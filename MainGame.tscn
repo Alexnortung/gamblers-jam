@@ -271,3 +271,4 @@ autoplay = &"camera_slideshow"
 
 [node name="Player" parent="." unique_id=626170608 instance=ExtResource("6_pv6b4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.041327596, 17.20194)
+mouse_sensitivity = 0.001
