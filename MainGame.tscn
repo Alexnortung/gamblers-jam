@@ -79,6 +79,9 @@ transform = Transform3D(1, 0, 0, 0, -0.99998915, 0.004677534, 0, -0.004677534, -
 [node name="Sketchfab_Scene4" parent="PrototypeModels" unique_id=283421371 instance=ExtResource("5_8qpgq")]
 transform = Transform3D(1, 0, 0, 0, -0.99998915, 0.004677534, 0, -0.004677534, -0.99998915, 7.0881157, 3.5255623, -9.243678)
 
+[node name="Sketchfab_Scene5" parent="PrototypeModels" unique_id=195773405 instance=ExtResource("5_8qpgq")]
+transform = Transform3D(1, 0, 0, 0, -0.99998915, 0.004677534, 0, -0.004677534, -0.99998915, -1.2402701, 3.5255623, -5.121087)
+
 [node name="Sketchfab_Scene3" parent="PrototypeModels" unique_id=491681592 instance=ExtResource("5_8qpgq")]
 transform = Transform3D(1, 0, 0, 0, -0.99998915, 0.004677534, 0, -0.004677534, -0.99998915, -5.1363177, 3.5255623, 10.4996805)
 
