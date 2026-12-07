@@ -1,0 +1,8 @@
+res://item/flashlight/flashlight.tres::649309ab2e45626bec3abfec1bd06a7c::1796621982::res://.godot/exported/133200997/export-70d1397f1962ecfcc19ea3da0c55cff7-flashlight.res
+res://item/flashlight/flashlight.tscn::d3256cd7b386a4984c12f16ba9467588::1796621982::res://.godot/exported/133200997/export-6df0f442563db34878ccb40005879f8b-flashlight.scn
+res://materials/mat_ceiling.tres::dd50b934c907026222716d8300cad5d1::1796566715::res://.godot/exported/133200997/export-923d4ae115a7e8c618820bc23e180779-mat_ceiling.res
+res://materials/mat_floor.tres::f5d131c6c78788f5a45fed2a9b755b5c::1796566715::res://.godot/exported/133200997/export-46fb4f5dcc062fcf9101f4300f43fbcd-mat_floor.res
+res://materials/mat_maze_wall.tres::b238c945366276d5187b3efd51feb96f::1796566763::res://.godot/exported/133200997/export-dbf203a46db5cf3a3349454fe72aaaa9-mat_maze_wall.res
+res://materials/mat_wall.tres::f45e72440c8f6a8d96b5f5d91481caa5::1796566715::res://.godot/exported/133200997/export-395f31cad58298d4013c1f59756047bd-mat_wall.res
+res://player/player.tscn::8de5abd9fbefc9adf5f168a55a5e8ac6::1796622167::res://.godot/exported/133200997/export-753d15e03e0182f9d550ac833b42bb41-player.scn
+res://MainGame.tscn::2c954455f580be9cd4fe00160bba4dcc::1796622567::res://.godot/exported/133200997/export-2846541c2f452f800a41519ee29a2a98-MainGame.scn
