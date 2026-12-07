@@ -35,7 +35,7 @@ jobs:
 
       # 4. Import project resources
       - name: Import project
-        run: godot --headless --editor --path . --quit
+        run: godot --headless --editor --path . --import
 
       # 5. Export Web build
       - name: Export Web
