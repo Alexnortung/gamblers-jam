@@ -1,0 +1,58 @@
+
+name: Deploy Godot Web Game to itch.io
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Export and Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Install Godot 4.7.2 and export templates
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+          include-templates: true
+
+      # 3. Verify Godot installation
+      - name: Verify Godot
+        run: godot --version
+
+      # 4. Import project resources
+      - name: Import project
+        run: godot --headless --editor --path . --quit
+
+      # 5. Export Web build
+      - name: Export Web
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-release "Web" build/index.html
+
+      # 6. Install Butler
+      - name: Install Butler
+        run: |
+          curl -L https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default -o butler.zip
+          unzip -q butler.zip
+          chmod +x butler
+
+      # 7. Upload to itch.io
+      - name: Deploy to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          ./butler push build "${{ secrets.ITCH_TARGET }}:html5"
