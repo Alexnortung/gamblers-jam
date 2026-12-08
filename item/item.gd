@@ -1,8 +1,16 @@
 # Abstract class for an item. Every item in the game should extend this class
 class_name Item
-extends Node3D
+extends RigidBody3D
 
 var data: ItemData
+
+func _ready():
+	set_default_collision()
+
+func set_default_collision():
+	self.set_collision_layer_value(3, true)
+	self.set_collision_mask_value(1, true)
+	self.set_collision_mask_value(3, true)
 
 # Use the item with the hand that is holding the item
 func use() -> void:

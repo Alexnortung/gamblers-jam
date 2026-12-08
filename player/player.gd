@@ -62,6 +62,9 @@ func equip_item(item: Item, hand: Hand) -> void:
 		item.reparent(hand_slot)
 	else:
 		hand_slot.add_child(item)
+	item.freeze = true
+	item.collision_layer = 0
+	item.collision_mask = 0
 
 func get_hand_item(hand: Hand) -> Item:
 	var slot := get_hand_slot(hand)
@@ -70,7 +73,6 @@ func get_hand_item(hand: Hand) -> Item:
 	return slot.get_child(0) as Item
 
 func use_equipped_item():
-	print_debug("Using eqpuipped item")
 	var left_hand_item := get_hand_item(Hand.Left)
 	var right_hand_item := get_hand_item(Hand.Right)
 	
@@ -81,6 +83,18 @@ func use_equipped_item():
 		left_hand_item.use_other_hand()
 	elif right_hand_item:
 		right_hand_item.use_other_hand()
+
+func drop_item():
+	# If there is an item in right hand drop that, else drop the item in left hand
+	var hand := Hand.Right if get_hand_item(Hand.Right) else Hand.Left
+	var item := get_hand_item(hand)
+	if not item:
+		return
+	item.reparent(get_parent())
+	item.linear_velocity = Vector3.ZERO
+	item.angular_velocity = Vector3.ZERO
+	item.freeze = false
+	item.set_default_collision()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -94,5 +108,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event.is_action_pressed("drop_item"):
+		drop_item()
 	elif event.is_action_pressed("use_item"):
 		use_equipped_item()
