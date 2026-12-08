@@ -32,6 +32,10 @@ movie_writer/movie_file="C:/Games/video_slideshow.ogv"
 
 enabled=PackedStringArray("res://addons/minimize_html_build/plugin.cfg")
 
+[filesystem]
+
+import/blender/enabled=false
+
 [input]
 
 move_right={

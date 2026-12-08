@@ -50,11 +50,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.27938926)
 spot_range = 21.582556
 spot_angle = 26.325792
 
-[node name="FlashlightModel" parent="." unique_id=1018185830 instance=ExtResource("2_5pjnj")]
-transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, -0.5679243, 0)
-
-[node name="Flashlight_Handle" parent="FlashlightModel/Flashlight" parent_id_path=PackedInt32Array(1018185830, 897879241) index="0" unique_id=2104929846]
-transform = Transform3D(1, 0, 0, 0, -0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0.2558687, 0.04455626, 0.043560978)
+[node name="FlashlightModel" parent="." unique_id=1219934978 instance=ExtResource("2_5pjnj")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1784256358]
 libraries/ = SubResource("AnimationLibrary_v2u1n")
@@ -62,5 +58,3 @@ libraries/ = SubResource("AnimationLibrary_v2u1n")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=777249773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0077285767, 0.029785156, -0.059020996)
 shape = SubResource("BoxShape3D_2golg")
-
-[editable path="FlashlightModel"]
