@@ -17,6 +17,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 [node name="Camera3D" type="Camera3D" parent="Pivot" unique_id=1471345316]
 current = true
 
+[node name="LeftHand" type="Marker3D" parent="Pivot/Camera3D" unique_id=1588026740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5282896, -0.30115247, -0.6026753)
+
+[node name="RightHand" type="Marker3D" parent="Pivot/Camera3D" unique_id=442046564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42566377, -0.29286695, -0.59815776)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=672841623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_2golg")

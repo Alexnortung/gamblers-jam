@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://djou7kv5i3ks" path="res://materials/mat_ceiling.tres" id="4_8dnxm"]
 [ext_resource type="PackedScene" uid="uid://xcacx7m6lg4v" path="res://Assets/PrototypeModels/ceiling_light_round.glb" id="5_8qpgq"]
 [ext_resource type="PackedScene" uid="uid://c56xhc1q2bhre" path="res://player/player.tscn" id="6_pv6b4"]
+[ext_resource type="Resource" uid="uid://cpdmkhctfhk4v" path="res://item/flashlight/flashlight.tres" id="7_8dnxm"]
 
 [sub_resource type="Environment" id="Environment_bqqt8"]
 background_mode = 1
@@ -275,6 +276,7 @@ autoplay = &"camera_slideshow"
 [node name="Player" parent="." unique_id=626170608 instance=ExtResource("6_pv6b4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.041327596, 17.20194)
 mouse_sensitivity = 0.001
+left_starting_item = ExtResource("7_8dnxm")
 
 [node name="AmbushSpots" type="Node3D" parent="." unique_id=1711930366]
 
