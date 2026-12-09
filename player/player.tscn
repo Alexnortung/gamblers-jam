@@ -32,7 +32,7 @@ fov = 64.0
 
 [node name="RayCast3D" type="RayCast3D" parent="Pivot/Camera3D" unique_id=1215562574]
 target_position = Vector3(0, 0, -2.2)
-collision_mask = 6
+collision_mask = 14
 
 [node name="LeftHand" type="Marker3D" parent="Pivot/Camera3D" unique_id=1588026740]
 transform = Transform3D(0.8159, 0, 0.0819, -0.0033, 0.8193, 0.0326, -0.0818, -0.0328, 0.8153, -0.36, -0.25, -0.52)

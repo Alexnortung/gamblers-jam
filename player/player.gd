@@ -79,10 +79,18 @@ func _physics_process(delta: float) -> void:
 			dragged_door = null
 		return
 	
-	if ray.is_colliding() and ray.get_collider().is_in_group("door"):
-		interact_text.text = "Drag To Open"
-	elif ray.is_colliding() and ray.get_collider() is Item:
-		interact_text.text = "[Click] Pick up"
+	if ray.is_colliding():
+		var collider := ray.get_collider()
+		if ray.is_colliding() and collider.is_in_group("door"):
+			interact_text.text = "Drag To Open"
+		elif ray.is_colliding() and collider is Item:
+			interact_text.text = "[Click] Pick up"
+		else:
+			var item_receiver := ItemReceiver.find_on(collider)
+			if item_receiver and item_receiver.enabled:
+				interact_text.text = item_receiver.prompt if _find_item_for(item_receiver) else item_receiver.missing_item_prompt
+			else:
+				interact_text.text = ""
 	else:
 		interact_text.text = ""
 
@@ -172,6 +180,13 @@ func pickup_item(item: Item) -> void:
 		equip_item(item, Hand.Right)
 		return
 
+func _find_item_for(receiver: ItemReceiver) -> Item:
+	for hand in [Hand.Right, Hand.Left]:
+		var item := get_hand_item(hand)
+		if receiver.accepts(item):
+			return item
+	return null
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var target := ray.get_collider() if ray.is_colliding() else null
@@ -183,6 +198,12 @@ func _unhandled_input(event: InputEvent) -> void:
 					dragged_door.start_drag()
 			elif target is Item:
 				pickup_item(target)
+			else:
+				var receiver := ItemReceiver.find_on(target)
+				if receiver:
+					var item := _find_item_for(receiver)
+					if item:
+						receiver.receive(item)
 	elif event.is_action_released("interact") and dragged_door:
 		dragged_door.stop_drag()
 		dragged_door = null

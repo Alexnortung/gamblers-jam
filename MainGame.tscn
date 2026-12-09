@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://cijb0jnmb6av0" path="res://Assets/PrototypeModels/basicProps/vintage_living_room_furniture_pack_game-ready_2.png" id="7_qtrx8"]
 [ext_resource type="PackedScene" uid="uid://gb727rvvkl1" path="res://enemies/ghost/ghost.tscn" id="8_ghost"]
 [ext_resource type="NavigationMesh" uid="uid://c8t2qxxtc3jtm" path="res://nav/bunker_nav.tres" id="9_navmesh"]
+[ext_resource type="Script" uid="uid://bwleevg7rddo4" path="res://structures/generator/generator_light.gd" id="11_401ut"]
+[ext_resource type="PackedScene" uid="uid://dy7vhvu3occn1" path="res://structures/generator/generator.tscn" id="14_mi4js"]
+[ext_resource type="PackedScene" uid="uid://b1tw7if3e0ml7" path="res://item/fuel/fuel.tscn" id="15_o3vwv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_svw5v"]
 resource_name = "Material.076"
@@ -559,11 +562,19 @@ light_color = Color(1, 0.8509804, 0.65882355, 1)
 light_energy = 0.68
 omni_range = 5.965
 
+[node name="PoweredLight" type="Node" parent="Lighting/HallwayLightSouth" unique_id=653424289]
+script = ExtResource("11_401ut")
+metadata/_custom_type_script = "uid://bwleevg7rddo4"
+
 [node name="HallwayLightNorth" type="OmniLight3D" parent="Lighting" unique_id=928672205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 4.5)
 light_color = Color(1, 0.8509804, 0.65882355, 1)
 light_energy = 0.775
 omni_range = 4.105
+
+[node name="PoweredLight" type="Node" parent="Lighting/HallwayLightNorth" unique_id=464458020]
+script = ExtResource("11_401ut")
+metadata/_custom_type_script = "uid://bwleevg7rddo4"
 
 [node name="SideRoomLight" type="OmniLight3D" parent="Lighting" unique_id=1486228633]
 transform = Transform3D(0.99999994, -4.445866e-10, -5.700713e-09, 2.414069e-10, 0.99999994, 0, 0, 0, 0.99999994, -6.282402, 2.1644535, 10.498012)
@@ -629,3 +640,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.15, -12)
 [node name="Ghost" parent="." unique_id=1894012070 instance=ExtResource("8_ghost")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9816341, 0.1, -6.4782333)
 ambush_spots_path = NodePath("../AmbushSpots")
+
+[node name="Generator" parent="." unique_id=1531571857 instance=ExtResource("14_mi4js")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5079015, 0.5, 14.472707)
+
+[node name="Fuel" parent="." unique_id=910357002 instance=ExtResource("15_o3vwv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.300653, 0.09999976, 15.951237)
+
+[connection signal="activated" from="Generator" to="Lighting/HallwayLightSouth/PoweredLight" method="power_on"]
+[connection signal="activated" from="Generator" to="Lighting/HallwayLightNorth/PoweredLight" method="_on_generator_activated"]
