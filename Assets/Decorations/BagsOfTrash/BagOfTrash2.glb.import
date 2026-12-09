@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://jve40kwy5gfp"
-path="res://.godot/imported/jerry_can.glb-e45d4aefec87a11aca487497334af9a2.scn"
+uid="uid://dl0d12y78bdpj"
+path="res://.godot/imported/BagOfTrash2.glb-d906b39860186c07260fb0fc8d78121a.scn"
 
 [deps]
 
-source_file="res://Assets/Decorations/Jerry_can/jerry_can.glb"
-dest_files=["res://.godot/imported/jerry_can.glb-e45d4aefec87a11aca487497334af9a2.scn"]
+source_file="res://Assets/Decorations/BagsOfTrash/BagOfTrash2.glb"
+dest_files=["res://.godot/imported/BagOfTrash2.glb-d906b39860186c07260fb0fc8d78121a.scn"]
 
 [params]
 
