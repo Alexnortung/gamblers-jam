@@ -6,9 +6,9 @@ uniform float grain_amount : hint_range(0.0, 0.2) = 0.035;
 
 void fragment() {
 	vec2 uv = UV - vec2(0.5);
-	float dist = length(uv);
-	float vig = smoothstep(0.28, 0.28 + vignette_smoothness, dist) * vignette_intensity;
-	float noise = fract(sin(dot(UV * 1000.0 + vec2(TIME * 37.0, TIME * 19.0), vec2(12.9898, 78.233))) * 43758.5453);
-	float grain = (noise - 0.5) * grain_amount;
+	float vig = smoothstep(0.28, 0.28 + vignette_smoothness, length(uv)) * vignette_intensity;
+	vec2 p = fract(UV * vec2(123.34, 456.21) + vec2(TIME * 13.7, TIME * 7.3));
+	p += dot(p, p + 45.32);
+	float grain = (fract(p.x * p.y) - 0.5) * grain_amount;
 	COLOR = vec4(vec3(max(grain, 0.0)), clamp(vig + abs(grain) * 0.5, 0.0, 0.92));
 }
