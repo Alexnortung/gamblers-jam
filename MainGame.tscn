@@ -574,6 +574,7 @@ omni_range = 4.105
 
 [node name="PoweredLight" type="Node" parent="Lighting/HallwayLightNorth" unique_id=464458020]
 script = ExtResource("11_401ut")
+delay = 1.0
 metadata/_custom_type_script = "uid://bwleevg7rddo4"
 
 [node name="SideRoomLight" type="OmniLight3D" parent="Lighting" unique_id=1486228633]
