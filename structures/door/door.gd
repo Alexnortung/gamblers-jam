@@ -1,3 +1,4 @@
+class_name Door
 extends Node3D
 
 @export var mainDoor : MeshInstance3D
@@ -8,6 +9,8 @@ extends Node3D
 @export var doorMaxTurn: float = -108.0
 @export var dragSensitivity : float = 0.35
 @export var smoothSpeed : float = 10.0
+@export var locked := false
+@export var lock_prompt := ""
 
 var currentAngle : float = 0.0
 var targetAngle : float = 0.0
@@ -42,3 +45,13 @@ func drag(delta_x: float) -> void:
 
 func stop_drag() -> void:
 	isDragging = false
+	
+func unlock():
+	locked = false
+
+static func find_from(node: Node) -> Door:
+	while node:
+		if node is Door:
+			return node
+		node = node.get_parent()
+	return null

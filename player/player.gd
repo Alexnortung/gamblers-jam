@@ -82,7 +82,12 @@ func _physics_process(delta: float) -> void:
 	if ray.is_colliding():
 		var collider := ray.get_collider()
 		if ray.is_colliding() and collider.is_in_group("door"):
-			interact_text.text = "Drag To Open"
+			var door := Door.find_from(collider)
+			if door:
+				if door.locked:
+					interact_text.text = door.lock_prompt
+				else:
+					interact_text.text = "Drag To Open"
 		elif ray.is_colliding() and collider is Item:
 			interact_text.text = "[Click] Pick up"
 		else:
@@ -192,8 +197,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var target := ray.get_collider() if ray.is_colliding() else null
 		if target:
 			if target.is_in_group("door"):
-				var door = ray.get_collider().get_parent().get_parent()
-				if door.has_method("start_drag"):
+				var door = Door.find_from(target)
+				if door.has_method("start_drag") and not door.locked:
 					dragged_door = door
 					dragged_door.start_drag()
 			elif target is Item:
