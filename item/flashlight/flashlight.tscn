@@ -2,6 +2,23 @@
 
 [ext_resource type="Script" uid="uid://di2yic165jmkc" path="res://item/flashlight/flashlight.gd" id="1_7pd5d"]
 [ext_resource type="PackedScene" uid="uid://cafbpld8hua2b" path="res://Assets/Flashlight_Model.glb" id="2_5pjnj"]
+[ext_resource type="Shader" uid="uid://dcc8ld4uufea0" path="res://item/flashlight/beam_cone.gdshader" id="3_beam"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_beam"]
+render_priority = 0
+shader = ExtResource("3_beam")
+shader_parameter/beam_color = Color(1, 0.93, 0.82, 1)
+shader_parameter/beam_strength = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beam"]
+material = SubResource("ShaderMaterial_beam")
+top_radius = 0.05
+bottom_radius = 1.47
+height = 4.5
+radial_segments = 24
+rings = 6
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="Animation" id="Animation_5pjnj"]
 length = 0.001
@@ -17,9 +34,34 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector3(2.3561945, 0, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FlashlightModel:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FlashlightModel:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_i366o"]
 resource_name = "crank"
+length = 5.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -27,10 +69,34 @@ tracks/0/path = NodePath("FlashlightModel/Flashlight/Flashlight_Handle:rotation"
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.9, 1.8, 2.75, 3.7, 4.6, 5.5),
+"transitions": PackedFloat32Array(1.3, 0.85, 1.2, 0.85, 1.2, 0.85, 1),
 "update": 0,
-"values": [Vector3(2.3561945, 0, 0), Vector3(-3.9269907, 0, 0)]
+"values": [Vector3(2.3561945, 0, 0), Vector3(-3.9269907, 0, 0), Vector3(-10.210176, 0, 0), Vector3(-16.49336, 0, 0), Vector3(-22.776546, 0, 0), Vector3(-29.059732, 0, 0), Vector3(-35.34292, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FlashlightModel:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.9, 1.35, 1.8, 2.25, 2.75, 3.2, 3.7, 4.15, 4.6, 5.05, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.06, -0.14, 0.1), Vector3(0.02, -0.11, 0.15), Vector3(0.09, -0.16, 0.06), Vector3(0.02, -0.11, 0.15), Vector3(0.09, -0.16, 0.06), Vector3(0.02, -0.11, 0.15), Vector3(0.09, -0.16, 0.06), Vector3(0.02, -0.11, 0.15), Vector3(0.09, -0.16, 0.06), Vector3(0.02, -0.11, 0.15), Vector3(0.07, -0.12, 0.08), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FlashlightModel:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.9, 1.8, 2.75, 3.7, 4.6, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.045, 0.03, 0.04), Vector3(0.035, 0.015, 0.045), Vector3(0.05, 0.03, 0.035), Vector3(0.035, 0.015, 0.045), Vector3(0.05, 0.03, 0.035), Vector3(0.035, 0.015, 0.045), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_v2u1n"]
@@ -46,9 +112,25 @@ size = Vector3(0.18519592, 0.18457031, 0.44152832)
 script = ExtResource("1_7pd5d")
 
 [node name="LightSource" type="SpotLight3D" parent="." unique_id=999997152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.27938926)
-spot_range = 21.582556
-spot_angle = 26.325792
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
+light_color = Color(1, 0.94, 0.84, 1)
+shadow_enabled = true
+shadow_bias = 0.14
+spot_range = 22.0
+spot_attenuation = 1.2
+spot_angle = 24.0
+
+[node name="SpillLight" type="SpotLight3D" parent="." unique_id=2048112233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.31)
+light_color = Color(0.95, 0.9, 0.82, 1)
+spot_range = 11.0
+spot_attenuation = 1.5
+spot_angle = 52.0
+
+[node name="BeamCone" type="MeshInstance3D" parent="." unique_id=1982334411]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -2.55)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_beam")
 
 [node name="FlashlightModel" parent="." unique_id=1219934978 instance=ExtResource("2_5pjnj")]
 

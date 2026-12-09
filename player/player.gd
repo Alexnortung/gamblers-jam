@@ -8,15 +8,25 @@ enum Hand {
 # How fast the player moves in meters per second.
 @export var SPEED = 2.5 # 1.4 is approximately 5km/h so it should be pretty natural walking speed. But for testing, lets have it a bit higher
 @export var JUMP_VELOCITY = 4.5
-
 @export var mouse_sensitivity = 0.0005
 
 @export var left_starting_item: ItemData = null
 @export var right_starting_item: ItemData = null
 
 @onready var pivot: Node3D = $Pivot
+@onready var camera: Camera3D = $Pivot/Camera3D
 @onready var left_hand_slot = $Pivot/Camera3D/LeftHand
 @onready var right_hand_slot = $Pivot/Camera3D/RightHand
+@onready var ray: RayCast3D = $Pivot/Camera3D/RayCast3D
+@onready var interact_text: Label = $CanvasLayer/Control/InteractText
+
+var dragged_door: Node = null
+var bob_time: float = 0.0
+var mouse_sway: Vector2 = Vector2.ZERO
+var base_pivot_y: float = 0.0
+var base_left_pos: Vector3 = Vector3.ZERO
+var base_right_pos: Vector3 = Vector3.ZERO
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -31,10 +41,45 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-
+	
 	move_and_slide()
 
+	var crank_bob := 0.0
+	var left_item := get_hand_item(Hand.Left)
+	if left_item and left_item.get("is_cranking") and not left_item.get("is_jammed"):
+		crank_bob = sin(Time.get_ticks_msec() * 0.007) * 0.008
+
+	if direction and is_on_floor():
+		bob_time += delta * 8.5
+		pivot.position.y = lerpf(pivot.position.y, base_pivot_y + sin(bob_time) * 0.035 + crank_bob, 10.0 * delta)
+		camera.rotation.z = lerpf(camera.rotation.z, -input_dir.x * 0.018 + crank_bob * 1.4, 8.0 * delta)
+	else:
+		var breath := sin(Time.get_ticks_msec() * 0.0018) * 0.008
+		pivot.position.y = lerpf(pivot.position.y, base_pivot_y + breath + crank_bob, 5.0 * delta)
+		camera.rotation.z = lerpf(camera.rotation.z, crank_bob * 1.4, 8.0 * delta)
+
+	mouse_sway = mouse_sway.lerp(Vector2.ZERO, 10.0 * delta)
+	var hand_bob := sin(bob_time) * 0.012 if direction and is_on_floor() else 0.0
+	var hand_offset := Vector3(mouse_sway.x, mouse_sway.y + hand_bob, 0.0)
+	left_hand_slot.position = left_hand_slot.position.lerp(base_left_pos + hand_offset, 12.0 * delta)
+	right_hand_slot.position = right_hand_slot.position.lerp(base_right_pos + hand_offset, 12.0 * delta)
+	
+	if dragged_door:
+		interact_text.text = ""
+		if global_position.distance_to(dragged_door.global_position) > 3.0:
+			dragged_door.stop_drag()
+			dragged_door = null
+		return
+	
+	if ray.is_colliding() and ray.get_collider().is_in_group("door"):
+		interact_text.text = "Drag To Open"
+	else:
+		interact_text.text = ""
+		
 func _ready() -> void:
+	base_pivot_y = pivot.position.y
+	base_left_pos = left_hand_slot.position
+	base_right_pos = right_hand_slot.position
 	# Capture mouse by default. So that the player doesn't have to click before being able to turn camera
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
@@ -97,14 +142,30 @@ func drop_item():
 	item.set_default_collision()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		# Left/right turns the whole body
-		rotate_y(-event.screen_relative.x * mouse_sensitivity)
-		# Up/down only tilts the head, which also tilts the camera
-		pivot.rotate_x(-event.screen_relative.y * mouse_sensitivity)
-		# Make sure the head can't turn all the way around
-		pivot.rotation.x = clampf(pivot.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+	if event.is_action_pressed("interact") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if ray.is_colliding() and ray.get_collider().is_in_group("door"):
+			var door = ray.get_collider().get_parent().get_parent()
+			if door.has_method("start_drag"):
+				dragged_door = door
+				dragged_door.start_drag()
+	elif event.is_action_released("interact") and dragged_door:
+		dragged_door.stop_drag()
+		dragged_door = null
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if dragged_door:
+			dragged_door.drag(event.screen_relative.x)
+		else:
+			mouse_sway = (mouse_sway + Vector2(-event.screen_relative.x, event.screen_relative.y) * 0.0008).clamp(Vector2(-0.04, -0.04), Vector2(0.04, 0.04))
+			# Left/right turns the whole body
+			rotate_y(-event.screen_relative.x * mouse_sensitivity)
+			# Up/down only tilts the head, which also tilts the camera
+			pivot.rotate_x(-event.screen_relative.y * mouse_sensitivity)
+			# Make sure the head can't turn all the way around
+			pivot.rotation.x = clampf(pivot.rotation.x, deg_to_rad(-89), deg_to_rad(89))
 	elif event.is_action_pressed("ui_cancel"):
+		if dragged_door:
+			dragged_door.stop_drag()
+			dragged_door = null
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

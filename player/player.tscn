@@ -1,10 +1,19 @@
 [gd_scene format=3 uid="uid://c56xhc1q2bhre"]
 
 [ext_resource type="Script" uid="uid://b3tl3qq8ge5pv" path="res://player/player.gd" id="1_4flbx"]
+[ext_resource type="Shader" path="res://player/horror_overlay.gdshader" id="2_horror"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_horror"]
+shader = ExtResource("2_horror")
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2golg"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_2golg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_oul6g"]
+font_size = 34
+outline_size = 9
+outline_color = Color(0.91228896, 0.9122889, 0.91228884, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=626170608]
 slide_on_ceiling = false
@@ -15,10 +24,15 @@ mouse_sensitivity = 0.002
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Pivot" unique_id=1471345316]
+fov = 64.0
 current = true
 
+[node name="RayCast3D" type="RayCast3D" parent="Pivot/Camera3D" unique_id=1215562574]
+target_position = Vector3(0, 0, -2.2)
+collision_mask = 2
+
 [node name="LeftHand" type="Marker3D" parent="Pivot/Camera3D" unique_id=1588026740]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5282896, -0.30115247, -0.6026753)
+transform = Transform3D(0.8159, 0, 0.0819, -0.0033, 0.8193, 0.0326, -0.0818, -0.0328, 0.8153, -0.36, -0.25, -0.52)
 
 [node name="RightHand" type="Marker3D" parent="Pivot/Camera3D" unique_id=442046564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42566377, -0.29286695, -0.59815776)
@@ -30,3 +44,51 @@ shape = SubResource("CylinderShape3D_2golg")
 [node name="Body" type="MeshInstance3D" parent="." unique_id=1972980390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_2golg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1029932450]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=273643299]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="HorrorOverlay" type="ColorRect" parent="CanvasLayer/Control"]
+material = SubResource("ShaderMaterial_horror")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="dot" type="ColorRect" parent="CanvasLayer/Control" unique_id=1106806018]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InteractText" type="Label" parent="CanvasLayer/Control" unique_id=1491630018]
+layout_mode = 0
+anchor_left = 0.7586806
+anchor_top = 0.8287037
+anchor_right = 0.9765625
+anchor_bottom = 0.9583333
+label_settings = SubResource("LabelSettings_oul6g")
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+metadata/_edit_use_anchors_ = true
