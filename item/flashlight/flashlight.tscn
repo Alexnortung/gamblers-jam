@@ -114,16 +114,16 @@ script = ExtResource("1_7pd5d")
 [node name="LightSource" type="SpotLight3D" parent="." unique_id=999997152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
 light_color = Color(1, 0.94, 0.84, 1)
-spot_range = 18.0
-spot_attenuation = 1.4
-spot_angle = 24.0
+spot_range = 9.29008
+spot_attenuation = 0.5
+spot_angle = 18.841211
 
 [node name="SpillLight" type="SpotLight3D" parent="." unique_id=2048112233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.31)
 light_color = Color(0.95, 0.9, 0.82, 1)
-spot_range = 10.0
+spot_range = 6.4305077
 spot_attenuation = 1.5
-spot_angle = 50.0
+spot_angle = 28.053947
 
 [node name="BeamCone" type="MeshInstance3D" parent="." unique_id=1982334411]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -2.1)

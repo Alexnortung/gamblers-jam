@@ -18,7 +18,7 @@ font_size = 34
 outline_size = 9
 outline_color = Color(0.91228896, 0.9122889, 0.91228884, 1)
 
-[node name="Player" type="CharacterBody3D" unique_id=626170608]
+[node name="Player" type="CharacterBody3D" unique_id=626170608 groups=["player"]]
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
 mouse_sensitivity = 0.002

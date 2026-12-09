@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://c56xhc1q2bhre" path="res://player/player.tscn" id="6_pv6b4"]
 [ext_resource type="Resource" uid="uid://cpdmkhctfhk4v" path="res://item/flashlight/flashlight.tres" id="7_8dnxm"]
 [ext_resource type="Texture2D" uid="uid://cijb0jnmb6av0" path="res://Assets/PrototypeModels/basicProps/vintage_living_room_furniture_pack_game-ready_2.png" id="7_qtrx8"]
+[ext_resource type="PackedScene" uid="uid://gb727rvvkl1" path="res://enemies/ghost/ghost.tscn" id="8_ghost"]
+[ext_resource type="NavigationMesh" uid="uid://c8t2qxxtc3jtm" path="res://nav/bunker_nav.tres" id="9_navmesh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_svw5v"]
 resource_name = "Material.076"
@@ -362,7 +364,10 @@ transform = Transform3D(1, 0, 0, 0, -0.99998915, 0.004677534, 0, -0.004677534, -
 [node name="Sketchfab_Scene3" parent="PrototypeModels" unique_id=491681592 instance=ExtResource("5_8qpgq")]
 transform = Transform3D(1, 0, 0, 0, -0.99998915, 0.004677534, 0, -0.004677534, -0.99998915, -5.1363177, 3.5255623, 10.4996805)
 
-[node name="MapGeometry" type="Node3D" parent="." unique_id=1682148819]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1894012050]
+navigation_mesh = ExtResource("9_navmesh")
+
+[node name="MapGeometry" type="Node3D" parent="." unique_id=1682148819 groups=["nav_source"]]
 metadata/_edit_lock_ = true
 
 [node name="Floor" type="CSGCombiner3D" parent="MapGeometry" unique_id=1685279879]
@@ -551,37 +556,38 @@ transform = Transform3D(0.99999905, 0.001403013, -4.855304e-05, -0.0014029029, 0
 [node name="HallwayLightSouth" type="OmniLight3D" parent="Lighting" unique_id=771080760]
 transform = Transform3D(0.99999994, -4.445866e-10, -5.700713e-09, 2.414069e-10, 0.99999994, 0, 0, 0, 0.99999994, -0.13170606, 2.7304926, 15.999193)
 light_color = Color(1, 0.8509804, 0.65882355, 1)
-light_energy = 1.6
-omni_range = 10.0
+light_energy = 0.68
+omni_range = 5.965
 
 [node name="HallwayLightNorth" type="OmniLight3D" parent="Lighting" unique_id=928672205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 4.5)
 light_color = Color(1, 0.8509804, 0.65882355, 1)
-light_energy = 1.4
-omni_range = 10.0
+light_energy = 0.775
+omni_range = 4.105
 
 [node name="SideRoomLight" type="OmniLight3D" parent="Lighting" unique_id=1486228633]
 transform = Transform3D(0.99999994, -4.445866e-10, -5.700713e-09, 2.414069e-10, 0.99999994, 0, 0, 0, 0.99999994, -6.282402, 2.1644535, 10.498012)
 light_color = Color(1, 0.8509804, 0.65882355, 1)
-light_energy = 1.5
-omni_range = 9.0
+light_energy = 0.635
+omni_range = 4.2
 
 [node name="MazeLightWest" type="OmniLight3D" parent="Lighting" unique_id=1295578754]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.1, -10)
-light_color = Color(1, 0.60784316, 0.47843137, 1)
-light_energy = 1.2
-omni_range = 14.0
+transform = Transform3D(0.99999994, -3.2817127e-10, -5.700713e-09, 1.2499157e-10, 0.99999994, 0, 0, 0, 0.99999994, -9.999025, 2.4054136, -10.001524)
+light_color = Color(1, 0.8509804, 0.65882355, 1)
+light_energy = 0.415
+omni_range = 3.49
 
 [node name="MazeLightEast" type="OmniLight3D" parent="Lighting" unique_id=1850354054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.1, -9)
-light_color = Color(1, 0.60784316, 0.47843137, 1)
-light_energy = 1.2
-omni_range = 14.0
+light_color = Color(1, 0.8509804, 0.65882355, 1)
+light_energy = 0.475
+omni_range = 6.74
 
 [node name="MazeLightCenter" type="OmniLight3D" parent="Lighting" unique_id=1242195322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.1, -5)
 light_color = Color(0.83137256, 0.84705883, 0.9098039, 1)
-omni_range = 12.0
+light_energy = 0.22
+omni_range = 3.81
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1865963390]
 environment = SubResource("Environment_bqqt8")
@@ -607,3 +613,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3399134, 0.100731134, -10.
 
 [node name="Marker3D3" type="Marker3D" parent="AmbushSpots" unique_id=518886263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.275269, 0.19012332, 13.081844)
+
+[node name="Marker3D4" type="Marker3D" parent="AmbushSpots" unique_id=1894012060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 3)
+
+[node name="Marker3D5" type="Marker3D" parent="AmbushSpots" unique_id=1894012061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.15, -6.5)
+
+[node name="Marker3D6" type="Marker3D" parent="AmbushSpots" unique_id=1894012062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.15, -13.5)
+
+[node name="Marker3D7" type="Marker3D" parent="AmbushSpots" unique_id=1894012063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.15, -12)
+
+[node name="Ghost" parent="." unique_id=1894012070 instance=ExtResource("8_ghost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9816341, 0.1, -6.4782333)
+ambush_spots_path = NodePath("../AmbushSpots")

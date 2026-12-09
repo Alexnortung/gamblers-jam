@@ -19,6 +19,7 @@ enum Hand {
 @onready var right_hand_slot = $Pivot/Camera3D/RightHand
 @onready var ray: RayCast3D = $Pivot/Camera3D/RayCast3D
 @onready var interact_text: Label = $CanvasLayer/Control/InteractText
+@onready var horror_overlay: ColorRect = $CanvasLayer/Control/HorrorOverlay
 
 var dragged_door: Node = null
 var bob_time: float = 0.0
@@ -26,6 +27,8 @@ var mouse_sway: Vector2 = Vector2.ZERO
 var base_pivot_y: float = 0.0
 var base_left_pos: Vector3 = Vector3.ZERO
 var base_right_pos: Vector3 = Vector3.ZERO
+var ghost: Node = null
+var overlay_mat: ShaderMaterial = null
 
 
 func _physics_process(delta: float) -> void:
@@ -63,6 +66,11 @@ func _physics_process(delta: float) -> void:
 	var hand_offset := Vector3(mouse_sway.x, mouse_sway.y + hand_bob, 0.0)
 	left_hand_slot.position = left_hand_slot.position.lerp(base_left_pos + hand_offset, 12.0 * delta)
 	right_hand_slot.position = right_hand_slot.position.lerp(base_right_pos + hand_offset, 12.0 * delta)
+
+	if overlay_mat:
+		var t := float(ghost.get("interference")) if ghost else 0.0
+		overlay_mat.set_shader_parameter("vignette_intensity", lerpf(0.35, 0.85, t))
+		overlay_mat.set_shader_parameter("grain_amount", lerpf(0.035, 0.11, t))
 	
 	if dragged_door:
 		interact_text.text = ""
@@ -82,6 +90,9 @@ func _ready() -> void:
 	base_pivot_y = pivot.position.y
 	base_left_pos = left_hand_slot.position
 	base_right_pos = right_hand_slot.position
+	ghost = get_tree().get_first_node_in_group("ghost")
+	if horror_overlay:
+		overlay_mat = horror_overlay.material as ShaderMaterial
 	# Capture mouse by default. So that the player doesn't have to click before being able to turn camera
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	

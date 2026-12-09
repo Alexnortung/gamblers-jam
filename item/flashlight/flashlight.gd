@@ -27,9 +27,11 @@ var jam_tween: Tween = null
 var flicker_value: float = 1.0
 var flicker_timer: float = 0.0
 var beam_material: ShaderMaterial = null
+var ghost: Node = null
 
 func _ready() -> void:
 	super()
+	ghost = get_tree().get_first_node_in_group("ghost")
 	if beam_cone and beam_cone.mesh:
 		beam_material = beam_cone.mesh.surface_get_material(0) as ShaderMaterial
 
@@ -77,6 +79,7 @@ func _process(delta: float) -> void:
 
 	var ratio := charge / max_charge
 	var curve := pow(ratio, 0.65)
+	var interference := float(ghost.get("interference")) if ghost else 0.0
 	if is_jammed:
 		flicker_value = 0.3
 	elif is_cranking:
@@ -87,6 +90,11 @@ func _process(delta: float) -> void:
 				flicker_value = randf_range(0.2, 0.9)
 		else:
 			flicker_value = 0.82 + 0.18 * sin(crank_time * TAU * 1.1)
+	elif interference > 0.2:
+		flicker_timer -= delta
+		if flicker_timer <= 0.0:
+			flicker_timer = randf_range(0.03, 0.11)
+			flicker_value = randf_range(0.15, 1.0)
 	elif ratio > 0.0 and ratio < low_charge_threshold:
 		flicker_timer -= delta
 		if flicker_timer <= 0.0:
