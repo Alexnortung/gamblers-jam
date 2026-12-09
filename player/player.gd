@@ -73,9 +73,11 @@ func _physics_process(delta: float) -> void:
 	
 	if ray.is_colliding() and ray.get_collider().is_in_group("door"):
 		interact_text.text = "Drag To Open"
+	elif ray.is_colliding() and ray.get_collider() is Item:
+		interact_text.text = "[Click] Pick up"
 	else:
 		interact_text.text = ""
-		
+
 func _ready() -> void:
 	base_pivot_y = pivot.position.y
 	base_left_pos = left_hand_slot.position
@@ -107,10 +109,16 @@ func equip_item(item: Item, hand: Hand) -> void:
 		item.reparent(hand_slot)
 	else:
 		hand_slot.add_child(item)
+	if item.move_tween:
+		item.move_tween.kill()
 	item.freeze = true
 	item.collision_layer = 0
 	item.collision_mask = 0
+	item.move_tween = item.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC)
+	item.move_tween.tween_property(item, "position", Vector3.ZERO, 0.25)
+	item.move_tween.tween_property(item, "rotation", Vector3.ZERO, 0.25)
 
+# Returns the item that is in the given hand. If there is no item, it returns null
 func get_hand_item(hand: Hand) -> Item:
 	var slot := get_hand_slot(hand)
 	if slot.get_child_count() == 0:
@@ -139,15 +147,31 @@ func drop_item():
 	item.linear_velocity = Vector3.ZERO
 	item.angular_velocity = Vector3.ZERO
 	item.freeze = false
+	if item.move_tween:
+		item.move_tween.kill()
 	item.set_default_collision()
+
+func pickup_item(item: Item) -> void:
+	var left_hand_item = get_hand_item(Hand.Left)
+	if not left_hand_item:
+		equip_item(item, Hand.Left)
+		return
+	var right_hand_item = get_hand_item(Hand.Right)
+	if not right_hand_item:
+		equip_item(item, Hand.Right)
+		return
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		if ray.is_colliding() and ray.get_collider().is_in_group("door"):
-			var door = ray.get_collider().get_parent().get_parent()
-			if door.has_method("start_drag"):
-				dragged_door = door
-				dragged_door.start_drag()
+		var target := ray.get_collider() if ray.is_colliding() else null
+		if target:
+			if target.is_in_group("door"):
+				var door = ray.get_collider().get_parent().get_parent()
+				if door.has_method("start_drag"):
+					dragged_door = door
+					dragged_door.start_drag()
+			elif target is Item:
+				pickup_item(target)
 	elif event.is_action_released("interact") and dragged_door:
 		dragged_door.stop_drag()
 		dragged_door = null

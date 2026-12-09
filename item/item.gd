@@ -3,6 +3,7 @@ class_name Item
 extends RigidBody3D
 
 var data: ItemData
+var move_tween: Tween
 
 func _ready():
 	set_default_collision()

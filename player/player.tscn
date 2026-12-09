@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://c56xhc1q2bhre"]
 
 [ext_resource type="Script" uid="uid://b3tl3qq8ge5pv" path="res://player/player.gd" id="1_4flbx"]
-[ext_resource type="Shader" path="res://player/horror_overlay.gdshader" id="2_horror"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_horror"]
-shader = ExtResource("2_horror")
+[ext_resource type="Shader" uid="uid://sc77ch6k2u2b" path="res://player/horror_overlay.gdshader" id="2_horror"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2golg"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_2golg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_horror"]
+shader = ExtResource("2_horror")
+shader_parameter/vignette_intensity = 0.35
+shader_parameter/vignette_smoothness = 0.55
+shader_parameter/grain_amount = 0.035
 
 [sub_resource type="LabelSettings" id="LabelSettings_oul6g"]
 font_size = 34
@@ -24,12 +27,12 @@ mouse_sensitivity = 0.002
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Pivot" unique_id=1471345316]
-fov = 64.0
 current = true
+fov = 64.0
 
 [node name="RayCast3D" type="RayCast3D" parent="Pivot/Camera3D" unique_id=1215562574]
 target_position = Vector3(0, 0, -2.2)
-collision_mask = 2
+collision_mask = 6
 
 [node name="LeftHand" type="Marker3D" parent="Pivot/Camera3D" unique_id=1588026740]
 transform = Transform3D(0.8159, 0, 0.0819, -0.0033, 0.8193, 0.0326, -0.0818, -0.0328, 0.8153, -0.36, -0.25, -0.52)
@@ -56,7 +59,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="HorrorOverlay" type="ColorRect" parent="CanvasLayer/Control"]
+[node name="HorrorOverlay" type="ColorRect" parent="CanvasLayer/Control" unique_id=113073014]
 material = SubResource("ShaderMaterial_horror")
 layout_mode = 1
 anchors_preset = 15
