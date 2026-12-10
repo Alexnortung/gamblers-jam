@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c30mh6sl83yut"
-path="res://.godot/imported/ceiling_tiles_texture_2.png-d59a38b4c09546c6b4f9fc606e71353f.ctex"
+path.s3tc="res://.godot/imported/ceiling_tiles_texture_2.png-d59a38b4c09546c6b4f9fc606e71353f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "437e93878b79401fce8c8fd36b56075f"
@@ -14,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://materials/ceiling_tiles_texture_2.png"
-dest_files=["res://.godot/imported/ceiling_tiles_texture_2.png-d59a38b4c09546c6b4f9fc606e71353f.ctex"]
+dest_files=["res://.godot/imported/ceiling_tiles_texture_2.png-d59a38b4c09546c6b4f9fc606e71353f.s3tc.ctex"]
 
 [params]
 
