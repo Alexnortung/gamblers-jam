@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2sq2mmw4d7yo"
-path.s3tc="res://.godot/imported/BagOfTrash4_Image_0.png-35db14d7f9a9ee5942ccd0710c4fd1a4.s3tc.ctex"
+uid="uid://cihjs8piwvq0r"
+path.s3tc="res://.godot/imported/Map1_Map_Metal.png-a0211109b2692a3b182a8510acf034cb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "7e1d4ecb7e89a2208862f9bbca6c10ff"
+"md5": "dc4d7b4fd50f992c49de1542201d6b33"
 }
 
 [deps]
 
-source_file="res://Assets/Decorations/BagsOfTrash/BagOfTrash4_Image_0.png"
-dest_files=["res://.godot/imported/BagOfTrash4_Image_0.png-35db14d7f9a9ee5942ccd0710c4fd1a4.s3tc.ctex"]
+source_file="res://Assets/TextureImages/Map1_Map_Metal.png"
+dest_files=["res://.godot/imported/Map1_Map_Metal.png-a0211109b2692a3b182a8510acf034cb.s3tc.ctex"]
 
 [params]
 

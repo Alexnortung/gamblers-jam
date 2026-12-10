@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dl0d12y78bdpj"
-path="res://.godot/imported/BagOfTrash2.glb-d906b39860186c07260fb0fc8d78121a.scn"
+uid="uid://big02biigs2e5"
+path="res://.godot/imported/PlayerHands.glb-81cf8f185bccde47062404ddccf7fbc7.scn"
 
 [deps]
 
-source_file="res://Assets/Decorations/BagsOfTrash/BagOfTrash2.glb"
-dest_files=["res://.godot/imported/BagOfTrash2.glb-d906b39860186c07260fb0fc8d78121a.scn"]
+source_file="res://Assets/PlayerHands.glb"
+dest_files=["res://.godot/imported/PlayerHands.glb-81cf8f185bccde47062404ddccf7fbc7.scn"]
 
 [params]
 

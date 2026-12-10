@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cihjs8piwvq0r"
-path.s3tc="res://.godot/imported/Map1_Map_Metal.png-cf52e00802aed00d189afcceb5d11b3c.s3tc.ctex"
+uid="uid://j08pqpk52xq7"
+path.s3tc="res://.godot/imported/FilingCabinet1_FilingCabinet1Texture.png-8b31f1d1ff162dab84f1249aaeb12421.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "dc4d7b4fd50f992c49de1542201d6b33"
+"md5": "709111591ee5872eb6508950bbaf5910"
 }
 
 [deps]
 
-source_file="res://Assets/Map1_Map_Metal.png"
-dest_files=["res://.godot/imported/Map1_Map_Metal.png-cf52e00802aed00d189afcceb5d11b3c.s3tc.ctex"]
+source_file="res://Assets/TextureImages/FilingCabinet1_FilingCabinet1Texture.png"
+dest_files=["res://.godot/imported/FilingCabinet1_FilingCabinet1Texture.png-8b31f1d1ff162dab84f1249aaeb12421.s3tc.ctex"]
 
 [params]
 
