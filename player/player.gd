@@ -198,7 +198,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if target:
 			if target.is_in_group("door"):
 				var door = Door.find_from(target)
-				if door.has_method("start_drag") and not door.locked:
+				if door and door.has_method("start_drag") and not door.locked:
 					dragged_door = door
 					dragged_door.start_drag()
 			elif target is Item:
