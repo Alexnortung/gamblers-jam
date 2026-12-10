@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://mcirj1uxwdu6"
+uid="uid://cuvl047owdf8v"
 path="res://.godot/imported/cookboard.glb-ff90bb1226c5a042f3ef08f656c7ea54.scn"
 
 [deps]
@@ -19,7 +19,7 @@ nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
-nodes/root_scale=0.5
+nodes/root_scale=1.0199999999999998
 nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true

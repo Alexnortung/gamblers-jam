@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dy7vhvu3occn1"]
+
+[ext_resource type="Script" uid="uid://bophppeetkngc" path="res://structures/generator/generator.gd" id="1_kt84u"]
+[ext_resource type="Script" uid="uid://b2t30a7ftkq5c" path="res://item/item_receiver.gd" id="1_l4aaj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2golg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2golg"]
+
+[node name="Generator" type="StaticBody3D" unique_id=1531571857]
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("1_kt84u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=828290898]
+shape = SubResource("BoxShape3D_2golg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=136787185]
+mesh = SubResource("BoxMesh_2golg")
+
+[node name="ItemReceiver" type="Node" parent="." unique_id=1530129254]
+script = ExtResource("1_l4aaj")
+accepted_group = &"fuel"
+prompt = "[Click] Use fuel"
+missing_item_prompt = "Needs fuel"
+metadata/_custom_type_script = "uid://b2t30a7ftkq5c"
