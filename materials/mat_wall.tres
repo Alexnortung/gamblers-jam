@@ -1,10 +1,14 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://ny1h6emsdu5a"]
 
-[ext_resource type="Texture2D" uid="uid://bhhrvlueoc0bt" path="res://Assets/PrototypeAssets/texture_07.png" id="1_6867n"]
+[ext_resource type="Texture2D" uid="uid://dhmritpwuyagc" path="res://materials/plaster_wall/plastered_wall_diff_1k.jpg" id="1_6867n"]
+[ext_resource type="Texture2D" uid="uid://vm730dim56qr" path="res://materials/plaster_wall/plastered_wall_rough_1k.jpg" id="2_brg0u"]
+[ext_resource type="Texture2D" uid="uid://cbj7alitfmibf" path="res://materials/plaster_wall/plastered_wall_nor_gl_1k.jpg" id="2_scmcf"]
 
 [resource]
 albedo_texture = ExtResource("1_6867n")
-roughness = 0.85
+roughness_texture = ExtResource("2_brg0u")
+normal_enabled = true
+normal_texture = ExtResource("2_scmcf")
 uv1_scale = Vector3(0.56, 0.56, 0.56)
 uv1_triplanar = true
 uv2_triplanar_sharpness = 6.9644

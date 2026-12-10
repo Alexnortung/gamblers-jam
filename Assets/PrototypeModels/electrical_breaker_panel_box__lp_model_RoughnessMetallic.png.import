@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfyrw55e7vo4y"
-path.s3tc="res://.godot/imported/ceiling_light_round_1.png-03c36f5be006434cf4e0496682669287.s3tc.ctex"
+uid="uid://df62la1pupglu"
+path.s3tc="res://.godot/imported/electrical_breaker_panel_box__lp_model_RoughnessMetallic.png-2aec7f3129b1e5f8d6587fa92dfeb1f0.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "682b281661efcccc2d987ad168820890"
+"md5": "4357dc8255500b10201f541616656a89"
 }
 
 [deps]
 
-source_file="res://Assets/PrototypeModels/ceiling_light_round_1.png"
-dest_files=["res://.godot/imported/ceiling_light_round_1.png-03c36f5be006434cf4e0496682669287.s3tc.ctex"]
+source_file="res://Assets/PrototypeModels/electrical_breaker_panel_box__lp_model_RoughnessMetallic.png"
+dest_files=["res://.godot/imported/electrical_breaker_panel_box__lp_model_RoughnessMetallic.png-2aec7f3129b1e5f8d6587fa92dfeb1f0.s3tc.ctex"]
 
 [params]
 
@@ -40,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=0

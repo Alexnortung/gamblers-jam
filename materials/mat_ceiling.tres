@@ -1,8 +1,12 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://djou7kv5i3ks"]
 
-[ext_resource type="Texture2D" uid="uid://bhhrvlueoc0bt" path="res://Assets/PrototypeAssets/texture_07.png" id="1_3m3rj"]
+[ext_resource type="Texture2D" uid="uid://c5bs2sdjde4o1" path="res://materials/ceiling_tiles_texture_0.jpg" id="1_3m3rj"]
+[ext_resource type="Texture2D" uid="uid://c30mh6sl83yut" path="res://materials/ceiling_tiles_texture_2.png" id="2_7xvnb"]
 
 [resource]
 albedo_texture = ExtResource("1_3m3rj")
-uv1_scale = Vector3(0.55, 0.55, 0.55)
+normal_enabled = true
+normal_texture = ExtResource("2_7xvnb")
+uv1_scale = Vector3(0.875, 0.875, 0.875)
+uv1_offset = Vector3(0.095, 0.185, -0.175)
 uv1_triplanar = true
