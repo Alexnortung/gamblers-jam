@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dpropbrkr0001"]
+
+[ext_resource type="Material" path="res://materials/props/mat_dark_metal.tres" id="1_metal"]
+[ext_resource type="Material" path="res://materials/props/mat_rust_pipe.tres" id="2_pipe"]
+[ext_resource type="Material" path="res://materials/props/mat_led_red.tres" id="3_led"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+material = ExtResource("1_metal")
+size = Vector3(0.5, 0.68, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = ExtResource("2_pipe")
+size = Vector3(0.44, 0.6, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_conduit"]
+material = ExtResource("2_pipe")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 1.8
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_led"]
+material = ExtResource("3_led")
+size = Vector3(0.035, 0.035, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_box"]
+size = Vector3(0.52, 0.7, 0.18)
+
+[node name="BreakerBox" type="StaticBody3D"]
+
+[node name="Cabinet" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_box")
+
+[node name="PanelDoor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.085)
+mesh = SubResource("BoxMesh_door")
+
+[node name="Conduit" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("CylinderMesh_conduit")
+
+[node name="StatusLED" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.22, 0.098)
+mesh = SubResource("BoxMesh_led")
+
+[node name="WarningText" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.1, 0.102)
+modulate = Color(0.85, 0.65, 0.2, 1)
+text = "POWER"
+font_size = 18
+outline_size = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_box")

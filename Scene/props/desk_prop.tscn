@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dpropdesk0001"]
+
+[ext_resource type="PackedScene" path="res://Assets/Decorations/Desk1.glb" id="1_desk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_desk"]
+size = Vector3(1.22, 1.14, 0.85)
+
+[node name="DeskProp" type="StaticBody3D"]
+
+[node name="DeskMesh" parent="." instance=ExtResource("1_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, -0.574)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
+shape = SubResource("BoxShape3D_desk")
