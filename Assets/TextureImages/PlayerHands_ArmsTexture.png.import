@@ -2,34 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:Assets/TextureImages/PlayerHands_ArmsTexture.png.import
-uid="uid://cy3605cksqqwq"
+uid="uid://dblmiqo1cfoy4"
 path.s3tc="res://.godot/imported/PlayerHands_ArmsTexture.png-60ceb13a3fd950beeb47dfcfb3ce439a.s3tc.ctex"
-========
-uid="uid://bx3fit6hw8exi"
-path.s3tc="res://.godot/imported/cookboard_Image_0.png-4277992af88df39af186dd2e001bc4d8.s3tc.ctex"
->>>>>>>> 7589011c5e25926cf4c8d431ffb39182ab6cd7e3:Assets/PrototypeModels/cookboard_Image_0.png.import
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-<<<<<<<< HEAD:Assets/TextureImages/PlayerHands_ArmsTexture.png.import
 "md5": "2aaa9c63f7e59bc8f09b9ecba841ece0"
-========
-"md5": "f3016f43181083898ca96b4d9edc2327"
->>>>>>>> 7589011c5e25926cf4c8d431ffb39182ab6cd7e3:Assets/PrototypeModels/cookboard_Image_0.png.import
 }
 
 [deps]
 
-<<<<<<<< HEAD:Assets/TextureImages/PlayerHands_ArmsTexture.png.import
 source_file="res://Assets/TextureImages/PlayerHands_ArmsTexture.png"
 dest_files=["res://.godot/imported/PlayerHands_ArmsTexture.png-60ceb13a3fd950beeb47dfcfb3ce439a.s3tc.ctex"]
-========
-source_file="res://Assets/PrototypeModels/cookboard_Image_0.png"
-dest_files=["res://.godot/imported/cookboard_Image_0.png-4277992af88df39af186dd2e001bc4d8.s3tc.ctex"]
->>>>>>>> 7589011c5e25926cf4c8d431ffb39182ab6cd7e3:Assets/PrototypeModels/cookboard_Image_0.png.import
 
 [params]
 

@@ -2,33 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:Assets/TextureImages/Map1_Map_Metal.png.import
-uid="uid://cihjs8piwvq0r"
+uid="uid://qyow3bwcfubi"
 path.s3tc="res://.godot/imported/Map1_Map_Metal.png-a0211109b2692a3b182a8510acf034cb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "dc4d7b4fd50f992c49de1542201d6b33"
-========
-uid="uid://dm2sl1r6vtlh2"
-path.s3tc="res://.godot/imported/base-white-tile_albedo.png-ccb6bb71c5b8d6bc90069873e77c7633.s3tc.ctex"
-metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
->>>>>>>> 7589011c5e25926cf4c8d431ffb39182ab6cd7e3:materials/floor/base-white-tile-bl/base-white-tile_albedo.png.import
-}
 
 [deps]
 
-<<<<<<<< HEAD:Assets/TextureImages/Map1_Map_Metal.png.import
 source_file="res://Assets/TextureImages/Map1_Map_Metal.png"
 dest_files=["res://.godot/imported/Map1_Map_Metal.png-a0211109b2692a3b182a8510acf034cb.s3tc.ctex"]
-========
-source_file="res://materials/floor/base-white-tile-bl/base-white-tile_albedo.png"
-dest_files=["res://.godot/imported/base-white-tile_albedo.png-ccb6bb71c5b8d6bc90069873e77c7633.s3tc.ctex"]
->>>>>>>> 7589011c5e25926cf4c8d431ffb39182ab6cd7e3:materials/floor/base-white-tile-bl/base-white-tile_albedo.png.import
 
 [params]
 

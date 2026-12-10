@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4ml3x6ypx4ek"
-path.s3tc="res://.godot/imported/paintings_Image_3.png-138a181e889dd1ef498b17825be22d6d.s3tc.ctex"
+uid="uid://dujxgolwt5lfr"
+path.s3tc="res://.godot/imported/paintings_Image_1.png-52295f20eb8ae51be1d8c133045f54ee.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "54ccaae518c0c137986646567d69323d"
+"md5": "6d37a500067101ecfed09ab8bbbccf47"
 }
 
 [deps]
 
-source_file="res://Assets/paintings_Image_3.png"
-dest_files=["res://.godot/imported/paintings_Image_3.png-138a181e889dd1ef498b17825be22d6d.s3tc.ctex"]
+source_file="res://Assets/TextureImages/paintings_Image_1.png"
+dest_files=["res://.godot/imported/paintings_Image_1.png-52295f20eb8ae51be1d8c133045f54ee.s3tc.ctex"]
 
 [params]
 
@@ -29,8 +29,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=0
-roughness/src_normal=""
+roughness/mode=8
+roughness/src_normal="res://Assets/Decorations/paintings_Image_2.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2
@@ -40,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=0
 detect_3d/compress_to=0

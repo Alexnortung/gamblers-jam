@@ -3,23 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-<<<<<<<< HEAD:Assets/PlayerHands.glb.import
-uid="uid://big02biigs2e5"
+uid="uid://bhsotwow3as7k"
 path="res://.godot/imported/PlayerHands.glb-81cf8f185bccde47062404ddccf7fbc7.scn"
 
 [deps]
 
 source_file="res://Assets/PlayerHands.glb"
 dest_files=["res://.godot/imported/PlayerHands.glb-81cf8f185bccde47062404ddccf7fbc7.scn"]
-========
-uid="uid://cuvl047owdf8v"
-path="res://.godot/imported/cookboard.glb-ff90bb1226c5a042f3ef08f656c7ea54.scn"
-
-[deps]
-
-source_file="res://Assets/PrototypeModels/cookboard.glb"
-dest_files=["res://.godot/imported/cookboard.glb-ff90bb1226c5a042f3ef08f656c7ea54.scn"]
->>>>>>>> 7589011c5e25926cf4c8d431ffb39182ab6cd7e3:Assets/PrototypeModels/cookboard.glb.import
 
 [params]
 
@@ -29,11 +19,7 @@ nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
-<<<<<<<< HEAD:Assets/PlayerHands.glb.import
 nodes/root_scale=1.0
-========
-nodes/root_scale=1.0199999999999998
->>>>>>>> 7589011c5e25926cf4c8d431ffb39182ab6cd7e3:Assets/PrototypeModels/cookboard.glb.import
 nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
@@ -56,4 +42,4 @@ materials/extract_path=""
 _subresources={}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
-gltf/texture_map_mode=1
+gltf/texture_map_mode=0

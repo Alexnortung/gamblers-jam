@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d06bdo30wghi0"
-path="res://.godot/imported/paintings.glb-f75036474f73f0927be72a165c6a1bbb.scn"
+path="res://.godot/imported/paintings.glb-e4b51010d09ba407b4ead608afdf8a40.scn"
 
 [deps]
 
-source_file="res://Assets/paintings.glb"
-dest_files=["res://.godot/imported/paintings.glb-f75036474f73f0927be72a165c6a1bbb.scn"]
+source_file="res://Assets/Decorations/paintings.glb"
+dest_files=["res://.godot/imported/paintings.glb-e4b51010d09ba407b4ead608afdf8a40.scn"]
 
 [params]
 

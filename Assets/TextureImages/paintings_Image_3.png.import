@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xtk7osi8hsqj"
-path.s3tc="res://.godot/imported/paintings_Image_0.png-544f69fddf2149842316c0275aebbca8.s3tc.ctex"
+uid="uid://dachb2fiaewl2"
+path.s3tc="res://.godot/imported/paintings_Image_3.png-a86739c82902b770a6f617fe3c8afc43.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "25a214d0444f1fb7bd357b53ad0ce045"
+"md5": "54ccaae518c0c137986646567d69323d"
 }
 
 [deps]
 
-source_file="res://Assets/paintings_Image_0.png"
-dest_files=["res://.godot/imported/paintings_Image_0.png-544f69fddf2149842316c0275aebbca8.s3tc.ctex"]
+source_file="res://Assets/TextureImages/paintings_Image_3.png"
+dest_files=["res://.godot/imported/paintings_Image_3.png-a86739c82902b770a6f617fe3c8afc43.s3tc.ctex"]
 
 [params]
 
@@ -40,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=0
 detect_3d/compress_to=0
