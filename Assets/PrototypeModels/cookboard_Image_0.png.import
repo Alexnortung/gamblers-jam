@@ -2,20 +2,34 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<<< HEAD:Assets/PrototypeModels/cookboard_Image_0.png.import
 uid="uid://bx3fit6hw8exi"
 path.s3tc="res://.godot/imported/cookboard_Image_0.png-4277992af88df39af186dd2e001bc4d8.s3tc.ctex"
+========
+uid="uid://lxwqqgkk8b2k"
+path.s3tc="res://.godot/imported/cookboard_Image_1.png-767b707a3c79491be1c86a156eca31cc.s3tc.ctex"
+>>>>>>>> 7589011c5e25926cf4c8d431ffb39182ab6cd7e3:Assets/PrototypeModels/cookboard_Image_1.png.import
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
+<<<<<<<< HEAD:Assets/PrototypeModels/cookboard_Image_0.png.import
 "md5": "f3016f43181083898ca96b4d9edc2327"
+========
+"md5": "172e34a6358b83f16b1d2a1d4f6b5feb"
+>>>>>>>> 7589011c5e25926cf4c8d431ffb39182ab6cd7e3:Assets/PrototypeModels/cookboard_Image_1.png.import
 }
 
 [deps]
 
+<<<<<<<< HEAD:Assets/PrototypeModels/cookboard_Image_0.png.import
 source_file="res://Assets/PrototypeModels/cookboard_Image_0.png"
 dest_files=["res://.godot/imported/cookboard_Image_0.png-4277992af88df39af186dd2e001bc4d8.s3tc.ctex"]
+========
+source_file="res://Assets/PrototypeModels/cookboard_Image_1.png"
+dest_files=["res://.godot/imported/cookboard_Image_1.png-767b707a3c79491be1c86a156eca31cc.s3tc.ctex"]
+>>>>>>>> 7589011c5e25926cf4c8d431ffb39182ab6cd7e3:Assets/PrototypeModels/cookboard_Image_1.png.import
 
 [params]
 
