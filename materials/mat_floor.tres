@@ -1,10 +1,14 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cxk3tmjxp6rq8"]
 
-[ext_resource type="Texture2D" uid="uid://bhhrvlueoc0bt" path="res://Assets/PrototypeAssets/texture_07.png" id="1_qf8ja"]
+[ext_resource type="Texture2D" uid="uid://dm2sl1r6vtlh2" path="res://materials/floor/base-white-tile-bl/base-white-tile_albedo.png" id="1_wyxa7"]
+[ext_resource type="Texture2D" uid="uid://chp1id1x01ql6" path="res://materials/floor/base-white-tile-bl/base-white-tile_normal-ogl.png" id="2_l7o41"]
+[ext_resource type="Texture2D" uid="uid://8raob2mkhioq" path="res://materials/floor/base-white-tile-bl/base-white-tile_roughness.png" id="3_s7buh"]
 
 [resource]
-albedo_color = Color(0.8047426, 0.80474263, 0.8047426, 1)
-albedo_texture = ExtResource("1_qf8ja")
-roughness = 0.88
-uv1_scale = Vector3(0.385, 0.385, 0.385)
+albedo_texture = ExtResource("1_wyxa7")
+roughness = 0.75
+roughness_texture = ExtResource("3_s7buh")
+normal_enabled = true
+normal_texture = ExtResource("2_l7o41")
+uv1_scale = Vector3(0.105, 0.105, 0.105)
 uv1_triplanar = true

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dqieyed7tmpk4"]
+
+[ext_resource type="PackedScene" uid="uid://cdhpmi3nw4xle" path="res://Assets/PrototypeModels/lightCelling3dModel-Blender.glb" id="1_wsr0y"]
+
+[node name="Light3DModel" type="Node3D" unique_id=242908240]
+
+[node name="lightCelling3dModel-Blender" parent="." unique_id=1371613373 instance=ExtResource("1_wsr0y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5079564, 0, 1.5204953)

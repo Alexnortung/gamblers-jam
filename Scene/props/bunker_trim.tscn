@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://dproptrim0001"]
+
+[ext_resource type="Material" path="res://materials/props/mat_dark_metal.tres" id="1_metal"]
+[ext_resource type="Material" path="res://materials/props/mat_rust_pipe.tres" id="2_pipe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_base_east"]
+material = ExtResource("1_metal")
+size = Vector3(0.03, 0.12, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_base_ws"]
+material = ExtResource("1_metal")
+size = Vector3(0.03, 0.12, 8.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_base_wn"]
+material = ExtResource("1_metal")
+size = Vector3(0.03, 0.12, 7.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_base_s"]
+material = ExtResource("1_metal")
+size = Vector3(4, 0.12, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pilaster"]
+material = ExtResource("1_metal")
+size = Vector3(0.14, 3.5, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_base_rns"]
+material = ExtResource("1_metal")
+size = Vector3(6, 0.12, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_base_rw"]
+material = ExtResource("1_metal")
+size = Vector3(0.03, 0.12, 7)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hall_pipe"]
+material = ExtResource("2_pipe")
+top_radius = 0.032
+bottom_radius = 0.032
+height = 18.0
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_room_pipe"]
+material = ExtResource("2_pipe")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 6.0
+radial_segments = 10
+
+[node name="BunkerTrim" type="Node3D" unique_id=1212024016]
+
+[node name="BaseboardEast" type="MeshInstance3D" parent="." unique_id=1146034533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.985, 0.06, 11)
+mesh = SubResource("BoxMesh_base_east")
+
+[node name="BaseboardWestSouth" type="MeshInstance3D" parent="." unique_id=2044241145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.985, 0.06, 15.65)
+mesh = SubResource("BoxMesh_base_ws")
+
+[node name="BaseboardWestNorth" type="MeshInstance3D" parent="." unique_id=2028761621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.985, 0.06, 5.85)
+mesh = SubResource("BoxMesh_base_wn")
+
+[node name="BaseboardSouth" type="MeshInstance3D" parent="." unique_id=63596892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 19.985)
+mesh = SubResource("BoxMesh_base_s")
+
+[node name="MouthPilasterWest" type="MeshInstance3D" parent="." unique_id=1245797105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.94, 1.75, 2)
+mesh = SubResource("BoxMesh_pilaster")
+
+[node name="MouthPilasterEast" type="MeshInstance3D" parent="." unique_id=892218295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.94, 1.75, 2)
+mesh = SubResource("BoxMesh_pilaster")
+
+[node name="BaseboardRoomNorth" type="MeshInstance3D" parent="." unique_id=320876392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.06, 7.015)
+mesh = SubResource("BoxMesh_base_rns")
+
+[node name="BaseboardRoomSouth" type="MeshInstance3D" parent="." unique_id=1529859458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.06, 13.985)
+mesh = SubResource("BoxMesh_base_rns")
+
+[node name="BaseboardRoomWest" type="MeshInstance3D" parent="." unique_id=233515245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.985, 0.06, 10.5)
+mesh = SubResource("BoxMesh_base_rw")
+
+[node name="PipeHallwayEast" type="MeshInstance3D" parent="." unique_id=1511629268]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.9337447, 3.458325, 11)
+mesh = SubResource("CylinderMesh_hall_pipe")
+
+[node name="PipeHallwayWest" type="MeshInstance3D" parent="." unique_id=143506461]
+transform = Transform3D(1.0000001, 0, 0, 0, -4.3711392e-08, -1, 0, 1.0000001, -4.371139e-08, -2.0032318, 3.4627123, 11)
+mesh = SubResource("CylinderMesh_hall_pipe")
+
+[node name="PipeRoomCross" type="MeshInstance3D" parent="." unique_id=1671550660]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -5, 3.38, 10.5)
+mesh = SubResource("CylinderMesh_room_pipe")

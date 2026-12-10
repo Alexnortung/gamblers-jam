@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dpropsign0001"]
+
+[ext_resource type="Material" path="res://materials/props/mat_sign_plate.tres" id="1_plate"]
+[ext_resource type="Material" path="res://materials/props/mat_dark_metal.tres" id="2_frame"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+material = ExtResource("2_frame")
+size = Vector3(0.74, 0.3, 0.015)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plate"]
+material = ExtResource("1_plate")
+size = Vector3(0.68, 0.24, 0.022)
+
+[node name="WallSign" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_frame")
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_plate")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.018)
+modulate = Color(0.84, 0.82, 0.72, 1)
+text = "SECTOR B"
+font_size = 22
+outline_size = 4

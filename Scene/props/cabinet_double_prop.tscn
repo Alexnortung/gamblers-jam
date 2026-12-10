@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dpropcab20001"]
+
+[ext_resource type="PackedScene" path="res://Assets/Decorations/FilingCabinet2.glb" id="1_cab2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cab2"]
+size = Vector3(1, 1.66, 0.84)
+
+[node name="CabinetDoubleProp" type="StaticBody3D"]
+
+[node name="CabinetMesh" parent="." instance=ExtResource("1_cab2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.661, 0.037, -0.568)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("BoxShape3D_cab2")

@@ -11,7 +11,7 @@ data = PackedVector3Array(1.6834999, -1.7463, -6.2421, -1.6840999, -1.7463, -10.
 
 [node name="Map1" unique_id=470588831 instance=ExtResource("1_kxmde")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Map Outline" parent_id_path=PackedInt32Array(1496296826) index="0" unique_id=1733797389]
+[node name="StaticBody3D" type="StaticBody3D" parent="Map Outline" parent_id_path=PackedInt32Array(1377467879) index="0" unique_id=1733797389]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Map Outline/StaticBody3D" index="0" unique_id=1863718773]
 shape = SubResource("ConcavePolygonShape3D_4is0l")
