@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b3tl3qq8ge5pv" path="res://player/player.gd" id="1_4flbx"]
 [ext_resource type="Shader" uid="uid://sc77ch6k2u2b" path="res://player/horror_overlay.gdshader" id="2_horror"]
+[ext_resource type="Texture2D" uid="uid://5jviku106353" path="res://Assets/decals/dirt/dirt_overlay_2-Photoroom.png" id="3_g1dw6"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2golg"]
 
@@ -9,9 +10,13 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_horror"]
 shader = ExtResource("2_horror")
-shader_parameter/vignette_intensity = 0.35
-shader_parameter/vignette_smoothness = 0.55
-shader_parameter/grain_amount = 0.035
+shader_parameter/dirt_texture = ExtResource("3_g1dw6")
+shader_parameter/dirt_strength = 0.46400002204
+shader_parameter/darken_strength = 0.7470000354825
+shader_parameter/vignette_strength = 0.8230000390925
+shader_parameter/grain_strength = 0.015
+shader_parameter/dirt_scale = Vector2(1, 1)
+shader_parameter/dirt_offset = Vector2(0, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_oul6g"]
 font_size = 34
@@ -68,6 +73,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="HorrorOverlay2" type="TextureRect" parent="CanvasLayer/Control" unique_id=1845758958]
+visible = false
+self_modulate = Color(0.38928655, 0.38928664, 0.38928658, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3394097
+anchor_top = 0.31635803
+anchor_right = 0.6614583
+anchor_bottom = 0.6898148
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_g1dw6")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="dot" type="ColorRect" parent="CanvasLayer/Control" unique_id=1106806018]
 layout_mode = 1

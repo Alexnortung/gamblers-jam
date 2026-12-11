@@ -6,7 +6,8 @@
 
 [resource]
 albedo_texture = ExtResource("1_wyxa7")
-roughness = 0.75
+metallic_specular = 0.81
+roughness = 0.21
 roughness_texture = ExtResource("3_s7buh")
 normal_enabled = true
 normal_texture = ExtResource("2_l7o41")

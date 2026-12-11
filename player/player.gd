@@ -23,8 +23,8 @@ enum Hand {
 
 var dragged_door: Node = null
 var bob_time: float = 0.0
+var bob_blend: float = 0.0
 var mouse_sway: Vector2 = Vector2.ZERO
-var base_pivot_y: float = 0.0
 var base_left_pos: Vector3 = Vector3.ZERO
 var base_right_pos: Vector3 = Vector3.ZERO
 var ghost: Node = null
@@ -52,20 +52,37 @@ func _physics_process(delta: float) -> void:
 	if left_item and left_item.get("is_cranking") and not left_item.get("is_jammed"):
 		crank_bob = sin(Time.get_ticks_msec() * 0.007) * 0.008
 
-	if direction and is_on_floor():
-		bob_time += delta * 8.5
-		pivot.position.y = lerpf(pivot.position.y, base_pivot_y + sin(bob_time) * 0.035 + crank_bob, 10.0 * delta)
-		camera.rotation.z = lerpf(camera.rotation.z, -input_dir.x * 0.018 + crank_bob * 1.4, 8.0 * delta)
-	else:
-		var breath := sin(Time.get_ticks_msec() * 0.0018) * 0.008
-		pivot.position.y = lerpf(pivot.position.y, base_pivot_y + breath + crank_bob, 5.0 * delta)
-		camera.rotation.z = lerpf(camera.rotation.z, crank_bob * 1.4, 8.0 * delta)
+	var horiz_speed := Vector2(velocity.x, velocity.z).length()
+	var moving := is_on_floor() and horiz_speed > 0.15
+	var speed_ratio := clampf(horiz_speed / SPEED, 0.0, 1.2)
+	bob_blend = lerpf(bob_blend, 1.0 if moving else 0.0, 6.5 * delta)
+	if moving:
+		bob_time += delta * 9.0 * speed_ratio
 
-	mouse_sway = mouse_sway.lerp(Vector2.ZERO, 10.0 * delta)
-	var hand_bob := sin(bob_time) * 0.012 if direction and is_on_floor() else 0.0
-	var hand_offset := Vector3(mouse_sway.x, mouse_sway.y + hand_bob, 0.0)
-	left_hand_slot.position = left_hand_slot.position.lerp(base_left_pos + hand_offset, 12.0 * delta)
-	right_hand_slot.position = right_hand_slot.position.lerp(base_right_pos + hand_offset, 12.0 * delta)
+	var breath := sin(Time.get_ticks_msec() * 0.0017) * 0.011 * (1.0 - bob_blend * 0.6)
+	var step_x := cos(bob_time * 0.5)
+	var step_y := sin(bob_time)
+	var cam_target_pos := Vector3(
+		step_x * 0.042 * bob_blend,
+		step_y * 0.055 * bob_blend + breath + crank_bob,
+		-absf(step_x) * 0.015 * bob_blend
+	)
+	var cam_target_rot := Vector3(
+		sin(bob_time - 0.5) * 0.014 * bob_blend + breath * 0.5 + mouse_sway.y * 0.35,
+		step_x * 0.012 * bob_blend,
+		step_x * 0.022 * bob_blend - input_dir.x * 0.024 + mouse_sway.x * 0.45 + crank_bob * 1.4
+	)
+	camera.position = camera.position.lerp(cam_target_pos, 7.5 * delta)
+	camera.rotation = camera.rotation.lerp(cam_target_rot, 7.0 * delta)
+
+	mouse_sway = mouse_sway.lerp(Vector2.ZERO, 8.0 * delta)
+	var hand_offset := Vector3(
+		mouse_sway.x - step_x * 0.01 * bob_blend,
+		mouse_sway.y - step_y * 0.014 * bob_blend,
+		0.0
+	)
+	left_hand_slot.position = left_hand_slot.position.lerp(base_left_pos + hand_offset, 10.0 * delta)
+	right_hand_slot.position = right_hand_slot.position.lerp(base_right_pos + hand_offset, 10.0 * delta)
 
 	if overlay_mat:
 		var t := float(ghost.get("interference")) if ghost else 0.0
@@ -100,7 +117,6 @@ func _physics_process(delta: float) -> void:
 		interact_text.text = ""
 
 func _ready() -> void:
-	base_pivot_y = pivot.position.y
 	base_left_pos = left_hand_slot.position
 	base_right_pos = right_hand_slot.position
 	ghost = get_tree().get_first_node_in_group("ghost")
