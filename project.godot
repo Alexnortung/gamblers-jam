@@ -15,6 +15,10 @@ run/main_scene="uid://cxbi6yad86pp4"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 
+[autoload]
+
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+
 [display]
 
 window/size/mode=3
@@ -28,6 +32,10 @@ window/stretch/aspect="expand"
 
 movie_writer/movie_file="C:/Games/video_slideshow.ogv"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
+
 [filesystem]
 
 import/blender/enabled=false
@@ -36,6 +44,7 @@ import/blender/enabled=false
 
 door=""
 fuel=""
+keys=""
 
 [input]
 

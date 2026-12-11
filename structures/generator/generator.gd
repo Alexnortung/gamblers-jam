@@ -6,14 +6,21 @@ signal activated()
 @onready var item_receiver := $ItemReceiver
 
 func _ready():
-	item_receiver.item_received.connect(_on_item_received)
+	if _activated:
+		item_receiver.enabled = false
+	else:
+		item_receiver.item_received.connect(_on_item_received)
 
 func _on_item_received(item: Item):
-	# consume fuel
+	if item.get_parent():
+		item.get_parent().remove_child(item)
 	item.queue_free()
-	activate()
+	if item_receiver.acceptedFuel >= item_receiver.totalFuel:
+		activate()
 
 func activate():
+	if _activated:
+		return
 	_activated = true
 	item_receiver.enabled = false
 	activated.emit()

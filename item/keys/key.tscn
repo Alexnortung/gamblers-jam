@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bjmpam7bmixgg"]
+
+[ext_resource type="Script" uid="uid://bvlj0umevg1up" path="res://item/keys/key.gd" id="1_8mumm"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hlblf"]
+top_radius = 0.041015625
+bottom_radius = 0.041015625
+height = 0.4305664
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hlblf"]
+radius = 0.041015625
+height = 0.4305664
+
+[node name="key" type="RigidBody3D" unique_id=1974552526 groups=["keys"]]
+script = ExtResource("1_8mumm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1875865268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1152832, 0)
+mesh = SubResource("CylinderMesh_hlblf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1198520883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1152832, 0)
+shape = SubResource("CapsuleShape3D_hlblf")

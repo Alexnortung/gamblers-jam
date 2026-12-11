@@ -26,7 +26,7 @@ outline_color = Color(0.91228896, 0.9122889, 0.91228884, 1)
 [node name="Player" type="CharacterBody3D" unique_id=626170608 groups=["player"]]
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
-mouse_sensitivity = 0.002
+mouse_sensitivity = 0.001
 
 [node name="Pivot" type="Node3D" parent="." unique_id=469805101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)

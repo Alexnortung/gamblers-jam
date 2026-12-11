@@ -12,6 +12,9 @@ extends Node3D
 @export var locked := false
 @export var lock_prompt := ""
 
+@export var key_id := "" 
+
+
 var currentAngle : float = 0.0
 var targetAngle : float = 0.0
 var isDragging : bool = false

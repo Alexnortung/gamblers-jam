@@ -20,7 +20,7 @@ mesh = SubResource("BoxMesh_2golg")
 
 [node name="ItemReceiver" type="Node" parent="." unique_id=1530129254]
 script = ExtResource("1_l4aaj")
-accepted_group = &"fuel"
 prompt = "[Click] Use fuel"
 missing_item_prompt = "Needs fuel"
+totalFuel = 2
 metadata/_custom_type_script = "uid://b2t30a7ftkq5c"

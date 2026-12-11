@@ -207,6 +207,7 @@ func _find_item_for(receiver: ItemReceiver) -> Item:
 		if receiver.accepts(item):
 			return item
 	return null
+	
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -214,6 +215,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		if target:
 			if target.is_in_group("door"):
 				var door = Door.find_from(target)
+				if door and door.has_method("start_drag") and door.locked and door.key_id:
+					for hand in [Hand.Right, Hand.Left]:
+						var item := get_hand_item(hand)
+						if item.is_in_group("keys") and item.key_id == door.key_id:
+							door.locked = false;
+							door.key_id = "";
+							item.queue_free()
+							
 				if door and door.has_method("start_drag") and not door.locked:
 					dragged_door = door
 					dragged_door.start_drag()
