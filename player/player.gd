@@ -135,6 +135,7 @@ func equip_item(item: Item, hand: Hand) -> void:
 		hand_slot.add_child(item)
 	if item.move_tween:
 		item.move_tween.kill()
+	Events.item_picked_up.emit(item)
 	item.freeze = true
 	item.collision_layer = 0
 	item.collision_mask = 0

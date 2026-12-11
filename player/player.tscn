@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b3tl3qq8ge5pv" path="res://player/player.gd" id="1_4flbx"]
 [ext_resource type="Shader" uid="uid://sc77ch6k2u2b" path="res://player/horror_overlay.gdshader" id="2_horror"]
+[ext_resource type="PackedScene" uid="uid://b2au1nbk2n1w5" path="res://tasks/task_tracker.tscn" id="3_g1dw6"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2golg"]
 
@@ -95,3 +96,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 metadata/_edit_use_anchors_ = true
+
+[node name="TaskTracker" parent="CanvasLayer" unique_id=87690096 instance=ExtResource("3_g1dw6")]
+mouse_filter = 1

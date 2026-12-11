@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PickupTask" format=3 uid="uid://e5chtlmhclxu"]
+
+[ext_resource type="Script" uid="uid://ck38cmeda53e" path="res://tasks/tasks/pickup_task.gd" id="1_psrcm"]
+
+[resource]
+script = ExtResource("1_psrcm")
+item_group = &"fuel"
+_description = "Pick up fuel"
+metadata/_custom_type_script = "uid://ck38cmeda53e"

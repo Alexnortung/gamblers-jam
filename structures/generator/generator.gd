@@ -17,3 +17,4 @@ func activate():
 	_activated = true
 	item_receiver.enabled = false
 	activated.emit()
+	Events.generator_fueled.emit()

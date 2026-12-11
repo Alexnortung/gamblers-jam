@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b2au1nbk2n1w5"]
+
+[ext_resource type="Script" uid="uid://dpb3p2fsipg5u" path="res://tasks/task_tracker.gd" id="1_tn06i"]
+
+[node name="TaskTracker" type="Control" unique_id=87690096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_tn06i")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=3115453]
+layout_mode = 0
+offset_right = 318.0
+offset_bottom = 129.0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1681528347]
+layout_mode = 2
+text = "Task 1"
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1373305809]
+layout_mode = 2
+text = "Task 2"
