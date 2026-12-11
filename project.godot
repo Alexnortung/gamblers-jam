@@ -45,6 +45,7 @@ import/blender/enabled=false
 
 door=""
 fuel=""
+document=""
 
 [input]
 
