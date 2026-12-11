@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="PickupTask" format=3 uid="uid://e5chtlmhclxu"]
 
+[ext_resource type="Script" uid="uid://dc1sja20ijbqr" path="res://tasks/task.gd" id="1_pkdy8"]
 [ext_resource type="Script" uid="uid://ck38cmeda53e" path="res://tasks/tasks/pickup_task.gd" id="1_psrcm"]
 
 [resource]

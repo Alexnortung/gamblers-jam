@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FuelGeneratorTask" format=3 uid="uid://bj04siesihllx"]
+
+[ext_resource type="Script" uid="uid://dc1sja20ijbqr" path="res://tasks/task.gd" id="1_ltnag"]
+[ext_resource type="Resource" uid="uid://e5chtlmhclxu" path="res://tasks/tasks/pickup_fuel.tres" id="2_7ujk3"]
+[ext_resource type="Script" uid="uid://yi0pxj2c8m08" path="res://tasks/tasks/fuel_generator.gd" id="2_d6utq"]
+
+[resource]
+script = ExtResource("2_d6utq")
+_description = "Fuel generator"
+requires = Array[ExtResource("1_ltnag")]([ExtResource("2_7ujk3")])
+metadata/_custom_type_script = "uid://yi0pxj2c8m08"
