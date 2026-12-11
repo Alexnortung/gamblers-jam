@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://d1d8431icer4f"]
+
+[ext_resource type="Texture2D" uid="uid://dqggiw7srjd0i" path="res://menu_components/the bunker logo.jpg" id="1_2hj7e"]
+
+[node name="MainMenu" type="Node3D" unique_id=1876445713]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1387812876]
+
+[node name="fader" type="ColorRect" parent="CanvasLayer" unique_id=1375284098]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Control" type="Control" parent="CanvasLayer/fader" unique_id=1130305936]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/fader/Control" unique_id=2102073343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/fader/Control/VBoxContainer" unique_id=790650116]
+layout_mode = 2
+size_flags_vertical = 6
+horizontal_alignment = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/fader/Control/VBoxContainer" unique_id=514620677]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/fader/Control/VBoxContainer/CenterContainer" unique_id=1298046022]
+layout_mode = 2
+
+[node name="TheBunkerLogo" type="Sprite2D" parent="." unique_id=1860929689]
+position = Vector2(567, 348)
+texture = ExtResource("1_2hj7e")
+
+[node name="MenuButton" type="MenuButton" parent="TheBunkerLogo" unique_id=73054691]
+offset_top = -152.0
+offset_right = 12.0
+offset_bottom = 8.0
