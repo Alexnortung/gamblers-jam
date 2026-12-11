@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://f1pc33hxmdi3"]
+
+[ext_resource type="Script" uid="uid://br6homumvyvk5" path="res://option.tscn/option.gd" id="1_ugujr"]
+[ext_resource type="PackedScene" uid="uid://dwf5pa5pyoqyo" path="res://fader.tscn" id="2_3uwth"]
+
+[node name="Option" type="Node2D" unique_id=1733696590]
+script = ExtResource("1_ugujr")
+
+[node name="fader" parent="." unique_id=168240089 instance=ExtResource("2_3uwth")]
+offset_left = -9.0
+offset_top = -34.0
+offset_right = 1163.0
+offset_bottom = 648.0

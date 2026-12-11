@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bt0tigdp2k7kh"]
+
+[ext_resource type="Texture2D" uid="uid://o373lvnvutqd" path="res://asset/background/the-bunkers-background.png" id="2_87he2"]
+[ext_resource type="Texture2D" uid="uid://l5nyv2w0dhoo" path="res://asset/background/godot_title_assets/start_game_white.png" id="3_1r8wq"]
+[ext_resource type="Texture2D" uid="uid://ed8pf6o5aakr" path="res://asset/background/godot_title_assets/start_game_red.png" id="4_5votf"]
+[ext_resource type="Texture2D" uid="uid://cd5f2a3ams2oi" path="res://asset/background/godot_title_assets/option_white.png" id="5_d82wp"]
+[ext_resource type="Texture2D" uid="uid://cs1my1h0xbjve" path="res://asset/background/godot_title_assets/option_red.png" id="6_2lk7e"]
+[ext_resource type="Texture2D" uid="uid://dv344aim0cu3o" path="res://asset/background/godot_title_assets/quit_white.png" id="7_2sqbd"]
+[ext_resource type="Texture2D" uid="uid://dwrfotrbifxxv" path="res://asset/background/godot_title_assets/quit_red.png" id="8_3m37f"]
+[ext_resource type="PackedScene" uid="uid://dwf5pa5pyoqyo" path="res://fader.tscn" id="8_87he2"]
+
+[node name="main menu" type="Node2D" unique_id=82730375]
+
+[node name="button_manager" type="Control" parent="." unique_id=546963820]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TheBunkersBackground" type="TextureRect" parent="button_manager" unique_id=93491935]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -7.7000003
+anchor_right = 30.2
+anchor_bottom = 16.6
+offset_right = -53.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_87he2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="start" type="TextureButton" parent="button_manager" unique_id=1469164880]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 379.0
+offset_top = 251.0
+offset_right = 737.0
+offset_bottom = 363.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_1r8wq")
+texture_hover = ExtResource("4_5votf")
+
+[node name="option" type="TextureButton" parent="button_manager" unique_id=1876783222]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 434.0
+offset_top = 356.0
+offset_right = 653.0
+offset_bottom = 468.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_d82wp")
+texture_hover = ExtResource("6_2lk7e")
+
+[node name="quit" type="TextureButton" parent="button_manager" unique_id=517831817]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 462.0
+offset_top = 459.0
+offset_right = 615.0
+offset_bottom = 571.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("7_2sqbd")
+texture_hover = ExtResource("8_3m37f")
+
+[node name="fader" parent="." unique_id=168240089 instance=ExtResource("8_87he2")]
+
+[connection signal="pressed" from="button_manager/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="button_manager/option" to="." method="_on_option_pressed"]
+[connection signal="pressed" from="button_manager/quit" to="." method="_on_quit_pressed"]
