@@ -22,5 +22,5 @@ mesh = SubResource("BoxMesh_2golg")
 script = ExtResource("1_l4aaj")
 prompt = "[Click] Use fuel"
 missing_item_prompt = "Needs fuel"
-totalFuel = 2
+totalFuel = 4
 metadata/_custom_type_script = "uid://b2t30a7ftkq5c"
