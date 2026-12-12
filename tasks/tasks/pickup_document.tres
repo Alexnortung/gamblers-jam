@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PickupTask" format=3 uid="uid://co8ja4wiyrya1"]
+
+[ext_resource type="Script" uid="uid://dc1sja20ijbqr" path="res://tasks/task.gd" id="1_vprgg"]
+[ext_resource type="Script" uid="uid://ck38cmeda53e" path="res://tasks/tasks/pickup_task.gd" id="2_ow0a6"]
+
+[resource]
+script = ExtResource("2_ow0a6")
+item_group = &"document"
+_description = "Find document"
+metadata/_custom_type_script = "uid://ck38cmeda53e"

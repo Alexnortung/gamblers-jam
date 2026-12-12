@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EscapeWithItemsTask" format=3 uid="uid://6pwa6miwmkli"]
+
+[ext_resource type="Script" uid="uid://dc1sja20ijbqr" path="res://tasks/task.gd" id="1_oal4h"]
+[ext_resource type="Resource" uid="uid://co8ja4wiyrya1" path="res://tasks/tasks/pickup_document.tres" id="2_jkn3c"]
+[ext_resource type="Script" uid="uid://suotbagi4whc" path="res://tasks/tasks/escape_with_items.gd" id="2_pc4iy"]
+
+[resource]
+script = ExtResource("2_pc4iy")
+required_item_groups = Array[StringName]([&"document"])
+_description = "Escape with documents once all other tasks are completed"
+requires = Array[ExtResource("1_oal4h")]([ExtResource("2_jkn3c")])
+metadata/_custom_type_script = "uid://suotbagi4whc"

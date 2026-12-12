@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://dc1sja20ijbqr" path="res://tasks/task.gd" id="2_pfdl8"]
 [ext_resource type="Resource" uid="uid://e5chtlmhclxu" path="res://tasks/tasks/pickup_fuel.tres" id="3_1ukyh"]
 [ext_resource type="Resource" uid="uid://bj04siesihllx" path="res://tasks/tasks/fuel_generator.tres" id="4_1ukyh"]
+[ext_resource type="Resource" uid="uid://co8ja4wiyrya1" path="res://tasks/tasks/pickup_document.tres" id="5_raxjs"]
+[ext_resource type="Resource" uid="uid://6pwa6miwmkli" path="res://tasks/tasks/escape_with_documents.tres" id="6_bkrr7"]
 
 [node name="Tasks" type="Node" unique_id=1328133158]
 script = ExtResource("1_sg0ql")
-tasks = Array[ExtResource("2_pfdl8")]([ExtResource("3_1ukyh"), ExtResource("4_1ukyh")])
+tasks = Array[ExtResource("2_pfdl8")]([ExtResource("3_1ukyh"), ExtResource("4_1ukyh"), ExtResource("5_raxjs"), ExtResource("6_bkrr7")])

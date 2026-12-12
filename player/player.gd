@@ -151,6 +151,11 @@ func get_hand_item(hand: Hand) -> Item:
 		return null
 	return slot.get_child(0) as Item
 
+func get_all_items() -> Array[Item]:
+	var left_hand_item := get_hand_item(Hand.Left)
+	var right_hand_item := get_hand_item(Hand.Right)
+	return [left_hand_item, right_hand_item].filter(func(item): item != null)
+
 func use_equipped_item():
 	var left_hand_item := get_hand_item(Hand.Left)
 	var right_hand_item := get_hand_item(Hand.Right)
