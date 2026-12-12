@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4sar0ssljoq6"
-path.s3tc="res://.godot/imported/CommsStation_TVTexture.png-c6e5c35cd9a56def50712eb91214f271.s3tc.ctex"
+uid="uid://bdrfnepxjfcdg"
+path.s3tc="res://.godot/imported/FilingCabinet2_FilingCabinet2Texture.png-9ac2bf2572ae3ba0a10a77934dc59a7f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "e3d399dd51de5e14a56f00c900e8f4c7"
+"md5": "58767f95c2056f97d0e21a4cd6226ea2"
 }
 
 [deps]
 
-source_file="res://Assets/Decorations/CommsStation_TVTexture.png"
-dest_files=["res://.godot/imported/CommsStation_TVTexture.png-c6e5c35cd9a56def50712eb91214f271.s3tc.ctex"]
+source_file="res://Assets/Decorations/FilingCabinet2_FilingCabinet2Texture.png"
+dest_files=["res://.godot/imported/FilingCabinet2_FilingCabinet2Texture.png-9ac2bf2572ae3ba0a10a77934dc59a7f.s3tc.ctex"]
 
 [params]
 

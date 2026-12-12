@@ -378,6 +378,9 @@ shape = SubResource("BoxShape3D_2golg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MapSegments/Map_SpawnRoom/StaticBody3D" unique_id=1347577617]
 shape = SubResource("ConcavePolygonShape3D_5dic8")
 
+[node name="Lockers" parent="MapSegments" unique_id=1407267677 instance=ExtResource("17_x8m0e")]
+transform = Transform3D(0.51867276, 0, 0.85497284, 0, 1, 0, -0.85497284, 0, 0.51867276, 7.44, -1.746, -11.117)
+
 [node name="Document" parent="." unique_id=910357002 instance=ExtResource("14_6nvh2")]
 transform = Transform3D(1, 0, 0, 0, 0.6375339, 0.77042234, 0, -0.77042234, 0.6375339, -0.8667425, -0.8023015, -3.1790586)
 
