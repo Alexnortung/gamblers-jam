@@ -76,9 +76,9 @@ func unlock():
 			unlock_audio.play()
 
 func push_open() -> void:
-	if locked or absf(targetAngle - doorRestPos) >= 25.0:
+	if locked or absf(targetAngle - doorRestPos) >= 65.0:
 		return
-	targetAngle = doorMaxTurn * 0.65
+	targetAngle = doorMaxTurn * 0.75
 	if creak_audio and not creak_audio.playing:
 		creak_audio.pitch_scale = randf_range(0.85, 0.98)
 		creak_audio.play()

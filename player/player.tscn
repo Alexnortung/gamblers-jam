@@ -27,6 +27,12 @@ outline_color = Color(0.91228896, 0.9122889, 0.91228884, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_yw30f"]
 font_size = 32
 
+[sub_resource type="LabelSettings" id="LabelSettings_task"]
+font_size = 24
+font_color = Color(0.9, 0.88, 0.82, 0.92)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.85)
+
 [node name="Player" type="CharacterBody3D" unique_id=626170608 groups=["player"]]
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
@@ -141,3 +147,15 @@ label_settings = SubResource("LabelSettings_yw30f")
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="TaskText" type="Label" parent="CanvasLayer/Control" unique_id=1631954918]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.52
+anchor_top = 0.02
+anchor_right = 0.98
+anchor_bottom = 0.12
+label_settings = SubResource("LabelSettings_task")
+horizontal_alignment = 2
+autowrap_mode = 3
+mouse_filter = 2

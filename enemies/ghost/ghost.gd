@@ -69,6 +69,8 @@ var fuel_4_hand_triggered: bool = false
 var holding_final_chase: bool = false
 var pending_scare_stage: int = 0
 var chase_limit_timer: float = 0.0
+var stage_seen: bool = false
+var stage_safety_timer: float = 0.0
 
 var patrol_target: Vector3 = Vector3.ZERO
 var investigate_pos: Vector3 = Vector3.ZERO
@@ -168,16 +170,16 @@ func _physics_process(delta: float) -> void:
 					return
 				_spawn_next_encounter()
 		State.PEEK:
-			state_timer -= delta
+			state_timer -= delta * (1.0 if has_los else 0.15)
 			_face_player()
 			if looked_at:
 				stare_progress += delta
 				if stare_progress >= 0.35:
 					body_pivot.rotation.z = 0.0
 					_enter_disappear(true)
-			elif dist < 7.5 or state_timer <= 0.0:
+			elif (has_los and dist < 4.5) or state_timer <= 0.0:
 				body_pivot.rotation.z = 0.0
-				_enter_disappear(dist < 11.0)
+				_enter_disappear(has_los or dist < 11.0)
 		State.INVESTIGATE:
 			state_timer -= delta
 			if not final_hunt and _in_hallway_zone(investigate_pos):
@@ -244,12 +246,17 @@ func _physics_process(delta: float) -> void:
 				_enter_retreat()
 				return
 			if chase_limit_timer > 0.0:
-				chase_limit_timer -= delta
-				if chase_limit_timer <= 0.0:
+				if has_los:
+					stage_seen = true
+				if stage_seen:
+					chase_limit_timer -= delta
+				stage_safety_timer -= delta
+				if chase_limit_timer <= 0.0 or stage_safety_timer <= 0.0:
 					holding_final_chase = false
+					chase_limit_timer = 0.0
 					if player and player.has_method("pulse_scare_fov") and dist < 6.0:
 						player.pulse_scare_fov(5.5)
-					_enter_disappear(true)
+					_enter_disappear(stage_seen or dist < 6.0)
 					return
 			if _can_catch():
 				var req_time := 1.6 if holding_final_chase else min_chase_before_catch
@@ -258,7 +265,7 @@ func _physics_process(delta: float) -> void:
 					chase_limit_timer = 0.0
 					_enter_catch()
 					return
-			elif stalk_time >= 0.85 and dist <= scare_close_distance and has_los:
+			elif stalk_time >= 0.65 and dist <= scare_close_distance and has_los:
 				chase_limit_timer = 0.0
 				if player and player.has_method("pulse_scare_fov"):
 					player.pulse_scare_fov(5.5)
@@ -351,8 +358,10 @@ func _check_objective_triggers() -> void:
 		if not final_hunt:
 			_flicker_light_near(player.global_position, 14.0)
 			omen_pulse = 0.65
-			if last_fuel_count == 1 and state == State.DORMANT:
-				dormant_timer = minf(dormant_timer, randf_range(3.5, 6.5))
+			if last_fuel_count == 1:
+				pending_scare_stage = 1
+				if state == State.DORMANT:
+					dormant_timer = minf(dormant_timer, randf_range(2.0, 3.2))
 			elif last_fuel_count == 2:
 				pending_scare_stage = 2
 				if state == State.DORMANT:
@@ -405,34 +414,74 @@ func _trigger_micro_omen() -> void:
 		omen_pulse = 0.65
 
 func _spawn_stage_scare(stage: int) -> void:
-	var min_d := 7.5 if stage == 2 else (8.0 if stage == 3 else 8.5)
-	var max_d := 16.0 if stage <= 3 else 17.0
-	var spot := _pick_stage_spot(min_d, max_d)
+	var min_d := 4.5 if stage <= 2 else (5.5 if stage == 3 else 6.5)
+	var max_d := 14.0 if stage <= 3 else 16.0
+	var spot := _pick_stage_spot(min_d, max_d, stage == 1)
 	if spot:
 		global_position = spot.global_position
+	stage_seen = false
 	if passing_audio:
 		passing_audio.play()
 	if player and player.has_method("pulse_scare_fov"):
 		player.pulse_scare_fov(5.5 if stage == 2 else 4.5)
-	if stage == 2:
+	if stage == 1:
 		holding_final_chase = false
-		chase_limit_timer = 2.6
+		if _spot_has_los(global_position):
+			chase_limit_timer = 0.0
+			visible = true
+			collision_layer = 16
+			dissolve_val = 0.0
+			stare_progress = 0.0
+			sight_progress = 0.0
+			state_timer = 14.0
+			state = State.PEEK
+			body_pivot.rotation.z = deg_to_rad(18.0 * (-1.0 if randf() < 0.5 else 1.0))
+			_face_player()
+			_flicker_light_near(global_position, 9.0)
+		else:
+			chase_limit_timer = 1.2
+			stage_safety_timer = 10.0
+			var prev_cd := scream_cooldown
+			scream_cooldown = 99.0
+			_enter_stalk(false)
+			scream_cooldown = prev_cd
+	elif stage == 2:
+		holding_final_chase = false
+		chase_limit_timer = 2.0
+		stage_safety_timer = 12.0
 		if scare_drop_audio:
 			scare_drop_audio.play()
 		_enter_stalk(false)
 	elif stage == 3:
 		holding_final_chase = false
-		chase_limit_timer = 8.0
+		chase_limit_timer = 7.5
+		stage_safety_timer = 14.0
 		_enter_stalk(true)
 	elif stage == 4:
 		holding_final_chase = true
-		chase_limit_timer = 11.0
+		chase_limit_timer = 10.5
+		stage_safety_timer = 16.0
 		_enter_stalk(true)
 
-func _pick_stage_spot(min_d: float, max_d: float) -> Marker3D:
-	var exact := _spots_near(player.global_position, min_d, max_d)
-	if not exact.is_empty():
-		return exact[randi() % exact.size()]
+func _spot_has_los(pos: Vector3) -> bool:
+	if not camera or not los_ray:
+		return false
+	los_ray.global_position = pos + Vector3(0.0, 1.85, 0.0)
+	los_ray.target_position = los_ray.to_local(camera.global_position)
+	los_ray.force_raycast_update()
+	return not los_ray.is_colliding()
+
+func _pick_stage_spot(min_d: float, max_d: float, prefer_los: bool) -> Marker3D:
+	var los_spots: Array[Marker3D] = []
+	var near_spots := _spots_near(player.global_position, min_d, max_d)
+	if prefer_los:
+		for s in near_spots:
+			if _spot_has_los(s.global_position):
+				los_spots.append(s)
+		if not los_spots.is_empty():
+			return los_spots[randi() % los_spots.size()]
+	if not near_spots.is_empty():
+		return near_spots[randi() % near_spots.size()]
 	var best_spot: Marker3D = null
 	var best_dist := INF
 	var farthest_spot: Marker3D = null
@@ -666,22 +715,23 @@ func _move_along_nav(target_pos: Vector3, speed: float, delta: float) -> void:
 		var look_target := global_position + Vector3(velocity.x, 0.0, velocity.z)
 		if global_position.distance_squared_to(look_target) > 0.01:
 			look_at(look_target, Vector3.UP)
+	_nudge_nearby_door()
 	stuck_timer += delta
 	if stuck_timer >= 0.9:
 		stuck_timer = 0.0
 		if global_position.distance_to(stuck_anchor) < 0.25:
-			_nudge_nearby_door()
-			stuck_count += 1
-			if stuck_count >= 2:
-				stuck_count = 0
-				_enter_dormant(4.0 if final_hunt else 18.0)
+			if chase_limit_timer <= 0.0:
+				stuck_count += 1
+				if stuck_count >= 2:
+					stuck_count = 0
+					_enter_dormant(4.0 if final_hunt else 18.0)
 		else:
 			stuck_count = 0
 		stuck_anchor = global_position
 
 func _nudge_nearby_door() -> void:
 	for d in doors:
-		if is_instance_valid(d) and not d.locked and global_position.distance_to(d.global_position) < 2.2:
+		if is_instance_valid(d) and not d.locked and global_position.distance_to(d.global_position) < 2.6:
 			d.push_open()
 
 func _can_see_player(dist: float, has_los: bool) -> bool:

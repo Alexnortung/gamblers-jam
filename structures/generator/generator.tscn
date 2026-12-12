@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bophppeetkngc" path="res://structures/generator/generator.gd" id="1_kt84u"]
 [ext_resource type="Script" uid="uid://b2t30a7ftkq5c" path="res://item/item_receiver.gd" id="1_l4aaj"]
+[ext_resource type="PackedScene" uid="uid://bda5bdcnv8ls4" path="res://Assets/PrototypeModels/basicProps/-302_power_supply_unit.glb" id="2_xqb6q"]
 [ext_resource type="AudioStream" uid="uid://d3q3wqwjlgo1q" path="res://Assets/Audio/generator.mp3" id="3_gen"]
 [ext_resource type="AudioStream" uid="uid://b3hlondqn4hxq" path="res://Assets/Audio/generator_on_after_3sec.mp3" id="4_gen3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2golg"]
+size = Vector3(1.0029526, 0.71240234, 1.0584412)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2golg"]
 
@@ -14,10 +16,15 @@ collision_layer = 9
 collision_mask = 9
 script = ExtResource("1_kt84u")
 
+[node name="Sketchfab_Scene" parent="." unique_id=1984959412 instance=ExtResource("2_xqb6q")]
+transform = Transform3D(1, 0, 0, 0, 1.5354868, 0, 0, 0, 1, 0.92817044, -4.748263, 9.553516)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=828290898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11034775, -0.0793457, 0.13169861)
 shape = SubResource("BoxShape3D_2golg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=136787185]
+visible = false
 mesh = SubResource("BoxMesh_2golg")
 
 [node name="ItemReceiver" type="Node" parent="." unique_id=1530129254]
@@ -42,3 +49,5 @@ max_distance = 32.0
 bus = &"SFX3D"
 attenuation_filter_cutoff_hz = 2200.0
 attenuation_filter_db = -16.0
+
+[editable path="Sketchfab_Scene"]

@@ -14,10 +14,10 @@ var dialogue : Array = [
 	"We don't need that document anyway!",
 	"Are you making an excuse again?",
 	"To play GTA 6?",
-	#"We all know that place has been abandoned",
-	#"for almost a decade.",
-	#"....",
-	#"uh."
+	"We all know that place has been abandoned",
+	"for almost a decade.",
+	"....",
+	"uh."
 ]
 
 var idx := 0

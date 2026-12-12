@@ -22,6 +22,7 @@ enum Hand {
 @onready var horror_overlay: ColorRect = $CanvasLayer/Control/HorrorOverlay
 @onready var footsteps_audio: AudioStreamPlayer3D = $FootstepsAudio
 @onready var label: Label = $CanvasLayer/Control/Label
+@onready var task_text: Label = $CanvasLayer/Control/TaskText
 
 var dragged_door: Node = null
 var bob_time: float = 0.0
@@ -42,6 +43,10 @@ var warmup_saved_pos: Vector3 = Vector3.ZERO
 var warmup_saved_rot_y: float = 0.0
 var warmup_saved_pivot_x: float = 0.0
 var warmup_saved_ghost_pos: Vector3 = Vector3.ZERO
+var gen_door: Door = null
+var generator_node: Node = null
+var gen_receiver: ItemReceiver = null
+var current_task: String = ""
 
 
 func _physics_process(delta: float) -> void:
@@ -169,6 +174,8 @@ func _ready() -> void:
 	if right_starting_item:
 		var item = right_starting_item.scene.instantiate() as Item
 		equip_item(item, Hand.Right)
+	_setup_task_refs()
+	_update_task_text()
 	_start_warmup()
 
 func _start_warmup() -> void:
@@ -262,6 +269,7 @@ func equip_item(item: Item, hand: Hand) -> void:
 	item.move_tween = item.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC)
 	item.move_tween.tween_property(item, "position", Vector3.ZERO, 0.25)
 	item.move_tween.tween_property(item, "rotation", Vector3.ZERO, 0.25)
+	_update_task_text()
 
 # Returns the item that is in the given hand. If there is no item, it returns null
 func get_hand_item(hand: Hand) -> Item:
@@ -295,6 +303,7 @@ func drop_item():
 	if item.move_tween:
 		item.move_tween.kill()
 	item.set_default_collision()
+	_update_task_text()
 
 func pickup_item(item: Item) -> void:
 	var left_hand_item = get_hand_item(Hand.Left)
@@ -331,6 +340,7 @@ func _unhandled_input(event: InputEvent) -> void:
 							if item.get_parent():
 								item.get_parent().remove_child(item)
 							item.queue_free()
+							_update_task_text()
 							break
 				if door and door.has_method("start_drag"):
 					_emit_noise(door.global_position, 14.5)
@@ -385,6 +395,63 @@ func apply_catch_penalty() -> void:
 
 func pulse_scare_fov(amount: float = 4.5) -> void:
 	fov_kick = maxf(fov_kick, amount)
+
+func _setup_task_refs() -> void:
+	var scene_root: Node = self
+	while scene_root.get_parent() and scene_root.get_parent() != get_tree().root:
+		scene_root = scene_root.get_parent()
+	_collect_task_refs(scene_root)
+
+func _collect_task_refs(n: Node) -> void:
+	if not n:
+		return
+	if n is Door and n.get_parent() and n.get_parent().name == "GeneratorRoom":
+		gen_door = n as Door
+	elif n.has_signal("activated"):
+		generator_node = n
+		gen_receiver = ItemReceiver.find_on(n)
+		if gen_receiver and not gen_receiver.item_received.is_connected(_on_task_item_received):
+			gen_receiver.item_received.connect(_on_task_item_received)
+		if not n.activated.is_connected(_on_task_event):
+			n.activated.connect(_on_task_event)
+	for c in n.get_children():
+		_collect_task_refs(c)
+
+func _on_task_item_received(_item: Item) -> void:
+	call_deferred("_update_task_text")
+
+func _on_task_event() -> void:
+	call_deferred("_update_task_text")
+
+func _has_hand_group(grp: StringName) -> bool:
+	for h in [Hand.Left, Hand.Right]:
+		var it := get_hand_item(h)
+		if it and it.is_in_group(grp):
+			return true
+	return false
+
+func _update_task_text() -> void:
+	if not task_text:
+		return
+	var next_task := ""
+	var fuel_cur := gen_receiver.acceptedFuel if gen_receiver else 0
+	var fuel_tot := gen_receiver.totalFuel if gen_receiver else 4
+	var gen_done := generator_node != null and bool(generator_node.get("_activated"))
+	if gen_door and gen_door.locked:
+		next_task = "Unlock the generator room door" if _has_hand_group(&"keys") else "Find the key to unlock the generator room"
+	elif not gen_done:
+		next_task = ("Put battery in the generator (%d/%d)" if _has_hand_group(&"fuel") else "Find batteries to power the generator (%d/%d)") % [fuel_cur, fuel_tot]
+	elif not _has_hand_group(&"document"):
+		next_task = "Pick up the document and escape"
+	else:
+		next_task = "Escape through the Exit Door"
+	if next_task == current_task:
+		return
+	current_task = next_task
+	task_text.text = next_task
+	task_text.modulate.a = 0.0
+	var tw := task_text.create_tween()
+	tw.tween_property(task_text, "modulate:a", 1.0, 0.3)
 
 func _emit_noise(pos: Vector3, radius: float) -> void:
 	if ghost and ghost.has_method("hear_noise"):
