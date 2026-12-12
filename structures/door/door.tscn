@@ -193,12 +193,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_h6i8y")
 
-[node name="door" type="Node3D" unique_id=1517724474 node_paths=PackedStringArray("mainDoor", "doorHandle1", "doorHandle2")]
+[node name="door" type="Node3D" unique_id=1517724474 node_paths=PackedStringArray("doorHandle1", "doorHandle2", "mainDoor")]
 transform = Transform3D(0.00094590336, 0, -0.9972456, 0, 0.9150056, 0, 1.0736824, 0, 0.00087856594, 0, 0, 0)
 script = ExtResource("1_tecxe")
-mainDoor = NodePath("MainDoor")
 doorHandle1 = NodePath("MainDoor/DoorHandle1")
 doorHandle2 = NodePath("MainDoor/DoorHandle2")
+mainDoor = NodePath("MainDoor")
 dragSensitivity = 0.25
 smoothSpeed = 3.0
 

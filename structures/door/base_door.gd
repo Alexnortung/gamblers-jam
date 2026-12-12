@@ -1,0 +1,50 @@
+class_name BaseDoor
+extends Node3D
+
+@export var mainDoor : Node3D
+@export var locked := false
+@export var lock_prompt := ""
+@export var dragSensitivity : float = 0.35
+@export var doorRestPos : float = 0.0
+@export var doorMaxTurn: float = -108.0
+@export var smoothSpeed : float = 10.0
+
+var currentAngle : float = 0.0
+var targetAngle : float = 0.0
+var isDragging : bool = false
+var baseBasis : Basis
+
+func _ready() -> void:
+	currentAngle = doorRestPos
+	targetAngle = doorRestPos
+	if mainDoor:
+		baseBasis = mainDoor.transform.basis
+
+func _process(delta) -> void:
+	if not mainDoor:
+		return
+	var step := minf(1.0, smoothSpeed * delta)
+	currentAngle = lerpf(currentAngle, targetAngle, step)
+	mainDoor.transform.basis = Basis(Vector3.UP, deg_to_rad(currentAngle)) * baseBasis
+
+
+func start_drag() -> void:
+	isDragging = true
+
+func drag(delta_x: float) -> void:
+	var min_ang := minf(doorRestPos, doorMaxTurn)
+	var max_ang := maxf(doorRestPos, doorMaxTurn)
+	targetAngle = clampf(targetAngle + delta_x * dragSensitivity, min_ang, max_ang)
+
+func stop_drag() -> void:
+	isDragging = false
+
+func unlock():
+	locked = false
+
+static func find_from(node: Node) -> BaseDoor:
+	while node:
+		if node is BaseDoor:
+			return node
+		node = node.get_parent()
+	return null

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cuo87otlxyb4c"]
+
+[ext_resource type="Script" uid="uid://dcijpwjq0b30t" path="res://structures/door/base_door.gd" id="1_ijfpn"]
+[ext_resource type="PackedScene" uid="uid://dbo58b3cs6jvm" path="res://Assets/BunkerDoor.glb" id="1_sw5tp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2golg"]
+size = Vector3(1.2885132, 1.9937134, 0.29736328)
+
+[node name="BunkerDoor" type="Node3D" unique_id=1935008044 node_paths=PackedStringArray("mainDoor")]
+script = ExtResource("1_ijfpn")
+mainDoor = NodePath("BunkerDoor2")
+
+[node name="BunkerDoor2" parent="." unique_id=1085495364 groups=["door"] instance=ExtResource("1_sw5tp")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BunkerDoor2" unique_id=1071967375 groups=["door"]]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BunkerDoor2/StaticBody3D" unique_id=1801406854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011291504, 0.0032653809, -0.0007324219)
+shape = SubResource("BoxShape3D_2golg")
