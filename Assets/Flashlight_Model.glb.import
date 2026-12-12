@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cafbpld8hua2b"
+uid="uid://d4i6b8s3j8tx4"
 path="res://.godot/imported/Flashlight_Model.glb-522f9f9bf7fdd99b60afaa0d710b98c0.scn"
 
 [deps]
@@ -14,7 +14,7 @@ dest_files=["res://.godot/imported/Flashlight_Model.glb-522f9f9bf7fdd99b60afaa0d
 [params]
 
 nodes/root_type=""
-nodes/root_name="FlashlightModel"
+nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
 array_mesh/deduplicate_surfaces=true
