@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://i23fb8ikca3e" path="res://Assets/Decorations/BagsOfTrash2.glb" id="13_k7jb8"]
 [ext_resource type="PackedScene" uid="uid://om3dwg170xm3" path="res://Assets/Decorations/BagsOfTrash4.glb" id="14_1tvo3"]
 [ext_resource type="PackedScene" uid="uid://ge6hkmmitoc0" path="res://Assets/Decorations/Crate1.glb" id="14_3stma"]
-[ext_resource type="PackedScene" uid="uid://6lj0doa6u8fn" path="res://item/document/document.tscn" id="14_6nvh2"]
 [ext_resource type="Script" uid="uid://xkhg8msoavhb" path="res://structures/areas/exit/exit.gd" id="14_iq3v3"]
 [ext_resource type="PackedScene" uid="uid://bm40bwcuvrn1q" path="res://Assets/Decorations/Bed3.glb" id="15_nmxkd"]
 [ext_resource type="PackedScene" uid="uid://dtjm2ls5kb03e" path="res://Assets/Decorations/BedMattress.glb" id="16_m721b"]
@@ -296,9 +295,6 @@ shape = SubResource("BoxShape3D_2golg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MapSegments/Map_SpawnRoom/StaticBody3D" unique_id=1347577617]
 shape = SubResource("ConcavePolygonShape3D_5dic8")
-
-[node name="Document" parent="." unique_id=910357002 instance=ExtResource("14_6nvh2")]
-transform = Transform3D(1, 0, 0, 0, 0.6375339, 0.77042234, 0, -0.77042234, 0.6375339, -0.8667425, -0.8023015, -3.1790586)
 
 [node name="TaskManager" type="Node" parent="." unique_id=971580511]
 script = ExtResource("28_he8n3")
