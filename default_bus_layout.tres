@@ -48,6 +48,7 @@ spread = 0.9
 wet = 0.36
 
 [resource]
+bus/0/volume_db = 0.46499825
 bus/0/effect/0/effect = SubResource("AudioEffectLimiter_j3pel")
 bus/0/effect/0/enabled = true
 bus/1/name = &"bgHUM"

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TheBunker"
-run/main_scene="uid://cxbi6yad86pp4"
+run/main_scene="uid://cih635qtmtcwi"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 

@@ -65,6 +65,10 @@ var dissolve_val: float = 0.0
 var glitch_val: float = 0.0
 var last_fuel_count: int = 0
 var had_key: bool = false
+var fuel_4_hand_triggered: bool = false
+var holding_final_chase: bool = false
+var pending_scare_stage: int = 0
+var chase_limit_timer: float = 0.0
 
 var patrol_target: Vector3 = Vector3.ZERO
 var investigate_pos: Vector3 = Vector3.ZERO
@@ -154,6 +158,11 @@ func _physics_process(delta: float) -> void:
 				omen_timer = randf_range(9.0, 15.0) if final_hunt else randf_range(14.0, 22.0)
 				_trigger_micro_omen()
 			if dormant_timer <= 0.0 and grace_timer <= 0.0:
+				if pending_scare_stage > 0 and (final_hunt or not _in_hallway_zone(player.global_position)):
+					var stg := pending_scare_stage
+					pending_scare_stage = 0
+					_spawn_stage_scare(stg)
+					return
 				if not final_hunt and player.global_position.z > 3.5:
 					dormant_timer = 4.0
 					return
@@ -230,16 +239,32 @@ func _physics_process(delta: float) -> void:
 			stalk_time += delta
 			if not final_hunt and (_in_hallway_zone(player.global_position) or global_position.z > 1.3):
 				chase_cooldown = 10.0
+				holding_final_chase = false
+				chase_limit_timer = 0.0
 				_enter_retreat()
 				return
+			if chase_limit_timer > 0.0:
+				chase_limit_timer -= delta
+				if chase_limit_timer <= 0.0:
+					holding_final_chase = false
+					if player and player.has_method("pulse_scare_fov") and dist < 6.0:
+						player.pulse_scare_fov(5.5)
+					_enter_disappear(true)
+					return
 			if _can_catch():
-				if grace_timer <= 0.0 and stalk_time >= min_chase_before_catch and dist <= catch_distance and has_los:
+				var req_time := 1.6 if holding_final_chase else min_chase_before_catch
+				if grace_timer <= 0.0 and stalk_time >= req_time and dist <= catch_distance and has_los:
+					holding_final_chase = false
+					chase_limit_timer = 0.0
 					_enter_catch()
 					return
-			elif stalk_time >= 0.9 and dist <= scare_close_distance and has_los:
+			elif stalk_time >= 0.85 and dist <= scare_close_distance and has_los:
+				chase_limit_timer = 0.0
+				if player and player.has_method("pulse_scare_fov"):
+					player.pulse_scare_fov(5.5)
 				_enter_disappear(true)
 				return
-			if has_los:
+			if has_los or chase_limit_timer > 0.0:
 				last_known_pos = player.global_position
 				los_memory = 3.5 if final_hunt else 2.5
 			else:
@@ -255,6 +280,8 @@ func _physics_process(delta: float) -> void:
 			var cranking := final_hunt and _player_is_cranking()
 			if stalk_time < 0.7:
 				speed *= 0.65
+			elif chase_limit_timer > 0.0:
+				speed = 1.95 if (dist < 3.5 or (looked_at and light_on)) else 2.55
 			elif not looked_at or cranking or not light_on:
 				speed = (2.65 if final_hunt else lerpf(unseen_speed, 2.55, esc))
 			elif has_los and cam_dot > 0.82 and light_on and dist > 2.6:
@@ -266,7 +293,7 @@ func _in_hallway_zone(pos: Vector3) -> bool:
 	return pos.z > 1.5
 
 func _can_catch() -> bool:
-	return final_hunt or (generator_receiver != null and generator_receiver.totalFuel > 0 and generator_receiver.acceptedFuel >= generator_receiver.totalFuel)
+	return final_hunt or holding_final_chase or (generator_receiver != null and generator_receiver.totalFuel > 0 and generator_receiver.acceptedFuel >= generator_receiver.totalFuel)
 
 func hear_noise(pos: Vector3, radius: float) -> void:
 	if state == State.CATCH or grace_timer > 0.0:
@@ -308,6 +335,12 @@ func hear_noise(pos: Vector3, radius: float) -> void:
 
 func _on_generator_activated() -> void:
 	final_hunt = true
+	holding_final_chase = false
+	chase_limit_timer = 0.0
+	pending_scare_stage = 0
+	grace_timer = maxf(grace_timer, 2.5)
+	if state == State.STALK:
+		_enter_disappear(false)
 	dormant_timer = minf(dormant_timer, 2.5)
 	if generator_node is Node3D:
 		hear_noise((generator_node as Node3D).global_position, 100.0)
@@ -315,8 +348,39 @@ func _on_generator_activated() -> void:
 func _check_objective_triggers() -> void:
 	if generator_receiver and generator_receiver.acceptedFuel > last_fuel_count:
 		last_fuel_count = generator_receiver.acceptedFuel
-		if state == State.DORMANT and not final_hunt:
-			dormant_timer = minf(dormant_timer, randf_range(5.0, 9.0))
+		if not final_hunt:
+			_flicker_light_near(player.global_position, 14.0)
+			omen_pulse = 0.65
+			if last_fuel_count == 1 and state == State.DORMANT:
+				dormant_timer = minf(dormant_timer, randf_range(3.5, 6.5))
+			elif last_fuel_count == 2:
+				pending_scare_stage = 2
+				if state == State.DORMANT:
+					dormant_timer = minf(dormant_timer, randf_range(2.0, 3.2))
+			elif last_fuel_count == 3:
+				pending_scare_stage = 3
+				if state == State.DORMANT:
+					dormant_timer = minf(dormant_timer, randf_range(2.2, 3.8))
+	if not fuel_4_hand_triggered and not final_hunt and generator_receiver and generator_receiver.totalFuel > 0 and generator_receiver.acceptedFuel >= generator_receiver.totalFuel - 1 and player and player.has_method("get_hand_item"):
+		for h in [0, 1]:
+			var f_item: Node = player.get_hand_item(h)
+			if f_item and f_item.is_in_group("fuel"):
+				fuel_4_hand_triggered = true
+				pending_scare_stage = 4
+				omen_pulse = 0.85
+				_flicker_light_near(player.global_position, 14.0)
+				if state == State.DORMANT:
+					dormant_timer = minf(dormant_timer, 1.0)
+				elif state == State.STALK:
+					pending_scare_stage = 0
+					holding_final_chase = true
+					chase_limit_timer = 11.0
+					if player.has_method("pulse_scare_fov"):
+						player.pulse_scare_fov(4.5)
+				elif state != State.CATCH:
+					pending_scare_stage = 0
+					_spawn_stage_scare(4)
+				break
 	if not had_key and player and player.has_method("get_hand_item"):
 		for h in [0, 1]:
 			var it: Node = player.get_hand_item(h)
@@ -339,6 +403,51 @@ func _trigger_micro_omen() -> void:
 			passing_audio.play()
 	else:
 		omen_pulse = 0.65
+
+func _spawn_stage_scare(stage: int) -> void:
+	var min_d := 7.5 if stage == 2 else (8.0 if stage == 3 else 8.5)
+	var max_d := 16.0 if stage <= 3 else 17.0
+	var spot := _pick_stage_spot(min_d, max_d)
+	if spot:
+		global_position = spot.global_position
+	if passing_audio:
+		passing_audio.play()
+	if player and player.has_method("pulse_scare_fov"):
+		player.pulse_scare_fov(5.5 if stage == 2 else 4.5)
+	if stage == 2:
+		holding_final_chase = false
+		chase_limit_timer = 2.6
+		if scare_drop_audio:
+			scare_drop_audio.play()
+		_enter_stalk(false)
+	elif stage == 3:
+		holding_final_chase = false
+		chase_limit_timer = 8.0
+		_enter_stalk(true)
+	elif stage == 4:
+		holding_final_chase = true
+		chase_limit_timer = 11.0
+		_enter_stalk(true)
+
+func _pick_stage_spot(min_d: float, max_d: float) -> Marker3D:
+	var exact := _spots_near(player.global_position, min_d, max_d)
+	if not exact.is_empty():
+		return exact[randi() % exact.size()]
+	var best_spot: Marker3D = null
+	var best_dist := INF
+	var farthest_spot: Marker3D = null
+	var farthest_dist := -1.0
+	for spot in ambush_spots:
+		if not final_hunt and _in_hallway_zone(spot.global_position):
+			continue
+		var d := spot.global_position.distance_to(player.global_position)
+		if d >= min_d and d < best_dist:
+			best_dist = d
+			best_spot = spot
+		if d > farthest_dist:
+			farthest_dist = d
+			farthest_spot = spot
+	return best_spot if best_spot else farthest_spot
 
 func _spawn_next_encounter() -> void:
 	if final_hunt:
@@ -417,7 +526,9 @@ func _try_ambush_behind(min_d: float, max_d: float) -> bool:
 
 func _enter_dormant(wait_time: float) -> void:
 	state = State.DORMANT
-	dormant_timer = wait_time
+	dormant_timer = minf(wait_time, 1.8) if pending_scare_stage > 0 else wait_time
+	holding_final_chase = false
+	chase_limit_timer = 0.0
 	visible = false
 	collision_layer = 0
 	velocity = Vector3.ZERO

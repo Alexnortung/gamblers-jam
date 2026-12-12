@@ -10,10 +10,10 @@ var _is_starting: bool = false
 
 var dialogue : Array = [
 	"You are here to retrieve a document!",
-	#"But why?",
-	#"We don't need that document anyway!",
-	#"Are you making an excuse again?",
-	#"To play GTA 6?",
+	"But why?",
+	"We don't need that document anyway!",
+	"Are you making an excuse again?",
+	"To play GTA 6?",
 	#"We all know that place has been abandoned",
 	#"for almost a decade.",
 	#"....",
@@ -27,6 +27,7 @@ var controls_panel_open := false
 func _ready() -> void:
 	controls_panel_open = false
 	controls.visible = false
+	ResourceLoader.load_threaded_request(GAME_SCENE)
 	printText()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -42,7 +43,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_is_starting = true
 		get_viewport().set_input_as_handled()
 
-		ResourceLoader.load_threaded_request(GAME_SCENE)
 		await get_tree().create_timer(2.0).timeout
 
 		while ResourceLoader.load_threaded_get_status(GAME_SCENE) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
