@@ -80,6 +80,8 @@ func _physics_process(delta: float) -> void:
 	if footsteps_audio:
 		if moving:
 			if not footsteps_audio.playing:
+				if footsteps_audio.stream and footstep_pos >= footsteps_audio.stream.get_length() - 0.15:
+					footstep_pos = 0.0
 				footsteps_audio.play(footstep_pos)
 		elif footsteps_audio.playing:
 			footstep_pos = footsteps_audio.get_playback_position()
