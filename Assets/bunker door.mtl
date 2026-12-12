@@ -1,0 +1,54 @@
+# Blender 5.2.2 LTS MTL File: 'bunker door.blend'
+# www.blender.org
+
+newmtl Metal_Old_Silver
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Metal_Welded_Rust
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Ns C:/industrial-1_roughness.jpg
+map_refl C:/industrial-1_metallic.jpg
+
+newmtl Painted_metal_with_rust
+Ns 28.285151
+Ka 0.545455 0.545455 0.545455
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Kd C:/rusty metal plate diff.jpg
+map_Ks C:/rusty metal plate spec.jpg
+
+newmtl Rusted_Riveted_Black_Metal
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Kd C:/black_rusty_plate_with_rivets_Base_Color.jpg
+map_Ns C:/black_rusty_plate_with_rivets_Roughness.jpg
+
+newmtl door_bake.001
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Bunker door/COLORBAKED.png
+map_Ns Bunker door/ROUGHNESSBAKED.png
+map_Bump -bm 1.000000 Bunker door/NORMALBAKED.png
