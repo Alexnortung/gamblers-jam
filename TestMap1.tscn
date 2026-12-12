@@ -9,8 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://dxjlff50linte" path="res://Assets/Decorations/FilingCabinet1.glb" id="7_1vsg6"]
 [ext_resource type="PackedScene" uid="uid://8nxf8td70muk" path="res://Assets/Map/Map.HallwayBend.glb" id="8_g068x"]
 [ext_resource type="PackedScene" uid="uid://dji6u6wi6r0h6" path="res://Assets/Decorations/FilingCabinet2.glb" id="8_kul5h"]
+[ext_resource type="PackedScene" uid="uid://xb0ihhmixt1r" path="res://Assets/Decorations/GunRack.glb" id="9_vveqa"]
 [ext_resource type="PackedScene" uid="uid://bbw4ojwv4nl3n" path="res://Assets/Map/Map.OperatingRooms.glb" id="9_ye22s"]
 [ext_resource type="PackedScene" uid="uid://dlegyrb4bd0qp" path="res://Assets/Map/Map.BigRoom.glb" id="10_6nvh2"]
+[ext_resource type="PackedScene" uid="uid://dc74sgt0521ek" path="res://Assets/Decorations/Desk1.glb" id="10_qev2m"]
 [ext_resource type="PackedScene" uid="uid://cuo87otlxyb4c" path="res://structures/door/bunker_door.tscn" id="10_x8m0e"]
 [ext_resource type="PackedScene" uid="uid://bvpla1b4kbr4t" path="res://Assets/Decorations/Bed1.glb" id="11_u2iui"]
 [ext_resource type="PackedScene" uid="uid://6wxvjt744x1i" path="res://Assets/Decorations/Bed2.glb" id="12_0gxox"]
@@ -118,6 +120,24 @@ transform = Transform3D(-0.4725253, 0, 0.881317, 0, 1, 0, -0.881317, 0, -0.47252
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MapSegments/Map_SmallRoom2(South)/StaticBody3D2" unique_id=1805258414]
 shape = SubResource("ConcavePolygonShape3D_1vsg6")
+
+[node name="Lockers" parent="MapSegments/Map_SmallRoom2(South)" unique_id=1407267677 instance=ExtResource("17_x8m0e")]
+transform = Transform3D(0.51867276, 0, 0.85497284, 0, 1, 0, -0.85497284, 0, 0.51867276, -3.3396783, -1.746, -0.48015022)
+
+[node name="Lockers2" parent="MapSegments/Map_SmallRoom2(South)" unique_id=773957574 instance=ExtResource("17_x8m0e")]
+transform = Transform3D(0.51867276, 0, 0.85497284, 0, 1, 0, -0.85497284, 0, 0.51867276, 4.410321, -1.746, -0.48015022)
+
+[node name="GunRack" parent="MapSegments/Map_SmallRoom2(South)" unique_id=616367272 instance=ExtResource("9_vveqa")]
+transform = Transform3D(90, 0, 0, 0, 90, 0, 0, 0, 90, -0.5659456, -1.746, -8.754151)
+
+[node name="GunRack2" parent="MapSegments/Map_SmallRoom2(South)" unique_id=616699914 instance=ExtResource("9_vveqa")]
+transform = Transform3D(90, 0, 0, 0, 90, 0, 0, 0, 90, 0.88471985, -1.746, -8.754151)
+
+[node name="GunRack3" parent="MapSegments/Map_SmallRoom2(South)" unique_id=1467168866 instance=ExtResource("9_vveqa")]
+transform = Transform3D(90, 0, 0, 0, 90, 0, 0, 0, 90, 2.3102531, -1.746, -8.754151)
+
+[node name="Desk1" parent="MapSegments/Map_SmallRoom2(South)" unique_id=1400321621 instance=ExtResource("10_qev2m")]
+transform = Transform3D(-0.025, 0, -2.1855695e-09, 0, 0.025, 0, 2.1855695e-09, 0, -0.025, -3.7081676, -1.1131058, -0.85610676)
 
 [node name="Map_HallwayBend(SE)" parent="MapSegments" unique_id=1800991460 instance=ExtResource("8_g068x")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 23.1642, 0.79530907, -3.9975173)
@@ -277,6 +297,18 @@ transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MapSegments/Map_BigRoom/StaticBody3D" unique_id=1423701052]
 shape = SubResource("ConcavePolygonShape3D_lvwwj")
 
+[node name="Crate1" parent="MapSegments/Map_BigRoom" unique_id=727296185 instance=ExtResource("14_3stma")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -0.22190857, -1.4128833, 3.4345627)
+
+[node name="Crate3" parent="MapSegments/Map_BigRoom" unique_id=1731267225 instance=ExtResource("14_3stma")]
+transform = Transform3D(0.0753767, 0, 0.18525213, 0, 0.2, 0, -0.18525213, 0, 0.0753767, -0.5344353, -1.4128833, 3.4345627)
+
+[node name="Crate4" parent="MapSegments/Map_BigRoom" unique_id=1733549985 instance=ExtResource("14_3stma")]
+transform = Transform3D(-0.1989872, 0, 0.020102007, 0, 0.19999999, 0, -0.020102007, 0, -0.1989872, -0.3726921, -1.4128833, 3.840273)
+
+[node name="Crate2" parent="MapSegments/Map_BigRoom" unique_id=1869947420 instance=ExtResource("14_3stma")]
+transform = Transform3D(0.08092547, 0, 0.18289633, 0, 0.2, 0, -0.18289633, 0, 0.08092547, -0.22190857, -1.1960337, 3.4345627)
+
 [node name="Map_StraightHall(East)" parent="MapSegments" unique_id=2085847056 instance=ExtResource("4_vniyg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.842575, 0, -15.002707)
 
@@ -377,9 +409,6 @@ shape = SubResource("BoxShape3D_2golg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MapSegments/Map_SpawnRoom/StaticBody3D" unique_id=1347577617]
 shape = SubResource("ConcavePolygonShape3D_5dic8")
-
-[node name="Lockers" parent="MapSegments" unique_id=1407267677 instance=ExtResource("17_x8m0e")]
-transform = Transform3D(0.51867276, 0, 0.85497284, 0, 1, 0, -0.85497284, 0, 0.51867276, 7.44, -1.746, -11.117)
 
 [node name="Document" parent="." unique_id=910357002 instance=ExtResource("14_6nvh2")]
 transform = Transform3D(1, 0, 0, 0, 0.6375339, 0.77042234, 0, -0.77042234, 0.6375339, -0.8667425, -0.8023015, -3.1790586)
