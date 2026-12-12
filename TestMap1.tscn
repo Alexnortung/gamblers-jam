@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://bvoriqfhn3f0s" path="res://Assets/Map/Map.MediumRoom.glb" id="12_iq3v3"]
 [ext_resource type="PackedScene" uid="uid://i23fb8ikca3e" path="res://Assets/Decorations/BagsOfTrash2.glb" id="13_k7jb8"]
 [ext_resource type="PackedScene" uid="uid://om3dwg170xm3" path="res://Assets/Decorations/BagsOfTrash4.glb" id="14_1tvo3"]
+[ext_resource type="PackedScene" uid="uid://ge6hkmmitoc0" path="res://Assets/Decorations/Crate1.glb" id="14_3stma"]
 [ext_resource type="PackedScene" uid="uid://6lj0doa6u8fn" path="res://item/document/document.tscn" id="14_6nvh2"]
 [ext_resource type="Script" uid="uid://xkhg8msoavhb" path="res://structures/areas/exit/exit.gd" id="14_iq3v3"]
 [ext_resource type="PackedScene" uid="uid://bm40bwcuvrn1q" path="res://Assets/Decorations/Bed3.glb" id="15_nmxkd"]
@@ -146,6 +147,54 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.3
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MapSegments/Map_OperatingRooms/StaticBody3D" unique_id=1191013457]
 shape = SubResource("ConcavePolygonShape3D_hqme1")
 
+[node name="Gurney1" parent="MapSegments/Map_OperatingRooms" unique_id=703511281 instance=ExtResource("20_m721b")]
+transform = Transform3D(0.19400898, 0, 0.98099977, 0, 1, 0, -0.98099977, 0, 0.19400898, 6.723095, -0.9610137, -5.8396893)
+
+[node name="Gurney2" parent="MapSegments/Map_OperatingRooms" unique_id=1535186580 instance=ExtResource("20_m721b")]
+transform = Transform3D(0.19400898, 0, 0.98099977, 0, 1, 0, -0.98099977, 0, 0.19400898, 6.723095, -0.9610137, -3.8563035)
+
+[node name="Gurney3" parent="MapSegments/Map_OperatingRooms" unique_id=715649798 instance=ExtResource("20_m721b")]
+transform = Transform3D(0.80026406, 0, 0.59964776, 0, 1, 0, -0.59964776, 0, 0.80026406, 8.386619, -0.9610137, 6.137891)
+
+[node name="Gurney4" parent="MapSegments/Map_OperatingRooms" unique_id=1340822810 instance=ExtResource("20_m721b")]
+transform = Transform3D(0.19400898, 0, 0.98099977, 0, 1, 0, -0.98099977, 0, 0.19400898, 8.386619, -0.9610137, 8.458693)
+
+[node name="Gurney5" parent="MapSegments/Map_OperatingRooms" unique_id=2113623601 instance=ExtResource("19_nmxkd")]
+transform = Transform3D(0.4793233, 0, 0.8776384, 0, 1, 0, -0.8776384, 0, 0.4793233, 4.085678, -0.9766618, 4.112507)
+
+[node name="BagsOfTrash2" parent="MapSegments/Map_OperatingRooms" unique_id=1724968301 instance=ExtResource("13_k7jb8")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 6.2506437, -1.3096884, -3.585717)
+
+[node name="BagsOfTrash4" parent="MapSegments/Map_OperatingRooms" unique_id=743571217 instance=ExtResource("14_1tvo3")]
+transform = Transform3D(0.17890057, 0, 0.35776332, 0, 0.4, 0, -0.35776332, 0, 0.17890057, 7.8611403, -1.2858454, 2.8486738)
+
+[node name="Gurney6" parent="MapSegments/Map_OperatingRooms" unique_id=1627849147 instance=ExtResource("20_m721b")]
+transform = Transform3D(0.6022701, 0, 0.79829234, 0, 1, 0, -0.79829234, 0, 0.6022701, -2.073162, -0.9610146, 4.8381605)
+
+[node name="Gurney7" parent="MapSegments/Map_OperatingRooms" unique_id=1047938588 instance=ExtResource("19_nmxkd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5213966, -0.97666216, 7.207155)
+
+[node name="Gurney8" parent="MapSegments/Map_OperatingRooms" unique_id=618144633 instance=ExtResource("20_m721b")]
+transform = Transform3D(0.6022701, 0, 0.79829234, 0, 1, 0, -0.79829234, 0, 0.6022701, -2.4503212, -0.9610146, -7.524989)
+
+[node name="Gurney10" parent="MapSegments/Map_OperatingRooms" unique_id=1357816469 instance=ExtResource("20_m721b")]
+transform = Transform3D(0.2805893, 0, 0.959828, 0, 1, 0, -0.959828, 0, 0.2805893, -2.4503212, -0.9610146, -5.6673136)
+
+[node name="Gurney9" parent="MapSegments/Map_OperatingRooms" unique_id=10832596 instance=ExtResource("19_nmxkd")]
+transform = Transform3D(0.29913804, 0, 0.95420986, 0, 1, 0, -0.95420986, 0, 0.29913804, -2.8985558, -0.97666216, -3.2239497)
+
+[node name="Crate1" parent="MapSegments/Map_OperatingRooms" unique_id=1624439945 instance=ExtResource("14_3stma")]
+transform = Transform3D(0.17309898, 0, 0.10018355, 0, 0.2, 0, -0.10018355, 0, 0.17309898, -4.964306, -1.2004242, 3.2960367)
+
+[node name="Crate2" parent="MapSegments/Map_OperatingRooms" unique_id=868852893 instance=ExtResource("14_3stma")]
+transform = Transform3D(0.18307084, 0, -0.08052993, 0, 0.19999999, 0, 0.08052993, 0, 0.18307084, -4.516712, -1.2004242, 3.3519897)
+
+[node name="Crate3" parent="MapSegments/Map_OperatingRooms" unique_id=1161477708 instance=ExtResource("14_3stma")]
+transform = Transform3D(0.18307084, 0, -0.08052993, 0, 0.19999999, 0, 0.08052993, 0, 0.18307084, -4.8358307, -0.9921893, 3.3879876)
+
+[node name="BagsOfTrash3" parent="MapSegments/Map_OperatingRooms" unique_id=1638588938 instance=ExtResource("13_k7jb8")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -2.6082401, -1.283863, 3.3801048)
+
 [node name="Map_HallwayBend(SW)" parent="MapSegments" unique_id=1894318582 instance=ExtResource("8_g068x")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -35.448284, 0.79158616, -3.998808)
 
@@ -175,10 +224,10 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.96
 [node name="Bed8" parent="MapSegments/Map_BigRoom" unique_id=92245709 instance=ExtResource("12_0gxox")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.950203, -1.2357384, 6.332178)
 
-[node name="BagsOfTrash2" parent="MapSegments/Map_BigRoom" unique_id=1724968301 instance=ExtResource("13_k7jb8")]
+[node name="BagsOfTrash2" parent="MapSegments/Map_BigRoom" unique_id=1340129958 instance=ExtResource("13_k7jb8")]
 transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, 12.6143, -1.4861614, 7.725095)
 
-[node name="BagsOfTrash4" parent="MapSegments/Map_BigRoom" unique_id=743571217 instance=ExtResource("14_1tvo3")]
+[node name="BagsOfTrash4" parent="MapSegments/Map_BigRoom" unique_id=686199996 instance=ExtResource("14_1tvo3")]
 transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, -0.6172333, -1.4881452, 2.5196419)
 
 [node name="BagsOfTrash5" parent="MapSegments/Map_BigRoom" unique_id=1044840729 instance=ExtResource("14_1tvo3")]
@@ -202,10 +251,10 @@ transform = Transform3D(-0.5160869, 0, -0.8565362, 0, 1, 0, 0.8565362, 0, -0.516
 [node name="BagsOfTrash1" parent="MapSegments/Map_BigRoom" unique_id=1516588736 instance=ExtResource("18_1tvo3")]
 transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, 6.4419594, -1.6039059, 8.037349)
 
-[node name="Gurney2" parent="MapSegments/Map_BigRoom" unique_id=2113623601 instance=ExtResource("19_nmxkd")]
+[node name="Gurney2" parent="MapSegments/Map_BigRoom" unique_id=585480066 instance=ExtResource("19_nmxkd")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.45617294, -1.1789622, 2.208599)
 
-[node name="Gurney1" parent="MapSegments/Map_BigRoom" unique_id=703511281 instance=ExtResource("20_m721b")]
+[node name="Gurney1" parent="MapSegments/Map_BigRoom" unique_id=1264612735 instance=ExtResource("20_m721b")]
 transform = Transform3D(-0.9550141, 0, 0.29656038, 0, 1, 0, -0.29656038, 0, -0.9550141, -8.673794, -1.1633137, -7.1479435)
 
 [node name="Berrel1" parent="MapSegments/Map_BigRoom" unique_id=1381211564 instance=ExtResource("21_m721b")]
@@ -264,12 +313,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.465, -0.747, 7.997)
 shape = SubResource("ConcavePolygonShape3D_0gxox")
 
 [node name="Map_HallwayBend(North)" parent="MapSegments" unique_id=105271160 instance=ExtResource("8_g068x")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.76503, 0.78526175, -42.59244)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.4331, 0.78526175, -42.59244)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MapSegments/Map_HallwayBend(North)" unique_id=1470605617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3373108, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MapSegments/Map_HallwayBend(North)/StaticBody3D" unique_id=1928161005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30467606, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_k7jb8")
 
 [node name="Map_SmallRoom2(West)" parent="MapSegments" unique_id=1440770570 instance=ExtResource("5_vniyg")]
