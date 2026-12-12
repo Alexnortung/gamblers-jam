@@ -21,7 +21,7 @@ func _on_player_reached_exit(player: Player) -> void:
 		if not is_group_satisfied:
 			return
 	# can only be completed if you have done all the other tasks
-	var remaining_tasks: Array[Task] = Tasks.active_tasks()
+	var remaining_tasks: Array[Task] = player.task_manager.active_tasks()
 	if (remaining_tasks.size() == 1 and remaining_tasks[0] == self) or remaining_tasks.size() == 0:
 		complete()
 		Events.player_reached_exit.disconnect(_on_player_reached_exit)

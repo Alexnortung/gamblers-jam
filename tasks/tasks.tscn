@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://dvn7raogwb1ro"]
-
-[ext_resource type="Script" uid="uid://w8q2t8nv6rpm" path="res://tasks/tasks.gd" id="1_sg0ql"]
-[ext_resource type="Script" uid="uid://dc1sja20ijbqr" path="res://tasks/task.gd" id="2_pfdl8"]
-[ext_resource type="Resource" uid="uid://bcw0nrmps4f7i" path="res://tasks/tasks/escape.tres" id="3_pfdl8"]
-
-[node name="Tasks" type="Node" unique_id=1328133158]
-script = ExtResource("1_sg0ql")
-tasks = Array[ExtResource("2_pfdl8")]([ExtResource("3_pfdl8")])

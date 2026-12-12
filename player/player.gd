@@ -21,6 +21,9 @@ enum Hand {
 @onready var ray: RayCast3D = $Pivot/Camera3D/RayCast3D
 @onready var interact_text: Label = $CanvasLayer/Control/InteractText
 @onready var horror_overlay: ColorRect = $CanvasLayer/Control/HorrorOverlay
+@onready var task_tracker := $CanvasLayer/TaskTracker
+
+@export var task_manager: TaskManager
 
 var dragged_door: Node = null
 var bob_time: float = 0.0
@@ -101,6 +104,7 @@ func _physics_process(delta: float) -> void:
 		interact_text.text = ""
 
 func _ready() -> void:
+	task_tracker.task_manager = task_manager
 	base_pivot_y = pivot.position.y
 	base_left_pos = left_hand_slot.position
 	base_right_pos = right_hand_slot.position

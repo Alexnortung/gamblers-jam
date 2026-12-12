@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 Events="*uid://nrkjatjmhfhp"
-Tasks="*uid://dvn7raogwb1ro"
 
 [display]
 
