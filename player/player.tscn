@@ -15,7 +15,7 @@ shader_parameter/dirt_texture = ExtResource("3_g1dw6")
 shader_parameter/dirt_strength = 0.46400002204
 shader_parameter/darken_strength = 0.7470000354825
 shader_parameter/vignette_strength = 0.8230000390925
-shader_parameter/grain_strength = 0.0
+shader_parameter/grain_strength = 0.015
 shader_parameter/dirt_scale = Vector2(1, 1)
 shader_parameter/dirt_offset = Vector2(0, 0)
 

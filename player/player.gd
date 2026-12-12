@@ -36,9 +36,17 @@ var stagger_timer: float = 0.0
 var wounded: bool = false
 var noise_timer: float = 0.0
 var fov_kick: float = 0.0
+var warmup_step: int = -1
+var warmup_curtain: ColorRect = null
+var warmup_saved_pos: Vector3 = Vector3.ZERO
+var warmup_saved_rot_y: float = 0.0
+var warmup_saved_pivot_x: float = 0.0
+var warmup_saved_ghost_pos: Vector3 = Vector3.ZERO
 
 
 func _physics_process(delta: float) -> void:
+	if warmup_step >= 0:
+		return
 	label.text = "FPS : " + str(Engine.get_frames_per_second())
 	# Add the gravity.
 	if not is_on_floor():
@@ -159,6 +167,73 @@ func _ready() -> void:
 	if right_starting_item:
 		var item = right_starting_item.scene.instantiate() as Item
 		equip_item(item, Hand.Right)
+	_start_warmup()
+
+func _start_warmup() -> void:
+	if DisplayServer.get_name() == "headless":
+		set_process(false)
+		return
+	var canvas := get_node_or_null("CanvasLayer")
+	if canvas:
+		warmup_curtain = ColorRect.new()
+		warmup_curtain.color = Color(0.0, 0.0, 0.0, 1.0)
+		warmup_curtain.set_anchors_preset(Control.PRESET_FULL_RECT)
+		warmup_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var loading_lbl := Label.new()
+		loading_lbl.text = "Loading..."
+		loading_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		loading_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		loading_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
+		loading_lbl.add_theme_font_size_override("font_size", 28)
+		loading_lbl.add_theme_color_override("font_color", Color(0.75, 0.75, 0.75, 0.85))
+		warmup_curtain.add_child(loading_lbl)
+		canvas.add_child(warmup_curtain)
+	warmup_saved_pos = global_position
+	warmup_saved_rot_y = rotation.y
+	warmup_saved_pivot_x = pivot.rotation.x
+	if ghost is Node3D:
+		warmup_saved_ghost_pos = (ghost as Node3D).global_position
+	warmup_step = 0
+	set_process(true)
+
+func _process(_delta: float) -> void:
+	if warmup_step < 0:
+		set_process(false)
+		return
+	warmup_step += 1
+	match warmup_step:
+		1:
+			global_position = Vector3(-2.0, 0.04, -5.0)
+			rotation.y = 0.0
+			pivot.rotation.x = 0.0
+			if ghost and ghost.has_method("set_warmup"):
+				ghost.set_warmup(true, Vector3(-2.0, 0.04, -8.5))
+		2:
+			rotation.y = PI * 0.5
+		3:
+			rotation.y = PI
+		4:
+			rotation.y = -PI * 0.5
+		5:
+			global_position = Vector3(17.0, 0.04, -10.5)
+			rotation.y = 0.0
+			if ghost and ghost.has_method("set_warmup"):
+				ghost.set_warmup(true, Vector3(17.0, 0.04, -13.2))
+		6:
+			global_position = warmup_saved_pos
+			rotation.y = warmup_saved_rot_y
+			pivot.rotation.x = warmup_saved_pivot_x
+			if ghost and ghost.has_method("set_warmup"):
+				ghost.set_warmup(false, warmup_saved_ghost_pos)
+			var left_item := get_hand_item(Hand.Left)
+			if left_item and left_item.get("max_charge") != null:
+				left_item.set("charge", left_item.get("max_charge"))
+			warmup_step = -1
+			set_process(false)
+			if warmup_curtain:
+				var tw := create_tween()
+				tw.tween_property(warmup_curtain, "modulate:a", 0.0, 0.45)
+				tw.tween_callback(warmup_curtain.queue_free)
 		
 
 func get_hand_slot(hand: Hand) -> Marker3D:
@@ -238,6 +313,8 @@ func _find_item_for(receiver: ItemReceiver) -> Item:
 	
 
 func _unhandled_input(event: InputEvent) -> void:
+	if warmup_step >= 0:
+		return
 	if event.is_action_pressed("interact") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var target := ray.get_collider() if ray.is_colliding() else null
 		if target:

@@ -21,7 +21,7 @@ const SCREAM_SCARY: AudioStream = preload("res://Assets/Audio/sfx/ghost_scream_s
 @onready var los_ray: RayCast3D = $LOSRay
 @onready var body_pivot: Node3D = $BodyPivot
 @onready var head_pivot: Node3D = $BodyPivot/HeadPivot
-@onready var dark_particles: GPUParticles3D = $BodyPivot/DarkParticles
+@onready var dark_particles: CPUParticles3D = $BodyPivot/DarkParticles
 @onready var jumpscare_audio: AudioStreamPlayer = $JumpscareAudio
 @onready var scare_drop_audio: AudioStreamPlayer = $ScareDropAudio
 @onready var chase_audio: AudioStreamPlayer3D = $ChaseAudio
@@ -700,6 +700,26 @@ func _collect_void_materials(n: Node) -> void:
 					void_mats.append(mat)
 	for c in n.get_children():
 		_collect_void_materials(c)
+
+func set_warmup(active: bool, pos: Vector3) -> void:
+	global_position = pos
+	if active:
+		set_physics_process(false)
+		visible = true
+		dissolve_val = 0.25
+		glitch_val = 0.55
+		_face_player()
+		for mat in void_mats:
+			mat.set_shader_parameter("glitch_amount", glitch_val)
+			mat.set_shader_parameter("dissolve", dissolve_val)
+		if dark_particles:
+			dark_particles.emitting = true
+		return
+	set_physics_process(true)
+	_enter_dormant(randf_range(24.0, 36.0))
+	for mat in void_mats:
+		mat.set_shader_parameter("glitch_amount", 0.0)
+		mat.set_shader_parameter("dissolve", 0.0)
 
 func _update_visual_fx(delta: float, looked_at: bool) -> void:
 	var target_glitch := 0.08

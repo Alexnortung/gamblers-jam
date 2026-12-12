@@ -88,17 +88,6 @@ material = SubResource("StandardMaterial3D_eye")
 radius = 0.008
 height = 0.016
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ash"]
-emission_shape = 3
-emission_box_extents = Vector3(0.28, 0.9, 0.2)
-direction = Vector3(0, 1, 0)
-spread = 28.0
-initial_velocity_min = 0.12
-initial_velocity_max = 0.38
-gravity = Vector3(0, 0.18, 0)
-scale_min = 0.5
-scale_max = 1.2
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ash"]
 transparency = 1
 shading_mode = 0
@@ -204,12 +193,20 @@ mesh = SubResource("SphereMesh_eye")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.046, 0.1, -0.145)
 mesh = SubResource("SphereMesh_eye")
 
-[node name="DarkParticles" type="GPUParticles3D" parent="BodyPivot" unique_id=1894012030]
+[node name="DarkParticles" type="CPUParticles3D" parent="BodyPivot" unique_id=1894012030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-amount = 28
+amount = 20
 lifetime = 1.4
-process_material = SubResource("ParticleProcessMaterial_ash")
-draw_pass_1 = SubResource("QuadMesh_ash")
+mesh = SubResource("QuadMesh_ash")
+emission_shape = 3
+emission_box_extents = Vector3(0.28, 0.9, 0.2)
+direction = Vector3(0, 1, 0)
+spread = 28.0
+gravity = Vector3(0, 0.18, 0)
+initial_velocity_min = 0.12
+initial_velocity_max = 0.38
+scale_amount_min = 0.5
+scale_amount_max = 1.2
 
 [node name="JumpscareAudio" type="AudioStreamPlayer" parent="." unique_id=1894012014]
 stream = ExtResource("2_jsfx")
