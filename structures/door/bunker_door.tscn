@@ -8,14 +8,17 @@ size = Vector3(1.2885132, 1.9937134, 0.29736328)
 
 [node name="BunkerDoor" type="Node3D" unique_id=1935008044 node_paths=PackedStringArray("mainDoor")]
 script = ExtResource("1_ijfpn")
-mainDoor = NodePath("BunkerDoor2")
+mainDoor = NodePath("BunkerDoor2/BunkerDoor")
 
 [node name="BunkerDoor2" parent="." unique_id=1085495364 groups=["door"] instance=ExtResource("1_sw5tp")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="BunkerDoor2" unique_id=1071967375 groups=["door"]]
+[node name="StaticBody3D" type="StaticBody3D" parent="BunkerDoor2/BunkerDoor" parent_id_path=PackedInt32Array(1085495364, 585021239) index="0" unique_id=1071967375 groups=["door"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64692885, -1.7581617e-05, 0.14858446)
 collision_layer = 3
 collision_mask = 3
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BunkerDoor2/StaticBody3D" unique_id=1801406854]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BunkerDoor2/BunkerDoor/StaticBody3D" unique_id=1801406854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011291504, 0.0032653809, -0.0007324219)
 shape = SubResource("BoxShape3D_2golg")
+
+[editable path="BunkerDoor2"]
