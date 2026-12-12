@@ -13,7 +13,7 @@ config_version=5
 config/name="TheBunker"
 run/main_scene="uid://cxbi6yad86pp4"
 config/features=PackedStringArray("4.7")
-config/icon="res://icon.svg"
+config/icon="uid://da0fw0j201hei"
 
 [autoload]
 
@@ -31,10 +31,6 @@ window/stretch/aspect="expand"
 [editor]
 
 movie_writer/movie_file="C:/Games/video_slideshow.ogv"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/rubonnek.quest_manager/plugin.cfg")
 
 [filesystem]
 
