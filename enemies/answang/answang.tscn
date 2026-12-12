@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://btp2w14llvsr6"]
+
+[ext_resource type="Script" uid="uid://cphunexpeo375" path="res://enemies/answang/answang.gd" id="1_cycy2"]
+[ext_resource type="AudioStream" uid="uid://mhrekoc0mdof" path="res://Assets/Audio/jumpscare.mp3" id="1_f4umn"]
+[ext_resource type="BehaviorTree" uid="uid://c7lnn2q5cd7v1" path="res://enemies/answang/answang_bt.tres" id="2_mkutg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_assx2"]
+radius = 0.32
+height = 2.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_2golg"]
+size = Vector3(1, 2.1227722, 1)
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_cycy2"]
+
+[node name="Answang" type="CharacterBody3D" unique_id=1739670586]
+collision_layer = 16
+collision_mask = 17
+script = ExtResource("1_cycy2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1674084291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("CapsuleShape3D_assx2")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1098421222]
+path_desired_distance = 0.6
+target_desired_distance = 0.8
+height = 2.1
+radius = 0.35
+
+[node name="Body" type="Node3D" parent="." unique_id=1984454387]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=1934574850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0410309, 0)
+mesh = SubResource("BoxMesh_2golg")
+
+[node name="JumpscareAudio" type="AudioStreamPlayer" parent="." unique_id=596613823]
+stream = ExtResource("1_f4umn")
+volume_db = 4.0
+
+[node name="ScareAudio" type="AudioStreamPlayer3D" parent="." unique_id=674032376]
+stream = ExtResource("1_f4umn")
+volume_db = 4.0
+
+[node name="BTPlayer" type="BTPlayer" parent="." unique_id=750803694]
+behavior_tree = ExtResource("2_mkutg")
+blackboard_plan = SubResource("BlackboardPlan_cycy2")

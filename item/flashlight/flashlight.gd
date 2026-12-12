@@ -1,3 +1,4 @@
+class_name CrankableFlashlight
 extends Item
 
 @onready var light: Light3D = $LightSource
