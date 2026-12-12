@@ -20,30 +20,41 @@ enum Hand {
 @onready var ray: RayCast3D = $Pivot/Camera3D/RayCast3D
 @onready var interact_text: Label = $CanvasLayer/Control/InteractText
 @onready var horror_overlay: ColorRect = $CanvasLayer/Control/HorrorOverlay
+@onready var footsteps_audio: AudioStreamPlayer3D = $FootstepsAudio
+@onready var label: Label = $CanvasLayer/Control/Label
 
 var dragged_door: Node = null
 var bob_time: float = 0.0
 var bob_blend: float = 0.0
 var mouse_sway: Vector2 = Vector2.ZERO
+var footstep_pos: float = 0.0
 var base_left_pos: Vector3 = Vector3.ZERO
 var base_right_pos: Vector3 = Vector3.ZERO
 var ghost: Node = null
 var overlay_mat: ShaderMaterial = null
+var stagger_timer: float = 0.0
+var wounded: bool = false
+var noise_timer: float = 0.0
+var fov_kick: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
+	label.text = "FPS : " + str(Engine.get_frames_per_second())
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
+	stagger_timer = maxf(0.0, stagger_timer - delta)
+	noise_timer = maxf(0.0, noise_timer - delta)
+	var move_speed: float = float(SPEED) * (0.52 if stagger_timer > 0.0 else 1.0)
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		velocity.x = direction.x * move_speed
+		velocity.z = direction.z * move_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, move_speed)
+		velocity.z = move_toward(velocity.z, 0, move_speed)
 	
 	move_and_slide()
 
@@ -58,6 +69,19 @@ func _physics_process(delta: float) -> void:
 	bob_blend = lerpf(bob_blend, 1.0 if moving else 0.0, 6.5 * delta)
 	if moving:
 		bob_time += delta * 9.0 * speed_ratio
+	if footsteps_audio:
+		if moving:
+			if not footsteps_audio.playing:
+				footsteps_audio.play(footstep_pos)
+		elif footsteps_audio.playing:
+			footstep_pos = footsteps_audio.get_playback_position()
+			footsteps_audio.stop()
+	if moving and noise_timer <= 0.0:
+		noise_timer = 0.55
+		_emit_noise(global_position, 8.5)
+	if left_item and left_item.get("is_cranking") and not left_item.get("is_jammed") and ghost and bool(ghost.get("final_hunt")) and noise_timer <= 0.0:
+		noise_timer = 0.75
+		_emit_noise(global_position, 14.0)
 
 	var breath := sin(Time.get_ticks_msec() * 0.0017) * 0.011 * (1.0 - bob_blend * 0.6)
 	var step_x := cos(bob_time * 0.5)
@@ -74,6 +98,8 @@ func _physics_process(delta: float) -> void:
 	)
 	camera.position = camera.position.lerp(cam_target_pos, 7.5 * delta)
 	camera.rotation = camera.rotation.lerp(cam_target_rot, 7.0 * delta)
+	fov_kick = lerpf(fov_kick, 0.0, 5.0 * delta)
+	camera.fov = lerpf(camera.fov, 64.0 - fov_kick, 10.0 * delta)
 
 	mouse_sway = mouse_sway.lerp(Vector2.ZERO, 8.0 * delta)
 	var hand_offset := Vector3(
@@ -86,8 +112,10 @@ func _physics_process(delta: float) -> void:
 
 	if overlay_mat:
 		var t := float(ghost.get("interference")) if ghost else 0.0
-		overlay_mat.set_shader_parameter("vignette_intensity", lerpf(0.35, 0.85, t))
-		overlay_mat.set_shader_parameter("grain_amount", lerpf(0.035, 0.11, t))
+		var base_vig := 0.84 if wounded else 0.62
+		var base_grain := 0.035 if wounded else 0.015
+		overlay_mat.set_shader_parameter("vignette_strength", lerpf(base_vig, 0.98, t))
+		overlay_mat.set_shader_parameter("grain_strength", lerpf(base_grain, 0.085, t))
 	
 	if dragged_door:
 		interact_text.text = ""
@@ -218,14 +246,20 @@ func _unhandled_input(event: InputEvent) -> void:
 				if door and door.has_method("start_drag") and door.locked and door.key_id:
 					for hand in [Hand.Right, Hand.Left]:
 						var item := get_hand_item(hand)
-						if item.is_in_group("keys") and item.key_id == door.key_id:
-							door.locked = false;
-							door.key_id = "";
+						if item and item.is_in_group("keys") and item.get("key_id") == door.key_id:
+							door.unlock()
+							door.key_id = ""
+							if item.get_parent():
+								item.get_parent().remove_child(item)
 							item.queue_free()
-							
-				if door and door.has_method("start_drag") and not door.locked:
-					dragged_door = door
-					dragged_door.start_drag()
+							break
+				if door and door.has_method("start_drag"):
+					_emit_noise(door.global_position, 14.5)
+					if door.locked:
+						door.rattle()
+					else:
+						dragged_door = door
+						dragged_door.start_drag()
 			elif target is Item:
 				pickup_item(target)
 			else:
@@ -259,3 +293,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		drop_item()
 	elif event.is_action_pressed("use_item"):
 		use_equipped_item()
+
+func apply_catch_penalty() -> void:
+	wounded = true
+	stagger_timer = 3.2
+	var light_item := get_hand_item(Hand.Left)
+	if light_item:
+		light_item.set("charge", 0.0)
+	if overlay_mat:
+		overlay_mat.set_shader_parameter("vignette_strength", 0.84)
+		overlay_mat.set_shader_parameter("grain_strength", 0.035)
+
+func pulse_scare_fov(amount: float = 4.5) -> void:
+	fov_kick = maxf(fov_kick, amount)
+
+func _emit_noise(pos: Vector3, radius: float) -> void:
+	if ghost and ghost.has_method("hear_noise"):
+		ghost.hear_noise(pos, radius)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b3tl3qq8ge5pv" path="res://player/player.gd" id="1_4flbx"]
 [ext_resource type="Shader" uid="uid://sc77ch6k2u2b" path="res://player/horror_overlay.gdshader" id="2_horror"]
 [ext_resource type="Texture2D" uid="uid://5jviku106353" path="res://Assets/decals/dirt/dirt_overlay_2-Photoroom.png" id="3_g1dw6"]
+[ext_resource type="AudioStream" uid="uid://dl1urmn75cmi8" path="res://Assets/Audio/sfx/concrete-footsteps.mp3" id="4_steps"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2golg"]
 
@@ -14,7 +15,7 @@ shader_parameter/dirt_texture = ExtResource("3_g1dw6")
 shader_parameter/dirt_strength = 0.46400002204
 shader_parameter/darken_strength = 0.7470000354825
 shader_parameter/vignette_strength = 0.8230000390925
-shader_parameter/grain_strength = 0.015
+shader_parameter/grain_strength = 0.0
 shader_parameter/dirt_scale = Vector2(1, 1)
 shader_parameter/dirt_offset = Vector2(0, 0)
 
@@ -22,6 +23,9 @@ shader_parameter/dirt_offset = Vector2(0, 0)
 font_size = 34
 outline_size = 9
 outline_color = Color(0.91228896, 0.9122889, 0.91228884, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yw30f"]
+font_size = 32
 
 [node name="Player" type="CharacterBody3D" unique_id=626170608 groups=["player"]]
 slide_on_ceiling = false
@@ -52,6 +56,14 @@ shape = SubResource("CylinderShape3D_2golg")
 [node name="Body" type="MeshInstance3D" parent="." unique_id=1972980390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_2golg")
+
+[node name="FootstepsAudio" type="AudioStreamPlayer3D" parent="." unique_id=1972980391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+stream = ExtResource("4_steps")
+volume_db = -4.0
+unit_size = 2.0
+max_distance = 14.0
+bus = &"SFX3D"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1029932450]
 
@@ -115,4 +127,17 @@ label_settings = SubResource("LabelSettings_oul6g")
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=1631954917]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0069444445
+anchor_top = 0.012345679
+anchor_right = 0.11024305
+anchor_bottom = 0.094135806
+text = "FPS : 50"
+label_settings = SubResource("LabelSettings_yw30f")
+horizontal_alignment = 1
+vertical_alignment = 1
 metadata/_edit_use_anchors_ = true

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bophppeetkngc" path="res://structures/generator/generator.gd" id="1_kt84u"]
 [ext_resource type="Script" uid="uid://b2t30a7ftkq5c" path="res://item/item_receiver.gd" id="1_l4aaj"]
+[ext_resource type="AudioStream" uid="uid://d3q3wqwjlgo1q" path="res://Assets/Audio/generator.mp3" id="3_gen"]
+[ext_resource type="AudioStream" uid="uid://b3hlondqn4hxq" path="res://Assets/Audio/generator_on_after_3sec.mp3" id="4_gen3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2golg"]
 
@@ -24,3 +26,19 @@ prompt = "[Click] Use fuel"
 missing_item_prompt = "Needs fuel"
 totalFuel = 4
 metadata/_custom_type_script = "uid://b2t30a7ftkq5c"
+
+[node name="GeneratorAudio" type="AudioStreamPlayer3D" parent="." unique_id=1530129255]
+stream = ExtResource("3_gen")
+unit_size = 3.5
+max_distance = 30.0
+bus = &"SFX3D"
+attenuation_filter_cutoff_hz = 1800.0
+attenuation_filter_db = -18.0
+
+[node name="AfterPowerAudio" type="AudioStreamPlayer3D" parent="." unique_id=1530129256]
+stream = ExtResource("4_gen3")
+unit_size = 4.0
+max_distance = 32.0
+bus = &"SFX3D"
+attenuation_filter_cutoff_hz = 2200.0
+attenuation_filter_db = -16.0

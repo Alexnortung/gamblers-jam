@@ -1,6 +1,9 @@
 [gd_scene format=4 uid="uid://ba6cw7bgdfno0"]
 
 [ext_resource type="Script" uid="uid://bnjren1ucvhbk" path="res://structures/door/door.gd" id="1_tecxe"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/sfx/door-handle.mp3" id="2_handle"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/sfx/door_creak.mp3" id="3_creak"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/sfx/door-unlocking.mp3" id="4_unlock"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_svw5v"]
 resource_name = "Material.076"
@@ -225,3 +228,24 @@ mesh = SubResource("ArrayMesh_n5hx5")
 [node name="DoorHandle2" type="MeshInstance3D" parent="MainDoor" unique_id=440994442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1454293, -0.067864664, 0.23369765)
 mesh = SubResource("ArrayMesh_tk0ae")
+
+[node name="HandleAudio" type="AudioStreamPlayer3D" parent="." unique_id=440994443]
+stream = ExtResource("2_handle")
+volume_db = -4.0
+unit_size = 2.0
+max_distance = 14.0
+bus = &"SFX3D"
+
+[node name="CreakAudio" type="AudioStreamPlayer3D" parent="." unique_id=440994444]
+stream = ExtResource("3_creak")
+volume_db = -5.0
+unit_size = 2.5
+max_distance = 16.0
+bus = &"SFX3D"
+
+[node name="UnlockAudio" type="AudioStreamPlayer3D" parent="." unique_id=440994445]
+stream = ExtResource("4_unlock")
+volume_db = -2.0
+unit_size = 2.5
+max_distance = 18.0
+bus = &"SFX3D"

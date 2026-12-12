@@ -4,6 +4,7 @@ extends Item
 @onready var spill_light: SpotLight3D = $SpillLight
 @onready var beam_cone: MeshInstance3D = $BeamCone
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var crank_audio: AudioStreamPlayer3D = $CrankAudio
 
 @export var charge := 25.0
 @export var crank_duration := 5.5
@@ -43,12 +44,16 @@ func use_other_hand() -> void:
 	is_cranking = true
 	crank_time = 0.0
 	animation_player.play("crank")
+	if crank_audio:
+		crank_audio.play()
 
 func jam() -> void:
 	if not is_jammed:
 		is_jammed = true
 		jam_angle = handle.rotation.x
 		animation_player.pause()
+		if crank_audio and crank_audio.playing:
+			crank_audio.stop()
 	# Clicking while jammed restarts the shake, so spamming keeps it stuck
 	if jam_tween:
 		jam_tween.kill()
@@ -66,6 +71,8 @@ func jam() -> void:
 func unjam():
 	is_jammed = false
 	animation_player.play()
+	if crank_audio:
+		crank_audio.play(crank_time)
 
 func _process(delta: float) -> void:
 	if is_cranking:
@@ -74,6 +81,8 @@ func _process(delta: float) -> void:
 			charge = clampf(charge + (max_possible_charge / crank_duration) * delta, 0.0, max_possible_charge)
 			if not animation_player.is_playing() or crank_time >= crank_duration:
 				is_cranking = false
+				if crank_audio:
+					crank_audio.stop()
 	else:
 		charge = clampf(charge - discharge_rate * delta, 0.0, max_charge)
 

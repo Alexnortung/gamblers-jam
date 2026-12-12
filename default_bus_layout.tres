@@ -1,0 +1,82 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://cmdq2lgwsiy4q"]
+
+[sub_resource type="AudioEffectLimiter" id="AudioEffectLimiter_j3pel"]
+ceiling_db = -1.0
+threshold_db = -3.0
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
+resource_name = "Reverb"
+predelay_msec = 110.0
+predelay_feedback = 0.45
+room_size = 0.85
+damping = 0.42
+spread = 0.9
+hipass = 0.1
+dry = 0.8
+wet = 0.45
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_g28q7"]
+cutoff_hz = 750.0
+resonance = 0.55
+db = 1
+
+[sub_resource type="AudioEffectStereoEnhance" id="AudioEffectStereoEnhance_n8wo2"]
+pan_pullout = 1.25
+time_pullout_ms = 14.0
+surround = 0.35
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_g28q7"]
+predelay_msec = 65.0
+predelay_feedback = 0.35
+room_size = 0.72
+damping = 0.55
+spread = 0.75
+dry = 0.9
+wet = 0.28
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_n8wo2"]
+threshold = -14.0
+ratio = 3.0
+gain = 1.5
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_n8wo2"]
+predelay_msec = 85.0
+predelay_feedback = 0.45
+room_size = 0.88
+damping = 0.35
+spread = 0.9
+wet = 0.36
+
+[resource]
+bus/0/effect/0/effect = SubResource("AudioEffectLimiter_j3pel")
+bus/0/effect/0/enabled = true
+bus/1/name = &"bgHUM"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectReverb_j3pel")
+bus/1/effect/0/enabled = true
+bus/1/effect/1/effect = SubResource("AudioEffectLowPassFilter_g28q7")
+bus/1/effect/1/enabled = true
+bus/1/effect/2/effect = SubResource("AudioEffectStereoEnhance_n8wo2")
+bus/1/effect/2/enabled = true
+bus/2/name = &"SFX3D"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("AudioEffectReverb_g28q7")
+bus/2/effect/0/enabled = true
+bus/2/effect/1/effect = SubResource("AudioEffectCompressor_n8wo2")
+bus/2/effect/1/enabled = true
+bus/3/name = &"Scream"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 4.0
+bus/3/send = &"Master"
+bus/3/effect/0/effect = SubResource("AudioEffectReverb_n8wo2")
+bus/3/effect/0/enabled = true

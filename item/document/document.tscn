@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://clo2egwo4vpj2"]
+
+[ext_resource type="PackedScene" uid="uid://cgrd611s2nqag" path="res://Assets/PrototypeModels/basicProps/document_file_binder.glb" id="1_jr1rk"]
+[ext_resource type="Script" uid="uid://di74rnielrl3k" path="res://item/document/document.gd" id="1_l2hxc"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jr1rk"]
+points = PackedVector3Array(-0.021905461, -0.15500681, -0.10255743, 0.027545827, 0.16090958, 0.1195713, -0.03033272, 0.14879112, 0.1110505, 0.021865768, 0.15628234, -0.103454284, 0.030264327, -0.1495328, 0.111572, -0.03033272, -0.14879112, 0.1110505, -0.028516449, 0.16528253, -0.07360777, 0.028297402, -0.16528253, -0.07877235, 0.033463493, 0.16525018, 0.039990097, -0.03368254, -0.16528253, 0.045154672, -0.03368254, 0.16528253, 0.045154672, -0.021905461, 0.15500681, -0.10255743, 0.033463493, -0.16528253, 0.039990097, 0.021865768, -0.15628234, -0.103454284, -0.028516449, -0.16528253, -0.07360777, 0.028297402, 0.16528253, -0.07877235, 0.030264327, 0.14950353, 0.111572)
+
+[node name="Document" type="RigidBody3D" unique_id=1469671445 groups=["document"]]
+script = ExtResource("1_l2hxc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1507403747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06789231, -1.1920929e-07, -0.13222098)
+shape = SubResource("ConvexPolygonShape3D_jr1rk")
+
+[node name="Sketchfab_Scene" parent="." unique_id=726524156 instance=ExtResource("1_jr1rk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06789231, -1.1920929e-07, -0.13222098)
+
+[editable path="Sketchfab_Scene"]

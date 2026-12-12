@@ -2,97 +2,242 @@
 
 [ext_resource type="Script" path="res://enemies/ghost/ghost.gd" id="1_ghost"]
 [ext_resource type="AudioStream" uid="uid://mhrekoc0mdof" path="res://Assets/Audio/jumpscare.mp3" id="2_jsfx"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/scare_drop_when ghost sees it.mp3" id="3_scare"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/sfx/ghost_chase.mp3" id="4_chase"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/sfx/ghost_scream_normal.mp3" id="5_screamn"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/sfx/haunted-passing-by.mp3" id="6_pass"]
+[ext_resource type="Shader" path="res://enemies/ghost/ghost_void.gdshader" id="7_void"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.32
-height = 2.1
+height = 2.25
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
-albedo_color = Color(0.04, 0.04, 0.05, 1)
-roughness = 0.92
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_void"]
+render_priority = 0
+shader = ExtResource("7_void")
+shader_parameter/base_color = Color(0.012, 0.012, 0.016, 1)
+shader_parameter/rim_color = Color(0.06, 0.08, 0.12, 1)
+shader_parameter/roughness_val = 0.94
+shader_parameter/glitch_amount = 0.0
+shader_parameter/dissolve = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pale"]
+render_priority = 0
+shader = ExtResource("7_void")
+shader_parameter/base_color = Color(0.24, 0.22, 0.2, 1)
+shader_parameter/rim_color = Color(0.08, 0.09, 0.11, 1)
+shader_parameter/roughness_val = 0.78
+shader_parameter/glitch_amount = 0.0
+shader_parameter/dissolve = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_socket"]
+albedo_color = Color(0.005, 0.005, 0.007, 1)
+roughness = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
-albedo_color = Color(0.85, 0.9, 0.95, 1)
+albedo_color = Color(0.75, 0.82, 0.88, 1)
 emission_enabled = true
-emission = Color(0.7, 0.78, 0.85, 1)
-emission_energy_multiplier = 0.9
+emission = Color(0.6, 0.68, 0.75, 1)
+emission_energy_multiplier = 0.45
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_torso"]
-material = SubResource("StandardMaterial3D_skin")
-radius = 0.2
+material = SubResource("ShaderMaterial_void")
+radius = 0.14
 height = 1.45
 
-[sub_resource type="SphereMesh" id="SphereMesh_hunch"]
-material = SubResource("StandardMaterial3D_skin")
-radius = 0.24
-height = 0.45
+[sub_resource type="BoxMesh" id="BoxMesh_shoulders"]
+material = SubResource("ShaderMaterial_void")
+size = Vector3(0.62, 0.22, 0.2)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_spine_spike"]
+material = SubResource("ShaderMaterial_void")
+radius = 0.045
+height = 0.36
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_arm"]
-material = SubResource("StandardMaterial3D_skin")
-radius = 0.055
-height = 1.15
+material = SubResource("ShaderMaterial_void")
+radius = 0.038
+height = 1.32
 
-[sub_resource type="SphereMesh" id="SphereMesh_head"]
-material = SubResource("StandardMaterial3D_skin")
-radius = 0.16
-height = 0.38
+[sub_resource type="BoxMesh" id="BoxMesh_claw"]
+material = SubResource("ShaderMaterial_pale")
+size = Vector3(0.018, 0.22, 0.018)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_neck"]
+material = SubResource("ShaderMaterial_void")
+radius = 0.055
+height = 0.36
+
+[sub_resource type="SphereMesh" id="SphereMesh_shroud"]
+material = SubResource("ShaderMaterial_void")
+radius = 0.175
+height = 0.44
+
+[sub_resource type="SphereMesh" id="SphereMesh_mask"]
+material = SubResource("ShaderMaterial_pale")
+radius = 0.115
+height = 0.34
+
+[sub_resource type="SphereMesh" id="SphereMesh_socket"]
+material = SubResource("StandardMaterial3D_socket")
+radius = 0.032
+height = 0.05
 
 [sub_resource type="SphereMesh" id="SphereMesh_eye"]
 material = SubResource("StandardMaterial3D_eye")
-radius = 0.016
-height = 0.032
+radius = 0.008
+height = 0.016
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ash"]
+emission_shape = 3
+emission_box_extents = Vector3(0.28, 0.9, 0.2)
+direction = Vector3(0, 1, 0)
+spread = 28.0
+initial_velocity_min = 0.12
+initial_velocity_max = 0.38
+gravity = Vector3(0, 0.18, 0)
+scale_min = 0.5
+scale_max = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ash"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.02, 0.02, 0.03, 0.65)
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_ash"]
+material = SubResource("StandardMaterial3D_ash")
+size = Vector2(0.14, 0.14)
 
 [node name="Ghost" type="CharacterBody3D" unique_id=1894012001 groups=["ghost"]]
 collision_layer = 16
 script = ExtResource("1_ghost")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1894012002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0)
 shape = SubResource("CapsuleShape3D_body")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1894012003]
 path_desired_distance = 0.6
 target_desired_distance = 0.8
 radius = 0.35
-height = 2.1
+height = 2.25
 
 [node name="LOSRay" type="RayCast3D" parent="." unique_id=1894012004]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
 target_position = Vector3(0, 0, -5)
 
 [node name="BodyPivot" type="Node3D" parent="." unique_id=1894012005]
 
 [node name="Torso" type="MeshInstance3D" parent="BodyPivot" unique_id=1894012006]
-transform = Transform3D(1, 0, 0, 0, 0.996195, -0.087156, 0, 0.087156, 0.996195, 0, 0.95, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 1.05, 0.03)
 mesh = SubResource("CapsuleMesh_torso")
 
-[node name="Hunch" type="MeshInstance3D" parent="BodyPivot" unique_id=1894012007]
-transform = Transform3D(1.3, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 1.56, 0.02)
-mesh = SubResource("SphereMesh_hunch")
+[node name="Shoulders" type="MeshInstance3D" parent="BodyPivot" unique_id=1894012007]
+transform = Transform3D(0.99026805, 0.1391731, 0, -0.13443081, 0.9565256, -0.25881904, -0.036020648, 0.2563003, 0.9659258, 0, 1.66, -0.04)
+mesh = SubResource("BoxMesh_shoulders")
+
+[node name="SpineBack" type="MeshInstance3D" parent="BodyPivot" unique_id=1894012019]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 1.48, 0.14)
+mesh = SubResource("CapsuleMesh_spine_spike")
+
+[node name="Neck" type="MeshInstance3D" parent="BodyPivot" unique_id=1894012020]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 1.9, -0.12)
+mesh = SubResource("CapsuleMesh_neck")
 
 [node name="LeftArm" type="MeshInstance3D" parent="BodyPivot" unique_id=1894012008]
-transform = Transform3D(0.984808, 0.173648, 0, -0.17101, 0.969846, 0.173648, 0.030154, -0.17101, 0.984808, -0.28, 1.05, -0.08)
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.24999999, 0.9330127, 0.25881904, 0.0669873, -0.25, 0.9659258, -0.34, 1.08, -0.12)
 mesh = SubResource("CapsuleMesh_arm")
+
+[node name="LeftClaw1" type="MeshInstance3D" parent="BodyPivot/LeftArm" unique_id=1894012021]
+transform = Transform3D(0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0, 1, -0.03, -0.7, -0.02)
+mesh = SubResource("BoxMesh_claw")
+
+[node name="LeftClaw2" type="MeshInstance3D" parent="BodyPivot/LeftArm" unique_id=1894012022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.73, -0.03)
+mesh = SubResource("BoxMesh_claw")
+
+[node name="LeftClaw3" type="MeshInstance3D" parent="BodyPivot/LeftArm" unique_id=1894012023]
+transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, 0.03, -0.7, -0.02)
+mesh = SubResource("BoxMesh_claw")
 
 [node name="RightArm" type="MeshInstance3D" parent="BodyPivot" unique_id=1894012009]
-transform = Transform3D(0.984808, -0.173648, 0, 0.17101, 0.969846, 0.173648, -0.030154, -0.17101, 0.984808, 0.28, 1.05, -0.08)
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.24999999, 0.9330127, 0.25881904, -0.0669873, -0.25, 0.9659258, 0.34, 1.08, -0.12)
 mesh = SubResource("CapsuleMesh_arm")
 
-[node name="HeadPivot" type="Node3D" parent="BodyPivot" unique_id=1894012010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.88, -0.06)
+[node name="RightClaw1" type="MeshInstance3D" parent="BodyPivot/RightArm" unique_id=1894012024]
+transform = Transform3D(0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0, 1, -0.03, -0.7, -0.02)
+mesh = SubResource("BoxMesh_claw")
 
-[node name="Head" type="MeshInstance3D" parent="BodyPivot/HeadPivot" unique_id=1894012011]
-transform = Transform3D(0.85, 0, 0, 0, 1.15, 0, 0, 0, 0.9, 0, 0.08, 0)
-mesh = SubResource("SphereMesh_head")
+[node name="RightClaw2" type="MeshInstance3D" parent="BodyPivot/RightArm" unique_id=1894012025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.73, -0.03)
+mesh = SubResource("BoxMesh_claw")
+
+[node name="RightClaw3" type="MeshInstance3D" parent="BodyPivot/RightArm" unique_id=1894012026]
+transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, 0.03, -0.7, -0.02)
+mesh = SubResource("BoxMesh_claw")
+
+[node name="HeadPivot" type="Node3D" parent="BodyPivot" unique_id=1894012010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, -0.18)
+
+[node name="SkullShroud" type="MeshInstance3D" parent="BodyPivot/HeadPivot" unique_id=1894012027]
+transform = Transform3D(0.9, 0, 0, 0, 1.18, 0, 0, 0, 0.95, 0, 0.08, 0.03)
+mesh = SubResource("SphereMesh_shroud")
+
+[node name="MaskFace" type="MeshInstance3D" parent="BodyPivot/HeadPivot" unique_id=1894012011]
+transform = Transform3D(0.84, 0, 0, 0, 1.25, 0, 0, 0, 0.72, 0, 0.05, -0.07)
+mesh = SubResource("SphereMesh_mask")
+
+[node name="LeftSocket" type="MeshInstance3D" parent="BodyPivot/HeadPivot" unique_id=1894012028]
+transform = Transform3D(1, 0, 0, 0, 1.2, 0, 0, 0, 0.6, -0.046, 0.1, -0.125)
+mesh = SubResource("SphereMesh_socket")
+
+[node name="RightSocket" type="MeshInstance3D" parent="BodyPivot/HeadPivot" unique_id=1894012029]
+transform = Transform3D(1, 0, 0, 0, 1.2, 0, 0, 0, 0.6, 0.046, 0.1, -0.125)
+mesh = SubResource("SphereMesh_socket")
 
 [node name="LeftEye" type="MeshInstance3D" parent="BodyPivot/HeadPivot" unique_id=1894012012]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0.1, -0.13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.046, 0.1, -0.145)
 mesh = SubResource("SphereMesh_eye")
 
 [node name="RightEye" type="MeshInstance3D" parent="BodyPivot/HeadPivot" unique_id=1894012013]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055, 0.1, -0.13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.046, 0.1, -0.145)
 mesh = SubResource("SphereMesh_eye")
+
+[node name="DarkParticles" type="GPUParticles3D" parent="BodyPivot" unique_id=1894012030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+amount = 28
+lifetime = 1.4
+process_material = SubResource("ParticleProcessMaterial_ash")
+draw_pass_1 = SubResource("QuadMesh_ash")
 
 [node name="JumpscareAudio" type="AudioStreamPlayer" parent="." unique_id=1894012014]
 stream = ExtResource("2_jsfx")
 volume_db = 4.0
+
+[node name="ScareDropAudio" type="AudioStreamPlayer" parent="." unique_id=1894012015]
+stream = ExtResource("3_scare")
+volume_db = 2.0
+
+[node name="ChaseAudio" type="AudioStreamPlayer3D" parent="." unique_id=1894012016]
+stream = ExtResource("4_chase")
+volume_db = -3.0
+unit_size = 5.0
+max_db = 1.0
+max_distance = 32.0
+bus = &"SFX3D"
+
+[node name="ScreamAudio" type="AudioStreamPlayer3D" parent="." unique_id=1894012017]
+stream = ExtResource("5_screamn")
+volume_db = 14.0
+unit_size = 20.0
+max_db = 16.0
+max_distance = 55.0
+bus = &"Scream"
+
+[node name="PassingAudio" type="AudioStreamPlayer3D" parent="." unique_id=1894012018]
+stream = ExtResource("6_pass")
+volume_db = -3.0
+unit_size = 3.5
+max_distance = 24.0
+bus = &"SFX3D"

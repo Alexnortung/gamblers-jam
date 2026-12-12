@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://di2yic165jmkc" path="res://item/flashlight/flashlight.gd" id="1_7pd5d"]
 [ext_resource type="PackedScene" uid="uid://cafbpld8hua2b" path="res://Assets/Flashlight_Model.glb" id="2_5pjnj"]
 [ext_resource type="Shader" uid="uid://dcc8ld4uufea0" path="res://item/flashlight/beam_cone.gdshader" id="3_beam"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/sfx/hand-crank-flashlight.mp3" id="4_crank"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_beam"]
 render_priority = 0
@@ -138,3 +139,10 @@ libraries/ = SubResource("AnimationLibrary_v2u1n")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=777249773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0077285767, 0.029785156, -0.059020996)
 shape = SubResource("BoxShape3D_2golg")
+
+[node name="CrankAudio" type="AudioStreamPlayer3D" parent="." unique_id=777249774]
+stream = ExtResource("4_crank")
+volume_db = -3.0
+unit_size = 2.0
+max_distance = 12.0
+bus = &"SFX3D"

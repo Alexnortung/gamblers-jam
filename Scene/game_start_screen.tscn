@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://cih635qtmtcwi"]
+
+[ext_resource type="Script" uid="uid://bhrfu27lvidfv" path="res://Scene/game_start_screen.gd" id="1_7e1o3"]
+[ext_resource type="FontFile" uid="uid://ce4mutkoxqm7k" path="res://Assets/font/BitcountGridDouble_Cursive-Regular.ttf" id="1_scbbq"]
+[ext_resource type="AudioStream" uid="uid://dlhwcwqqeanyi" path="res://Assets/Audio/sfx/typewriter (2).mp3" id="3_cd4r4"]
+[ext_resource type="Texture2D" uid="uid://cu8qh0xuj6f55" path="res://Assets/UI/controls/key-keyboard-wasd-outlined.png" id="4_5srek"]
+[ext_resource type="Texture2D" uid="uid://b15d6edt5jvuw" path="res://Assets/UI/controls/mouse-left-outlined.png" id="5_dhmlg"]
+[ext_resource type="Texture2D" uid="uid://dq78p00i8pgsl" path="res://Assets/UI/controls/key-q-outlined.png" id="6_jjbyu"]
+[ext_resource type="Texture2D" uid="uid://4cf1fqjvxj3s" path="res://Assets/UI/controls/key-c-outlined.png" id="6_vd1j7"]
+[ext_resource type="Texture2D" uid="uid://y628yrdv6gs2" path="res://Assets/UI/controls/key-space-outlined.png" id="8_582sg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fxc2s"]
+font = ExtResource("1_scbbq")
+font_size = 41
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5srek"]
+atlas = ExtResource("8_582sg")
+region = Rect2(0, 78.67865, 512, 351.50406)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jjbyu"]
+font = ExtResource("1_scbbq")
+font_size = 108
+
+[sub_resource type="LabelSettings" id="LabelSettings_5srek"]
+font = ExtResource("1_scbbq")
+font_size = 53
+
+[sub_resource type="LabelSettings" id="LabelSettings_582sg"]
+font = ExtResource("1_scbbq")
+font_size = 77
+outline_size = 10
+
+[node name="GameStartScreen" type="Control" unique_id=1492325898]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7e1o3")
+
+[node name="bg" type="ColorRect" parent="." unique_id=2147278938]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=811473791]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.00086805556
+anchor_top = 0.22376543
+anchor_right = 0.9930556
+anchor_bottom = 0.62808645
+label_settings = SubResource("LabelSettings_fxc2s")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SpaceButton" type="Sprite2D" parent="." unique_id=762821894]
+position = Vector2(565, 490.25)
+scale = Vector2(0.37804684, 0.21777341)
+texture = SubResource("AtlasTexture_5srek")
+
+[node name="controls" type="ColorRect" parent="." unique_id=444802042]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="KeyQOutlined" type="Sprite2D" parent="controls" unique_id=1857850379]
+position = Vector2(643.99994, 108.999985)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("6_jjbyu")
+
+[node name="Label" type="Label" parent="controls/KeyQOutlined" unique_id=2090564035]
+anchors_preset = -1
+anchor_left = 0.93671393
+anchor_top = 0.36057675
+anchor_right = 2.8351514
+anchor_bottom = 0.6652646
+offset_left = -52.710327
+offset_top = -256.0
+offset_right = -459.28967
+offset_bottom = -256.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- To Drop Items"
+label_settings = SubResource("LabelSettings_jjbyu")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="KeyQOutlined2" type="Sprite2D" parent="controls" unique_id=1819334087]
+position = Vector2(643.99994, 261)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("5_dhmlg")
+
+[node name="Label" type="Label" parent="controls/KeyQOutlined2" unique_id=1971565648]
+anchors_preset = -1
+anchor_left = 0.93671393
+anchor_top = 0.36057675
+anchor_right = 2.8351514
+anchor_bottom = 0.6652646
+offset_left = -52.710327
+offset_top = -256.0
+offset_right = -459.28967
+offset_bottom = -256.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- To Pick Items"
+label_settings = SubResource("LabelSettings_jjbyu")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="KeyQOutlined3" type="Sprite2D" parent="controls" unique_id=1424316836]
+position = Vector2(643.99994, 397)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("6_vd1j7")
+
+[node name="Label" type="Label" parent="controls/KeyQOutlined3" unique_id=1924662725]
+anchors_preset = -1
+anchor_left = 0.9732576
+anchor_top = 0.3722957
+anchor_right = 3.6314607
+anchor_bottom = 0.6769836
+offset_left = -256.0
+offset_top = -256.0
+offset_right = -256.0
+offset_bottom = -256.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- To Crank Flashlight"
+label_settings = SubResource("LabelSettings_jjbyu")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="KeyKeyboardWasdOutlined" type="Sprite2D" parent="controls" unique_id=573249934]
+position = Vector2(254.99997, 241.00008)
+scale = Vector2(0.583, 0.597)
+texture = ExtResource("4_5srek")
+
+[node name="Label" type="Label" parent="controls/KeyKeyboardWasdOutlined" unique_id=2068371140]
+anchors_preset = -1
+anchor_left = 0.14179134
+anchor_top = 0.841346
+anchor_right = 0.88593197
+anchor_bottom = 0.98392415
+offset_left = -261.09454
+offset_top = -256.0
+offset_right = -261.09454
+offset_bottom = -256.0
+text = "Main Control"
+label_settings = SubResource("LabelSettings_5srek")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SpaceButton" type="Sprite2D" parent="controls" unique_id=2126042161]
+position = Vector2(389.00006, 522.25006)
+scale = Vector2(0.37804684, 0.21777341)
+texture = ExtResource("8_582sg")
+
+[node name="Label" type="Label" parent="controls/SpaceButton" unique_id=1219116909]
+anchors_preset = -1
+anchor_left = 1.1237818
+anchor_top = 0.26735473
+anchor_right = 3.379641
+anchor_bottom = 0.7219727
+offset_left = -256.0
+offset_top = -256.0
+offset_right = -256.0
+offset_bottom = -256.0
+text = "- Press Space to Continue"
+label_settings = SubResource("LabelSettings_582sg")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Typewriter" type="AudioStreamPlayer" parent="." unique_id=971340387]
+stream = ExtResource("3_cd4r4")
+volume_db = 5.0
