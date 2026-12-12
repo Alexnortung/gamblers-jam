@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EscapeWithItemsTask" format=3 uid="uid://bcw0nrmps4f7i"]
+
+[ext_resource type="Script" uid="uid://dc1sja20ijbqr" path="res://tasks/task.gd" id="1_cauio"]
+[ext_resource type="Script" uid="uid://suotbagi4whc" path="res://tasks/tasks/escape_with_items.gd" id="2_q1kt5"]
+
+[resource]
+script = ExtResource("2_q1kt5")
+_description = "Escape"
+metadata/_custom_type_script = "uid://suotbagi4whc"

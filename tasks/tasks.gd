@@ -18,7 +18,9 @@ func start_run() -> void:
 	_on_task_changed()
 
 func active_tasks() -> Array[Task]:
-	return tasks.filter(func(t: Task): return t.is_active())
+	var active_tasks: Array[Task] = []
+	active_tasks.assign(tasks.filter(func(t: Task): return t.is_active()))
+	return active_tasks
 
 func _on_task_changed() -> void:
 	if _updating:

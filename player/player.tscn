@@ -20,6 +20,8 @@ outline_size = 9
 outline_color = Color(0.91228896, 0.9122889, 0.91228884, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=626170608 groups=["player"]]
+collision_layer = 3
+collision_mask = 3
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
 mouse_sensitivity = 0.002
@@ -98,4 +100,3 @@ clip_text = true
 metadata/_edit_use_anchors_ = true
 
 [node name="TaskTracker" parent="CanvasLayer" unique_id=87690096 instance=ExtResource("3_g1dw6")]
-mouse_filter = 1

@@ -154,7 +154,9 @@ func get_hand_item(hand: Hand) -> Item:
 func get_all_items() -> Array[Item]:
 	var left_hand_item := get_hand_item(Hand.Left)
 	var right_hand_item := get_hand_item(Hand.Right)
-	return [left_hand_item, right_hand_item].filter(func(item): item != null)
+	var items: Array[Item] = []
+	items.assign([get_hand_item(Hand.Left), get_hand_item(Hand.Right)].filter(func(item): return item != null))
+	return items
 
 func use_equipped_item():
 	var left_hand_item := get_hand_item(Hand.Left)
