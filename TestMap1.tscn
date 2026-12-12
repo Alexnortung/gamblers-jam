@@ -336,7 +336,4 @@ script = ExtResource("28_he8n3")
 tasks = Array[ExtResource("29_3stma")]([ExtResource("30_2aps5"), ExtResource("31_oldfm")])
 metadata/_custom_type_script = "uid://w8q2t8nv6rpm"
 
-[node name="BunkerDoor" parent="." unique_id=276227685 instance=ExtResource("10_x8m0e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5901799, -0.74628264, -2.640699)
-
 [editable path="MapSegments/Map_SmallRoom2(South)/BunkerDoor2"]
