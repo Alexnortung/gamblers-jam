@@ -3,15 +3,15 @@
 [ext_resource type="Script" uid="uid://dbtv42wb3axn7" path="res://item/item.gd" id="1_c4ucn"]
 [ext_resource type="PackedScene" uid="uid://bqdyr4tu0jx6c" path="res://Assets/Decorations/JerryCan.glb" id="2_ito5c"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_2golg"]
-height = 0.2
-radius = 0.05
+[sub_resource type="BoxShape3D" id="BoxShape3D_x8m0e"]
+size = Vector3(0.3378296, 1.0578613, 0.809906)
 
 [node name="Fuel" type="RigidBody3D" unique_id=910357002 groups=["fuel"]]
 script = ExtResource("1_c4ucn")
 metadata/_custom_type_script = "uid://dbtv42wb3axn7"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=607963366]
-shape = SubResource("CylinderShape3D_2golg")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01473999, 0.5560303, -0.012527466)
+shape = SubResource("BoxShape3D_x8m0e")
 
 [node name="JerryCan" parent="." unique_id=129705404 instance=ExtResource("2_ito5c")]
