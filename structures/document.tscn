@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dt8lkq441pdji"]
+
+[ext_resource type="PackedScene" uid="uid://cgr8be7peq7t0" path="res://Assets/Decorations/Document.glb" id="1_l8380"]
+
+[node name="Document" unique_id=374336766 instance=ExtResource("1_l8380")]

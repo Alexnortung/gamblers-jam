@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://gh7kihbb42hi"]
+
+[ext_resource type="PackedScene" uid="uid://bqdyr4tu0jx6c" path="res://Assets/Decorations/JerryCan.glb" id="1_ne131"]
+
+[node name="JerryCan" unique_id=159648369 instance=ExtResource("1_ne131")]
