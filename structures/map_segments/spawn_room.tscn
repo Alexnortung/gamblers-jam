@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ci06c1t75xpxu"]
+
+[ext_resource type="PackedScene" uid="uid://6q5ojajkxtjh" path="res://Assets/Map/Map.SpawnRoom-col.glb" id="1_2tsq0"]
+[ext_resource type="PackedScene" uid="uid://i23fb8ikca3e" path="res://Assets/Decorations/BagsOfTrash2.glb" id="2_b5krx"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_op1xx"]
+vertices = PackedVector3Array(1.1381946, 4.079703, 6.219234, 0.63819456, 4.079703, 6.719234, 1.3881946, 3.8297026, 6.469234, 0.88819456, 4.079703, 4.469234, 1.3881946, 3.8297026, -0.03076601, -1.3618054, 3.8297026, 6.719234, -0.86180544, 4.079703, 6.719234, -0.86180544, 4.079703, 4.469234, -1.3618054, 3.8297026, -0.03076601, 5.3881946, 4.079703, -4.280766, -5.3618054, 4.079703, -4.280766, -5.3618054, 4.079703, -0.280766, 5.3881946, 4.079703, -0.280766, 0.013194561, 4.079703, -0.03076601, -1.1118054, 0.32970268, -0.280766, -1.1118054, 0.32970268, 6.469234, -0.61180544, 0.32970268, 5.219234, 0.63819456, 0.32970268, 5.219234, 1.1381946, 0.5797027, 6.219234, 1.1381946, 0.32970268, -0.280766, 5.3881946, 0.32970268, -4.030766, -5.3618054, 0.32970268, -4.030766, -5.3618054, 0.32970268, -0.530766, 5.3881946, 0.32970268, -0.530766)
+polygons = [PackedInt32Array(0, 2, 1), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 4), PackedInt32Array(6, 5, 7), PackedInt32Array(7, 5, 8), PackedInt32Array(8, 11, 13), PackedInt32Array(13, 11, 4), PackedInt32Array(4, 11, 10), PackedInt32Array(4, 10, 12), PackedInt32Array(12, 10, 9), PackedInt32Array(4, 3, 13), PackedInt32Array(13, 3, 7), PackedInt32Array(13, 7, 8), PackedInt32Array(16, 15, 14), PackedInt32Array(19, 18, 17), PackedInt32Array(14, 22, 19), PackedInt32Array(19, 22, 21), PackedInt32Array(19, 21, 23), PackedInt32Array(23, 21, 20), PackedInt32Array(16, 14, 17), PackedInt32Array(17, 14, 19)]
+
+[node name="SpawnRoom" type="Node3D" unique_id=1752606691]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=776969813]
+navigation_mesh = SubResource("NavigationMesh_op1xx")
+
+[node name="Map_SpawnRoom-col3" parent="NavigationRegion3D" unique_id=1461077447 instance=ExtResource("1_2tsq0")]
+
+[node name="BagsOfTrash2" parent="NavigationRegion3D/Map_SpawnRoom-col3" unique_id=1752232832 instance=ExtResource("2_b5krx")]
+transform = Transform3D(0.072667174, 0, 0.39334399, 0, 0.4, 0, -0.39334399, 0, 0.072667174, 1.2301778, 0.0048261285, 5.33681)
