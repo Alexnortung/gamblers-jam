@@ -30,6 +30,8 @@
 [ext_resource type="PackedScene" uid="uid://om3dwg170xm3" path="res://Assets/Decorations/BagsOfTrash4.glb" id="35_sm0jh"]
 [ext_resource type="PackedScene" uid="uid://ly4e0dcgjhhm" path="res://Assets/Decorations/Berrel1.glb" id="36_jmx1j"]
 [ext_resource type="PackedScene" uid="uid://bvpla1b4kbr4t" path="res://Assets/Decorations/Bed1.glb" id="38_i473s"]
+[ext_resource type="Resource" uid="uid://e5chtlmhclxu" path="res://tasks/tasks/pickup_fuel.tres" id="39_j4o43"]
+[ext_resource type="Resource" uid="uid://bj04siesihllx" path="res://tasks/tasks/fuel_generator.tres" id="40_0fav5"]
 [ext_resource type="PackedScene" uid="uid://cfr78n4gdhrwm" path="res://Assets/Map/Map.StraightHall-col.glb" id="40_j4o43"]
 [ext_resource type="PackedScene" uid="uid://dgtwp2dxd3ooi" path="res://Assets/Map/Map.SmallRoom-col.glb" id="41_j4o43"]
 [ext_resource type="PackedScene" uid="uid://gvsjwsoo353i" path="res://Assets/Decorations/Poster3Ripped.glb" id="43_2yya2"]
@@ -41,6 +43,8 @@
 [ext_resource type="Script" uid="uid://d0ovg3xkutpm" path="res://itemSpawn.gd" id="59_jb1f2"]
 [ext_resource type="PackedScene" uid="uid://gh7kihbb42hi" path="res://structures/jerry_can.tscn" id="60_6wauf"]
 [ext_resource type="PackedScene" uid="uid://dt8lkq441pdji" path="res://structures/document.tscn" id="61_m8cq0"]
+[ext_resource type="PackedScene" uid="uid://btp2w14llvsr6" path="res://enemies/answang/answang.tscn" id="62_73fd7"]
+[ext_resource type="NavigationMesh" uid="uid://ccmr7j4n4jibo" path="res://nav/test_map_nav.tres" id="63_navmesh"]
 
 [node name="TestMap1" type="Node3D" unique_id=1315758349]
 
@@ -399,7 +403,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.077, 0, -13.368)
 
 [node name="TaskManager" type="Node" parent="." unique_id=971580511]
 script = ExtResource("28_he8n3")
-tasks = Array[ExtResource("29_3stma")]([ExtResource("30_2aps5"), ExtResource("31_oldfm")])
+tasks = Array[ExtResource("29_3stma")]([ExtResource("30_2aps5"), ExtResource("31_oldfm"), ExtResource("39_j4o43"), ExtResource("40_0fav5")])
 metadata/_custom_type_script = "uid://w8q2t8nv6rpm"
 
 [node name="(Temp)Lighting" type="Node3D" parent="." unique_id=691587896]
@@ -506,3 +510,51 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.465725, 0.51818156, -49.566
 
 [node name="KitchenSpawn2" type="Marker3D" parent="DocumentSpawns" unique_id=920217519]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.465725, 0.597814, -38.978676)
+
+[node name="Answang" parent="." unique_id=1739670586 instance=ExtResource("62_73fd7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3009295, 0.17833278, -3.7498808)
+ambush_spots_path = NodePath("../AmbushSpots")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1968548741]
+navigation_mesh = ExtResource("63_navmesh")
+
+[node name="AmbushSpots" type="Node3D" parent="." unique_id=740954287]
+
+[node name="WestHall" type="Marker3D" parent="AmbushSpots" unique_id=2034121871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, -14.6)
+
+[node name="WestBend" type="Marker3D" parent="AmbushSpots" unique_id=464852030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.9, 0, -4.1)
+
+[node name="EastBottomBend" type="Marker3D" parent="AmbushSpots" unique_id=1728756356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.9, 0, -4.1)
+
+[node name="EastBottomHall" type="Marker3D" parent="AmbushSpots" unique_id=798547192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -14)
+
+[node name="EastTopHall" type="Marker3D" parent="AmbushSpots" unique_id=1683986192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -25)
+
+[node name="EastTopBend" type="Marker3D" parent="AmbushSpots" unique_id=119264562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.9, 0, -34.8)
+
+[node name="NorthEastHall" type="Marker3D" parent="AmbushSpots" unique_id=115011699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 0, -35.9)
+
+[node name="NorthWestHall" type="Marker3D" parent="AmbushSpots" unique_id=761203352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.8, 0, -35.9)
+
+[node name="Barracks" type="Marker3D" parent="AmbushSpots" unique_id=556854590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.4, 0, -32.3)
+
+[node name="Office" type="Marker3D" parent="AmbushSpots" unique_id=461645628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.1, 0, -13.4)
+
+[node name="OperatingRooms" type="Marker3D" parent="AmbushSpots" unique_id=1583894634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -3.1)
+
+[node name="Kitchen" type="Marker3D" parent="AmbushSpots" unique_id=729761439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 0, -45.4)
+
+[node name="Bathroom" type="Marker3D" parent="AmbushSpots" unique_id=817027367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0, -26.5)
