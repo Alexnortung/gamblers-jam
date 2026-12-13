@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://df7biqbwudnsb"]
+
+[ext_resource type="PackedScene" uid="uid://dd03xen3lnt3s" path="res://Assets/Map/Map.HallwayBend-col.glb" id="1_3u7pr"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_op1xx"]
+vertices = PackedVector3Array(0.78061485, 4.0800004, 2.7199106, 2.2806149, 4.0800004, 1.4699106, 3.0306149, 4.0800004, -0.030089378, 3.0306149, 4.0800004, -4.2800894, -0.71938515, 4.0800004, -4.2800894, -0.96938515, 4.0800004, -0.7800894, -4.219385, 4.0800004, -0.7800894, -4.219385, 4.0800004, 2.9699106, -0.71938515, 0.33000022, -0.5300894, 0.53061485, 0.33000022, 2.4699106, 2.0306149, 0.33000022, 1.2199106, 2.7806149, 0.33000022, -0.28008938, 2.7806149, 0.33000022, -4.2800894, -0.46938515, 0.33000022, -4.2800894, -4.219385, 0.33000022, -0.5300894, -4.219385, 0.33000022, 2.7199106)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 5), PackedInt32Array(2, 5, 4), PackedInt32Array(2, 4, 3), PackedInt32Array(6, 5, 7), PackedInt32Array(7, 5, 0), PackedInt32Array(10, 9, 11), PackedInt32Array(11, 9, 8), PackedInt32Array(11, 8, 13), PackedInt32Array(11, 13, 12), PackedInt32Array(14, 8, 15), PackedInt32Array(15, 8, 9)]
+
+[node name="BottomEastHallBend" type="Node3D" unique_id=1191141852]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=148529228]
+navigation_mesh = SubResource("NavigationMesh_op1xx")
+
+[node name="Map_HallwayBend(EastBottom)" parent="NavigationRegion3D" unique_id=296851950 instance=ExtResource("1_3u7pr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

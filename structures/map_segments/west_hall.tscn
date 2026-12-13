@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cbef0hs54terr"]
+
+[ext_resource type="PackedScene" uid="uid://cfr78n4gdhrwm" path="res://Assets/Map/Map.StraightHall-col.glb" id="1_0jit4"]
+[ext_resource type="PackedScene" uid="uid://dj73j1qh7bjel" path="res://Assets/Decorations/BagsOfTrash3.glb" id="2_2ibf5"]
+[ext_resource type="PackedScene" uid="uid://gvsjwsoo353i" path="res://Assets/Decorations/Poster3Ripped.glb" id="3_vgquo"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_op1xx"]
+vertices = PackedVector3Array(-1.9753656, 4.08, -5.361867, -1.9753656, 4.08, 5.388133, 2.0246344, 4.08, 5.388133, 2.0246344, 4.08, -5.361867, -0.97536564, 0.32999998, 2.388133, -1.7253656, 0.83, 2.388133, -1.7253656, 0.32999998, 5.388133, 1.7746344, 0.32999998, 5.388133, -0.97536564, 0.32999998, 1.638133, 1.7746344, 0.32999998, -5.361867, -1.7253656, 0.32999998, -5.361867, -1.7253656, 0.83, 1.638133)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(10, 9, 8), PackedInt32Array(8, 9, 7), PackedInt32Array(7, 4, 8), PackedInt32Array(8, 11, 10)]
+
+[node name="WestHall" type="Node3D" unique_id=1223999053]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1005651805]
+navigation_mesh = SubResource("NavigationMesh_op1xx")
+
+[node name="Map_StraightHall(West)2" parent="NavigationRegion3D" unique_id=1951785115 instance=ExtResource("1_0jit4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="BagsOfTrash3" parent="NavigationRegion3D/Map_StraightHall(West)2" unique_id=1445916484 instance=ExtResource("2_2ibf5")]
+transform = Transform3D(0.06957619, 0, 0.39390242, 0, 0.39999998, 0, -0.39390242, 0, 0.06957619, -1.6713963, 0.04932967, 0.011894226)
+
+[node name="Poster3Ripped" parent="NavigationRegion3D/Map_StraightHall(West)2" unique_id=248619989 instance=ExtResource("3_vgquo")]
+transform = Transform3D(-4.371139e-09, 0, 0.1, 0, 0.1, 0, -0.1, 0, -4.371139e-09, -3.3253593, 1.5363336, 2.301777)

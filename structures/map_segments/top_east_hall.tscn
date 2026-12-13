@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dxl1nke5d85nw"]
+
+[ext_resource type="PackedScene" uid="uid://cfr78n4gdhrwm" path="res://Assets/Map/Map.StraightHall-col.glb" id="1_mc2vc"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_op1xx"]
+vertices = PackedVector3Array(-1.9752579, 4.08, -5.361844, -1.9752579, 4.08, 5.388156, 2.0247421, 4.08, 5.388156, 2.0247421, 4.08, -5.361844, -1.7252579, 0.32999998, -5.361844, -1.7252579, 0.32999998, 5.388156, 1.7747421, 0.32999998, 5.388156, 1.7747421, 0.32999998, -5.361844)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5)]
+
+[node name="TopEastHall" type="Node3D" unique_id=1600326720]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=542945237]
+navigation_mesh = SubResource("NavigationMesh_op1xx")
+
+[node name="Map_StraightHall(EastTop)" parent="NavigationRegion3D" unique_id=1951785115 instance=ExtResource("1_mc2vc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
