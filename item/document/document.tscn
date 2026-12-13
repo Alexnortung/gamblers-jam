@@ -7,7 +7,7 @@ lightmap_size_hint = Vector2i(3, 3)
 size = Vector2(0.297, 0.21)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bblyl"]
-size = Vector3(0.297, 0.001, 0.21)
+size = Vector3(0.297, 0.1, 0.21)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_2golg"]
 flip_faces = true
@@ -15,6 +15,7 @@ size = Vector2(0.297, 0.21)
 
 [node name="Document" type="RigidBody3D" unique_id=910357002 groups=["document"]]
 mass = 0.005
+continuous_cd = true
 script = ExtResource("1_koair")
 metadata/_custom_type_script = "uid://dbtv42wb3axn7"
 
