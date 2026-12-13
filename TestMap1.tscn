@@ -48,6 +48,7 @@
 [ext_resource type="PackedScene" uid="uid://cfr78n4gdhrwm" path="res://Assets/Map/Map.StraightHall-col.glb" id="40_j4o43"]
 [ext_resource type="PackedScene" uid="uid://dgtwp2dxd3ooi" path="res://Assets/Map/Map.SmallRoom-col.glb" id="41_j4o43"]
 [ext_resource type="PackedScene" uid="uid://bs45nr460ofx3" path="res://Assets/Decorations/SurgeryLight.glb" id="41_tibhs"]
+[ext_resource type="PackedScene" uid="uid://gvsjwsoo353i" path="res://Assets/Decorations/Poster3Ripped.glb" id="43_2yya2"]
 [ext_resource type="PackedScene" uid="uid://85lojrp77vs6" path="res://Assets/Decorations/DeadTable.glb" id="49_tibhs"]
 
 [node name="TestMap1" type="Node3D" unique_id=1315758349]
@@ -242,7 +243,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2117934, 0.008785248, -2.0
 transform = Transform3D(0.075878054, 0, -0.494209, 0, 0.5, 0, 0.494209, 0, 0.075878054, -2.5109215, 0.4340558, -1.5349388)
 
 [node name="Map_OperatingRooms-col2" parent="MapSegments" unique_id=392701293 instance=ExtResource("19_oldfm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.233227, 0, -3.0426354)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.463844, -0.29988122, -3.0813127)
 
 [node name="Bed3" parent="MapSegments/Map_OperatingRooms-col2" unique_id=910242006 instance=ExtResource("20_vveqa")]
 transform = Transform3D(0.13294688, 0, -0.9911232, 0, 1, 0, 0.9911232, 0, 0.13294688, 1.2500553, 0.26524553, -9.413433)
@@ -433,6 +434,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1697044, 0.99992365, 2.898
 [node name="SurgeryLight" parent="MapSegments/Map_OperatingRooms-col2" unique_id=1584528025 instance=ExtResource("41_tibhs")]
 transform = Transform3D(-0.47798553, 0, -0.8783678, 0, 1, 0, 0.8783678, 0, -0.47798553, 7.1175346, 0.7798091, -6.384585)
 
+[node name="DeadTable" parent="MapSegments/Map_OperatingRooms-col2" unique_id=756724169 instance=ExtResource("49_tibhs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.30299, 0.3108571, -8.07906)
+
+[node name="DeadTable2" parent="MapSegments/Map_OperatingRooms-col2" unique_id=1019000083 instance=ExtResource("49_tibhs")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.5565567, 0.3108571, -3.2852745)
+
+[node name="SurgeryLight2" parent="MapSegments/Map_OperatingRooms-col2" unique_id=2007300002 instance=ExtResource("41_tibhs")]
+transform = Transform3D(0.3325567, 0, 0.9430833, 0, 1, 0, -0.9430833, 0, 0.3325567, -8.5148735, 0.779809, -7.32884)
+
+[node name="SurgeryLight3" parent="MapSegments/Map_OperatingRooms-col2" unique_id=1409052642 instance=ExtResource("41_tibhs")]
+transform = Transform3D(-0.56038976, 0, -0.8282292, 0, 1, 0, 0.8282292, 0, -0.56038976, -1.0491829, 0.779809, -3.8918047)
+
+[node name="Sink3" parent="MapSegments/Map_OperatingRooms-col2" unique_id=769897493 instance=ExtResource("29_ckw0h")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.1191616, -0.0077112913, -3.3422108)
+
+[node name="Sink4" parent="MapSegments/Map_OperatingRooms-col2" unique_id=1326521295 instance=ExtResource("29_ckw0h")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.0378513, -0.0077112913, -3.3422108)
+
+[node name="Poster3Ripped" parent="MapSegments/Map_OperatingRooms-col2" unique_id=248619989 instance=ExtResource("43_2yya2")]
+transform = Transform3D(-4.371139e-09, 0, 0.1, 0, 0.1, 0, -0.1, 0, -4.371139e-09, -3.5141106, 1.8983643, -2.8434129)
+
+[node name="GreenBucket" parent="MapSegments/Map_OperatingRooms-col2" unique_id=531741270 instance=ExtResource("23_nbpl1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5336361, 0.20014712, -2.613184)
+
 [node name="Hallways" type="Node3D" parent="MapSegments" unique_id=1639831172]
 
 [node name="Map_StraightHall(West)" parent="MapSegments/Hallways" unique_id=190754321 instance=ExtResource("40_j4o43")]
@@ -527,6 +552,3 @@ light_energy = 1.071
 distance_fade_enabled = true
 distance_fade_begin = 7.0
 omni_range = 7.0218453
-
-[node name="DeadTable" parent="." unique_id=756724169 instance=ExtResource("49_tibhs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.536217, 0.3108571, -11.121695)
