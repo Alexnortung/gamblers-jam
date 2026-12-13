@@ -56,3 +56,10 @@ jobs:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
           ./butler push build "${{ secrets.ITCH_TARGET }}:html5"
+
+      # 8. Upload to alexnortung.itch.io/the-bunkers
+      - name: Deploy to alexnortung/the-bunkers
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          ./butler push build "alexnortung/the-bunkers:html5"
