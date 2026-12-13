@@ -55,6 +55,9 @@
 [ext_resource type="PackedScene" uid="uid://cjlna1c16uttf" path="res://Assets/Decorations/WoodenCrate.glb" id="44_qt1sk"]
 [ext_resource type="PackedScene" uid="uid://dial08r3j185c" path="res://Assets/Decorations/FlaskHolder.glb" id="44_uok2a"]
 [ext_resource type="PackedScene" uid="uid://85lojrp77vs6" path="res://Assets/Decorations/DeadTable.glb" id="49_tibhs"]
+[ext_resource type="PackedScene" uid="uid://bfqxmskh2xox4" path="res://Assets/Decorations/ThinCabinet.glb" id="52_1vasr"]
+[ext_resource type="PackedScene" uid="uid://ctls0v4mrn4y3" path="res://Assets/Decorations/Toilet.glb" id="52_8dif3"]
+[ext_resource type="PackedScene" uid="uid://btrku2pq38ops" path="res://Assets/Decorations/Cabinet.glb" id="53_l27v6"]
 
 [node name="TestMap1" type="Node3D" unique_id=1315758349]
 
@@ -678,8 +681,191 @@ transform = Transform3D(0.5833602, 0, 0, 0, 1, 0, 0, 0, 1, -16.7737, 0, -35.9391
 [node name="Map_SmallRoom(Right)" parent="MapSegments" unique_id=449068617 instance=ExtResource("41_j4o43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.142378, 0, -45.36728)
 
+[node name="ThinCabinet" parent="MapSegments/Map_SmallRoom(Right)" unique_id=1000815169 instance=ExtResource("52_1vasr")]
+transform = Transform3D(-6.5567085e-09, 0, 0.15, 0, 0.15, 0, -0.15, 0, -6.5567085e-09, -3.7794383, 2.1103935, 6.38097)
+
+[node name="ThinCabinet2" parent="MapSegments/Map_SmallRoom(Right)" unique_id=416710375 instance=ExtResource("52_1vasr")]
+transform = Transform3D(-6.5567085e-09, 0, 0.15, 0, 0.15, 0, -0.15, 0, -6.5567085e-09, -1.7483702, 2.1103935, 6.38097)
+
+[node name="Cabinet" parent="MapSegments/Map_SmallRoom(Right)" unique_id=1487200016 instance=ExtResource("53_l27v6")]
+transform = Transform3D(-6.556708e-10, 0, -0.015, 0, 0.015, 0, 0.015, 0, -6.556708e-10, -4.1970806, 0.3819462, 6.225788)
+
+[node name="Cabinet2" parent="MapSegments/Map_SmallRoom(Right)" unique_id=463352867 instance=ExtResource("53_l27v6")]
+transform = Transform3D(-6.556708e-10, 0, -0.015, 0, 0.015, 0, 0.015, 0, -6.556708e-10, -2.7984633, 0.3819462, 6.225788)
+
+[node name="Cabinet3" parent="MapSegments/Map_SmallRoom(Right)" unique_id=1310773289 instance=ExtResource("53_l27v6")]
+transform = Transform3D(-6.556708e-10, 0, -0.015, 0, 0.015, 0, 0.015, 0, -6.556708e-10, -1.4047174, 0.3819462, 6.225788)
+
+[node name="DeskChair" parent="MapSegments/Map_SmallRoom(Right)" unique_id=1256494216 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.11530439, 0, 0.38302076, 0, 0.4, 0, -0.38302076, 0, 0.11530439, -0.15569305, 0.34396833, 6.370983)
+
+[node name="Table" parent="MapSegments/Map_SmallRoom(Right)" unique_id=483436496 instance=ExtResource("14_nmxkd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.3415918, 0.22400272, 6.375408)
+
+[node name="DeskChair2" parent="MapSegments/Map_SmallRoom(Right)/Table" unique_id=178037735 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.33930174, 0, -0.72448206, 0, 0.79999995, 0, 0.72448206, 0, 0.33930174, -0.23843765, 0.23993123, -0.20604706)
+
+[node name="Table2" parent="MapSegments/Map_SmallRoom(Right)" unique_id=107510992 instance=ExtResource("14_nmxkd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.3415918, 0.22400272, -4.281166)
+
+[node name="DeskChair2" parent="MapSegments/Map_SmallRoom(Right)/Table2" unique_id=1714864809 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.33930174, 0, -0.72448206, 0, 0.79999995, 0, 0.72448206, 0, 0.33930174, -0.23843765, 0.23993123, -0.28285217)
+
+[node name="Table3" parent="MapSegments/Map_SmallRoom(Right)" unique_id=422071985 instance=ExtResource("14_nmxkd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.032025814, 0.22400272, -4.281166)
+
+[node name="DeskChair2" parent="MapSegments/Map_SmallRoom(Right)/Table3" unique_id=242534194 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.0009344387, -0.0008699224, -0.79999894, -0.6263965, 0.4976203, -0.0012727678, 0.497621, 0.626397, -9.9896424e-05, -0.23843765, 0.01268059, -0.4375)
+
+[node name="Table4" parent="MapSegments/Map_SmallRoom(Right)" unique_id=1040159622 instance=ExtResource("14_nmxkd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.283092, 0.22400272, -4.281166)
+
+[node name="DeskChair2" parent="MapSegments/Map_SmallRoom(Right)/Table4" unique_id=439666136 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.079869315, 0, -0.79600304, 0, 0.79999995, 0, 0.79600304, 0, 0.079869315, -0.12919426, 0.23993123, -0.38552094)
+
+[node name="DeskChair3" parent="MapSegments/Map_SmallRoom(Right)/Table4" unique_id=1573552245 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(-0.41000542, 0, 0.6869465, 0, 0.8000001, 0, -0.6869465, 0, -0.41000542, -0.12919426, 0.23993123, 0.7132797)
+
+[node name="Table6" parent="MapSegments/Map_SmallRoom(Right)" unique_id=902568227 instance=ExtResource("14_nmxkd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.3415918, 0.22400272, -1.814846)
+
+[node name="DeskChair2" parent="MapSegments/Map_SmallRoom(Right)/Table6" unique_id=2129800112 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.33930174, 0, -0.72448206, 0, 0.79999995, 0, 0.72448206, 0, 0.33930174, -0.23843765, 0.23993123, -0.28285217)
+
+[node name="DeskChair3" parent="MapSegments/Map_SmallRoom(Right)/Table6" unique_id=1198234326 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.5314448, 0, 0.5979685, 0, 0.79999995, 0, -0.5979685, 0, 0.5314448, -0.23843765, 0.23993123, 0.7744217)
+
+[node name="DeskChair4" parent="MapSegments/Map_SmallRoom(Right)/Table6" unique_id=1398092196 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(-0.74221826, 0, 0.29851615, 0, 0.79999995, 0, -0.29851615, 0, -0.74221826, 1.3848419, 0.23993123, -0.037139893)
+
+[node name="Table7" parent="MapSegments/Map_SmallRoom(Right)" unique_id=363213164 instance=ExtResource("14_nmxkd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.032025814, 0.22400272, -1.814846)
+
+[node name="DeskChair2" parent="MapSegments/Map_SmallRoom(Right)/Table7" unique_id=2044111878 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.0009344387, -0.0008699224, -0.79999894, -0.6263965, 0.4976203, -0.0012727678, 0.497621, 0.626397, -9.9896424e-05, -0.23843765, 0.01268059, -0.4375)
+
+[node name="Table8" parent="MapSegments/Map_SmallRoom(Right)" unique_id=922786330 instance=ExtResource("14_nmxkd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.283092, 0.22400272, -1.814846)
+
+[node name="DeskChair2" parent="MapSegments/Map_SmallRoom(Right)/Table8" unique_id=1979115779 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.079869315, 0, -0.79600304, 0, 0.79999995, 0, 0.79600304, 0, 0.079869315, -0.12919426, 0.23993123, -0.38552094)
+
+[node name="DeskChair3" parent="MapSegments/Map_SmallRoom(Right)/Table8" unique_id=958248859 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(-0.41000542, 0, 0.6869465, 0, 0.8000001, 0, -0.6869465, 0, -0.41000542, -0.12919426, 0.23993123, 0.7132797)
+
+[node name="Table5" parent="MapSegments/Map_SmallRoom(Right)" unique_id=1012943040 instance=ExtResource("14_nmxkd")]
+transform = Transform3D(-0.010434011, 0, -0.49989113, 0, 0.5, 0, 0.49989113, 0, -0.010434011, -4.992913, 0.22400272, 0.95669556)
+
+[node name="DeskChair2" parent="MapSegments/Map_SmallRoom(Right)/Table5" unique_id=1664767573 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.07986931, 0, -0.7960029, 0, 0.79999995, 0, 0.7960029, 0, 0.07986931, 1.212883, 0.23993123, -2.2323122)
+
+[node name="DeskChair4" parent="MapSegments/Map_SmallRoom(Right)/Table5" unique_id=322468733 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.07986931, 0, -0.79600275, 0, 0.79999995, 0, 0.79600275, 0, 0.07986931, 0.2397232, 0.23993123, -3.5550265)
+
+[node name="DeskChair5" parent="MapSegments/Map_SmallRoom(Right)/Table5" unique_id=1710279562 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.35952097, 0, -0.71466327, 0, 0.7999999, 0, 0.71466327, 0, 0.35952097, -1.6574326, 0.23993123, -3.1752834)
+
+[node name="DeskChair6" parent="MapSegments/Map_SmallRoom(Right)/Table5" unique_id=260805099 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(-0.22717881, 0, -0.76706487, 0, 0.7999999, 0, 0.76706487, 0, -0.22717881, 1.3100967, 0.23993123, -3.4410272)
+
+[node name="DeskChair3" parent="MapSegments/Map_SmallRoom(Right)/Table5" unique_id=1136122830 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.21537475, 0, -0.77046293, 0, 0.7999999, 0, 0.77046293, 0, 0.21537475, -0.76672363, 0.23993123, -2.0738049)
+
+[node name="TV4" parent="MapSegments/Map_SmallRoom(Right)/Table5" unique_id=559090250 instance=ExtResource("16_l2xat")]
+transform = Transform3D(-0.019999612, 0, -0.00012465083, 0, 0.02, 0, 0.00012465083, 0, -0.019999612, 0.011688232, 0.5691229, -0.37623584)
+
+[node name="Poster1" parent="MapSegments/Map_SmallRoom(Right)" unique_id=641595858 instance=ExtResource("31_uok2a")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 5.310542, 1.445037, -1.5831566)
+
+[node name="BagsOfTrash3" parent="MapSegments/Map_SmallRoom(Right)" unique_id=2087424984 instance=ExtResource("13_1tvo3")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 2.9486427, 0.04932931, -4.419281)
+
+[node name="BedMattress" parent="MapSegments/Map_SmallRoom(Right)" unique_id=651717750 instance=ExtResource("12_0fav5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4298282, -0.30842417, -5.07185)
+
 [node name="Map_SmallRoom(Left)" parent="MapSegments" unique_id=149887030 instance=ExtResource("41_j4o43")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.134018, 0, -26.499678)
+
+[node name="Toilet" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1509035124 instance=ExtResource("52_8dif3")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.35896444, 0.42325467, -6.528286)
+
+[node name="Toilet2" parent="MapSegments/Map_SmallRoom(Left)" unique_id=309759384 instance=ExtResource("52_8dif3")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -1.1686096, 0.42325467, -6.528286)
+
+[node name="Toilet3" parent="MapSegments/Map_SmallRoom(Left)" unique_id=2104651932 instance=ExtResource("52_8dif3")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 1.9773183, 0.42325467, -6.528286)
+
+[node name="Toilet4" parent="MapSegments/Map_SmallRoom(Left)" unique_id=707532755 instance=ExtResource("52_8dif3")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -2.478879, 0.42325467, -6.528286)
+
+[node name="Toilet5" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1344353537 instance=ExtResource("52_8dif3")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -4.0778823, 0.42325467, -6.528286)
+
+[node name="Sink" parent="MapSegments/Map_SmallRoom(Left)" unique_id=2030037666 instance=ExtResource("29_ckw0h")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.8063025, 0.0025833845, -3.0406017)
+
+[node name="Sink2" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1714437487 instance=ExtResource("29_ckw0h")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.8063025, 0.0025833845, -1.7862129)
+
+[node name="Sink3" parent="MapSegments/Map_SmallRoom(Left)" unique_id=758088098 instance=ExtResource("29_ckw0h")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.8063035, 0.0025833845, -0.6106262)
+
+[node name="Sink4" parent="MapSegments/Map_SmallRoom(Left)" unique_id=866240427 instance=ExtResource("29_ckw0h")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.8063035, 0.0025833845, 0.5492363)
+
+[node name="Sink5" parent="MapSegments/Map_SmallRoom(Left)" unique_id=36964716 instance=ExtResource("29_ckw0h")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.8063025, 0.0025833845, 1.6337471)
+
+[node name="BagsOfTrash4" parent="MapSegments/Map_SmallRoom(Left)" unique_id=797790375 instance=ExtResource("35_sm0jh")]
+transform = Transform3D(-0.4, 0, 6.039832e-08, 0, 0.4, 0, -6.039832e-08, 0, -0.4, -0.3038473, -0.0020226836, 0.21600914)
+
+[node name="Lockers" parent="MapSegments/Map_SmallRoom(Left)" unique_id=600325188 instance=ExtResource("17_x8m0e")]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, 0.41294193, 0.89852065, 0.24931335)
+
+[node name="Lockers2" parent="MapSegments/Map_SmallRoom(Left)" unique_id=366336494 instance=ExtResource("17_x8m0e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.81424046, 0.89852065, 0.24931335)
+
+[node name="Lockers3" parent="MapSegments/Map_SmallRoom(Left)" unique_id=960380314 instance=ExtResource("17_x8m0e")]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, 0.41294193, 0.89852065, 2.1732025)
+
+[node name="Lockers4" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1788065092 instance=ExtResource("17_x8m0e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.81424046, 0.89852065, 2.1732025)
+
+[node name="WoodenCrate" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1654165197 instance=ExtResource("44_qt1sk")]
+transform = Transform3D(-0.5, 0, 7.54979e-08, 0, 0.5, 0, -7.54979e-08, 0, -0.5, -6.5772567, -0.11668658, 1.4744015)
+
+[node name="WoodenCrate2" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1375531139 instance=ExtResource("44_qt1sk")]
+transform = Transform3D(-0.49156398, 0, 0.0914596, 0, 0.5, 0, -0.0914596, 0, -0.49156398, -6.5772567, -0.11668658, 1.8637085)
+
+[node name="WoodenCrate3" parent="MapSegments/Map_SmallRoom(Left)" unique_id=896988380 instance=ExtResource("44_qt1sk")]
+transform = Transform3D(-0.3426863, 0, 0.36409628, 0, 0.5, 0, -0.36409628, 0, -0.3426863, -1.7676711, -0.11668658, -3.5270252)
+
+[node name="WoodenCrate4" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1066189465 instance=ExtResource("44_qt1sk")]
+transform = Transform3D(-0.27030435, 0, 0.42063707, 0, 0.5, 0, -0.42063707, 0, -0.27030435, -2.0511603, -0.11668658, -3.2602043)
+
+[node name="TV3" parent="MapSegments/Map_SmallRoom(Left)" unique_id=679350203 instance=ExtResource("16_l2xat")]
+transform = Transform3D(-0.009694552, 0, 0.0024526888, 0, 0.01, 0, -0.0024526888, 0, -0.009694552, -0.35465765, 0.46495223, -2.820013)
+
+[node name="MedicalShelves" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1665063817 instance=ExtResource("24_vj8uq")]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, -2.104107, 0.93059295, 6.4127064)
+
+[node name="BunkerDoor" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1401059435 instance=ExtResource("4_6nvh2")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.132729, 1.0037094, 6.9798145)
+
+[node name="GreenBucket" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1439549031 instance=ExtResource("23_nbpl1")]
+transform = Transform3D(0.23919302, 0, -0.970972, 0, 1, 0, 0.970972, 0, 0.23919302, -0.8796015, 0.21466872, 7.3320904)
+
+[node name="GreenBucket2" parent="MapSegments/Map_SmallRoom(Left)" unique_id=550188103 instance=ExtResource("23_nbpl1")]
+transform = Transform3D(0.23919302, 0, -0.970972, 0, 1, 0, 0.970972, 0, 0.23919302, -1.1884985, 0.21466872, 7.3320904)
+
+[node name="Crate1" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1613625420 instance=ExtResource("33_nbpl1")]
+transform = Transform3D(-0.2, 0, 3.019916e-08, 0, 0.2, 0, -3.019916e-08, 0, -0.2, 1.8094583, 0.1082817, 11.623682)
+
+[node name="Crate2" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1836248054 instance=ExtResource("33_nbpl1")]
+transform = Transform3D(-0.19663012, 0, -0.03655942, 0, 0.2, 0, 0.03655942, 0, -0.19663012, 1.373529, 0.1082817, 11.58993)
+
+[node name="BagsOfTrash1" parent="MapSegments/Map_SmallRoom(Left)" unique_id=1510417890 instance=ExtResource("12_k7jb8")]
+transform = Transform3D(-0.4, 0, 6.039832e-08, 0, 0.4, 0, -6.039832e-08, 0, -0.4, 0.33878374, -0.37486327, 10.748148)
 
 [node name="TaskManager" type="Node" parent="." unique_id=971580511]
 script = ExtResource("28_he8n3")
