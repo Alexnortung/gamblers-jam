@@ -174,7 +174,7 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 10.750777, 0.11658335, 
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 29.016535, 0.11658335, -24.910603)
 
 [node name="BarracksSpawn" type="Marker3D" parent="FuelSpawns" unique_id=18978338]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -36.655064, 0.29369342, -40.32062)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -36.655064, 0.3117438, -40.32062)
 
 [node name="DocumentSpawns" type="Node3D" parent="." unique_id=665120224]
 script = ExtResource("59_jb1f2")

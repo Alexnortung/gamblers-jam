@@ -15,3 +15,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01473999, 0.5560303, -0.01
 shape = SubResource("BoxShape3D_x8m0e")
 
 [node name="JerryCan" parent="." unique_id=129705404 instance=ExtResource("2_ito5c")]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
