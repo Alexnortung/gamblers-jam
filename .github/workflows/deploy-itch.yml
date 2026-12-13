@@ -1,9 +1,9 @@
 name: Deploy Godot Web Game to itch.io
 
 on:
-  push:
-    branches:
-      - main
+  # push:
+  #   branches:
+  #     - main
 
   workflow_dispatch:
 
