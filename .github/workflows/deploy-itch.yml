@@ -54,4 +54,4 @@ jobs:
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
-          ./butler push build "${{ secrets.ITCH_TARGET }}:html5"
+          ./butler push build "${{ vars.ITCH_TARGET }}:html5"
