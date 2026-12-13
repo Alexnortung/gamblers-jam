@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dblmiqo1cfoy4"
-path.s3tc="res://.godot/imported/PlayerHands_ArmsTexture.png-60ceb13a3fd950beeb47dfcfb3ce439a.s3tc.ctex"
+path.s3tc="res://.godot/imported/PlayerHands_ArmsTexture.png-89346187befb2feadefbb28432a0ad35.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Assets/TextureImages/PlayerHands_ArmsTexture.png"
-dest_files=["res://.godot/imported/PlayerHands_ArmsTexture.png-60ceb13a3fd950beeb47dfcfb3ce439a.s3tc.ctex"]
+source_file="res://Assets/PlayerHands_ArmsTexture.png"
+dest_files=["res://.godot/imported/PlayerHands_ArmsTexture.png-89346187befb2feadefbb28432a0ad35.s3tc.ctex"]
 
 [params]
 
