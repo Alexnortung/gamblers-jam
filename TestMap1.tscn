@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" uid="uid://b0unbevk1arw6" path="res://Assets/Decorations/LabBottle3.glb" id="16_x8m0e"]
 [ext_resource type="PackedScene" uid="uid://i23fb8ikca3e" path="res://Assets/Decorations/BagsOfTrash2.glb" id="17_t3mbi"]
 [ext_resource type="PackedScene" uid="uid://dable0x5vxxyp" path="res://Assets/Decorations/Lockers.glb" id="17_x8m0e"]
+[ext_resource type="PackedScene" uid="uid://c6q1p372rootx" path="res://Assets/Decorations/CommsStation.glb" id="18_qev2m"]
+[ext_resource type="PackedScene" uid="uid://djcvgtxryxmls" path="res://Assets/Decorations/CoatHanger.glb" id="19_1qhnv"]
 [ext_resource type="PackedScene" uid="uid://cg2fpv75n66wn" path="res://Assets/Map/Map.OperatingRooms-col.glb" id="19_oldfm"]
 [ext_resource type="PackedScene" uid="uid://bm40bwcuvrn1q" path="res://Assets/Decorations/Bed3.glb" id="20_vveqa"]
 [ext_resource type="PackedScene" uid="uid://iuci6jp2xpvb" path="res://Assets/Decorations/Gurney1.glb" id="21_qev2m"]
@@ -153,6 +155,18 @@ transform = Transform3D(0.36416838, 0, -0.16547327, 0, 0.4, 0, 0.16547327, 0, 0.
 
 [node name="BunkerDoor" parent="MapSegments/Map_MediumRoom-col2" unique_id=1935008044 instance=ExtResource("4_6nvh2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.843811, 1.012432, 8.028202)
+
+[node name="CommsStation" parent="MapSegments/Map_MediumRoom-col2" unique_id=1114561000 instance=ExtResource("18_qev2m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.3328624, 5.9604645e-08, 4.4512587)
+
+[node name="CoatHanger" parent="MapSegments/Map_MediumRoom-col2" unique_id=70262854 instance=ExtResource("19_1qhnv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.1573133, 0.008785248, 7.2822156)
+
+[node name="CoatHanger2" parent="MapSegments/Map_MediumRoom-col2" unique_id=172060873 instance=ExtResource("19_1qhnv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.8202648, 0.008785248, 7.2822156)
+
+[node name="CoatHanger3" parent="MapSegments/Map_MediumRoom-col2" unique_id=257201604 instance=ExtResource("19_1qhnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2117934, 0.008785248, -2.0107918)
 
 [node name="Map_HallwayBend-col2" parent="MapSegments" unique_id=296851950 instance=ExtResource("9_fhwba")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25.824345, 0, -4.0871606)
