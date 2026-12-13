@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+const WIN_SCENE: PackedScene = preload("res://Scene/ui/win_screen.tscn")
+
 enum Hand {
 	Left,
 	Right
@@ -44,9 +46,11 @@ var warmup_saved_rot_y: float = 0.0
 var warmup_saved_pivot_x: float = 0.0
 var warmup_saved_ghost_pos: Vector3 = Vector3.ZERO
 var gen_door: Door = null
+var exit_door: Door = null
 var generator_node: Node = null
 var gen_receiver: ItemReceiver = null
 var current_task: String = ""
+var has_escaped: bool = false
 
 
 func _physics_process(delta: float) -> void:
@@ -70,6 +74,10 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, move_speed)
 	
 	move_and_slide()
+
+	if not has_escaped and exit_door and not exit_door.locked and global_position.z > exit_door.global_position.z + 0.35:
+		_trigger_win()
+		return
 
 	var crank_bob := 0.0
 	var left_item := get_hand_item(Hand.Left)
@@ -215,20 +223,18 @@ func _process(_delta: float) -> void:
 			global_position = Vector3(-2.0, 0.04, -5.0)
 			rotation.y = 0.0
 			pivot.rotation.x = 0.0
+			camera.fov = 120.0
 			if ghost and ghost.has_method("set_warmup"):
 				ghost.set_warmup(true, Vector3(-2.0, 0.04, -8.5))
 		2:
-			rotation.y = PI * 0.5
-		3:
 			rotation.y = PI
-		4:
-			rotation.y = -PI * 0.5
-		5:
+		3:
 			global_position = Vector3(17.0, 0.04, -10.5)
 			rotation.y = 0.0
 			if ghost and ghost.has_method("set_warmup"):
 				ghost.set_warmup(true, Vector3(17.0, 0.04, -13.2))
-		6:
+		4:
+			camera.fov = 64.0
 			global_position = warmup_saved_pos
 			rotation.y = warmup_saved_rot_y
 			pivot.rotation.x = warmup_saved_pivot_x
@@ -407,6 +413,12 @@ func _collect_task_refs(n: Node) -> void:
 		return
 	if n is Door and n.get_parent() and n.get_parent().name == "GeneratorRoom":
 		gen_door = n as Door
+	elif n is Door and n.name == "ExitDoor":
+		exit_door = n as Door
+	#elif n is WorldEnvironment:
+		#var we := n as WorldEnvironment
+		#if we.environment:
+			#we.environment.glow_enabled = false
 	elif n.has_signal("activated"):
 		generator_node = n
 		gen_receiver = ItemReceiver.find_on(n)
@@ -452,6 +464,36 @@ func _update_task_text() -> void:
 	task_text.modulate.a = 0.0
 	var tw := task_text.create_tween()
 	tw.tween_property(task_text, "modulate:a", 1.0, 0.3)
+
+func _trigger_win() -> void:
+	has_escaped = true
+	if dragged_door:
+		dragged_door.stop_drag()
+		dragged_door = null
+	if footsteps_audio and footsteps_audio.playing:
+		footsteps_audio.stop()
+	set_physics_process(false)
+	set_process_unhandled_input(false)
+	if ghost:
+		ghost.set_physics_process(false)
+	if interact_text:
+		interact_text.text = ""
+	var canvas := get_node_or_null("CanvasLayer")
+	if canvas:
+		var fade := ColorRect.new()
+		fade.color = Color(0.0, 0.0, 0.0, 0.0)
+		fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+		fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		canvas.add_child(fade)
+		var tw := create_tween()
+		tw.tween_property(fade, "color:a", 1.0, 0.55)
+		tw.tween_callback(_finish_win)
+	else:
+		_finish_win()
+
+func _finish_win() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_packed(WIN_SCENE)
 
 func _emit_noise(pos: Vector3, radius: float) -> void:
 	if ghost and ghost.has_method("hear_noise"):

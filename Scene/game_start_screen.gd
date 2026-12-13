@@ -42,18 +42,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		_is_starting = true
 		get_viewport().set_input_as_handled()
-
-		await get_tree().create_timer(2.0).timeout
-
-		while ResourceLoader.load_threaded_get_status(GAME_SCENE) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			await get_tree().process_frame
-
-		var scene: PackedScene = ResourceLoader.load_threaded_get(GAME_SCENE)
-		if scene:
-			get_tree().change_scene_to_packed(scene)
-		else:
-			push_error("Failed to load scene: " + GAME_SCENE)
-			_is_starting = false
+		controls.visible = false
+		label.text = "Loading..."
+		await get_tree().process_frame
+		get_tree().change_scene_to_file(GAME_SCENE)
 	else:
 		get_viewport().set_input_as_handled()
 		idx += 1

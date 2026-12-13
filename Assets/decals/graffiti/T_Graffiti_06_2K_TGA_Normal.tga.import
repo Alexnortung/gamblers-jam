@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ceka8mns5n762"
 path.s3tc="res://.godot/imported/T_Graffiti_06_2K_TGA_Normal.tga-d7dc27d22c56fad242b4b5a3bf0fa0fe.s3tc.ctex"
+path.etc2="res://.godot/imported/T_Graffiti_06_2K_TGA_Normal.tga-d7dc27d22c56fad242b4b5a3bf0fa0fe.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/decals/graffiti/T_Graffiti_06_2K_TGA_Normal.tga"
-dest_files=["res://.godot/imported/T_Graffiti_06_2K_TGA_Normal.tga-d7dc27d22c56fad242b4b5a3bf0fa0fe.s3tc.ctex"]
+dest_files=["res://.godot/imported/T_Graffiti_06_2K_TGA_Normal.tga-d7dc27d22c56fad242b4b5a3bf0fa0fe.s3tc.ctex", "res://.godot/imported/T_Graffiti_06_2K_TGA_Normal.tga-d7dc27d22c56fad242b4b5a3bf0fa0fe.etc2.ctex"]
 
 [params]
 
@@ -37,5 +38,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=256
 detect_3d/compress_to=0

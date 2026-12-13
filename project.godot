@@ -36,7 +36,7 @@ movie_writer/movie_file="C:/Games/video_slideshow.ogv"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg", "res://addons/minimize_html_build/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 [filesystem]
 
@@ -113,3 +113,4 @@ drop_item={
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

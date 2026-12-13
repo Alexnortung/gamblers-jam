@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c30mh6sl83yut"
-path="res://.godot/imported/ceiling_tiles_texture_2.png-d59a38b4c09546c6b4f9fc606e71353f.ctex"
+path.s3tc="res://.godot/imported/ceiling_tiles_texture_2.png-d59a38b4c09546c6b4f9fc606e71353f.s3tc.ctex"
+path.etc2="res://.godot/imported/ceiling_tiles_texture_2.png-d59a38b4c09546c6b4f9fc606e71353f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "437e93878b79401fce8c8fd36b56075f"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://materials/ceiling_tiles_texture_2.png"
-dest_files=["res://.godot/imported/ceiling_tiles_texture_2.png-d59a38b4c09546c6b4f9fc606e71353f.ctex"]
+dest_files=["res://.godot/imported/ceiling_tiles_texture_2.png-d59a38b4c09546c6b4f9fc606e71353f.s3tc.ctex", "res://.godot/imported/ceiling_tiles_texture_2.png-d59a38b4c09546c6b4f9fc606e71353f.etc2.ctex"]
 
 [params]
 
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=0

@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6g88gdxtchfd"
-path.s3tc="res://.godot/imported/electrical_breaker_panel_box__lp_model_ORM.png-942c765ba8f60bb43bc99adef8154d2f.s3tc.ctex"
+path="res://.godot/imported/electrical_breaker_panel_box__lp_model_ORM.png-942c765ba8f60bb43bc99adef8154d2f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "7edb8d96669266fef7b175db865dada5"
@@ -15,13 +14,13 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/PrototypeModels/electrical_breaker_panel_box__lp_model_ORM.png"
-dest_files=["res://.godot/imported/electrical_breaker_panel_box__lp_model_ORM.png-942c765ba8f60bb43bc99adef8154d2f.s3tc.ctex"]
+dest_files=["res://.godot/imported/electrical_breaker_panel_box__lp_model_ORM.png-942c765ba8f60bb43bc99adef8154d2f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.75
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
@@ -40,5 +39,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=256
 detect_3d/compress_to=0

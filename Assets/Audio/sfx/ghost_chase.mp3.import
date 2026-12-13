@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/ghost_chase.mp3-78befed92e9693d6e0e857e2bf92a
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

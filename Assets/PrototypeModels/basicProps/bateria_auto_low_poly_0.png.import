@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy1xq5b25eom"
-path.s3tc="res://.godot/imported/bateria_auto_low_poly_0.png-753b2b5469fbd396698685faf17d104d.s3tc.ctex"
+path="res://.godot/imported/bateria_auto_low_poly_0.png-753b2b5469fbd396698685faf17d104d.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "4fd53f730fa2c325670a176cb24f0269"
@@ -15,13 +14,13 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/PrototypeModels/basicProps/bateria_auto_low_poly_0.png"
-dest_files=["res://.godot/imported/bateria_auto_low_poly_0.png-753b2b5469fbd396698685faf17d104d.s3tc.ctex"]
+dest_files=["res://.godot/imported/bateria_auto_low_poly_0.png-753b2b5469fbd396698685faf17d104d.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.75
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
@@ -40,5 +39,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=256
 detect_3d/compress_to=0
