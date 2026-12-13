@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://pt8evmvrgtnn" path="res://Assets/Decorations/Berrel2.glb" id="28_i473s"]
 [ext_resource type="Script" uid="uid://dc1sja20ijbqr" path="res://tasks/task.gd" id="29_3stma"]
 [ext_resource type="PackedScene" uid="uid://b6xtgm114cyj0" path="res://Assets/Decorations/Sink.glb" id="29_ckw0h"]
+[ext_resource type="PackedScene" uid="uid://ccle7xucokbp7" path="res://Assets/Decorations/DeskChair.glb" id="29_p7p4e"]
 [ext_resource type="Resource" uid="uid://co8ja4wiyrya1" path="res://tasks/tasks/pickup_document.tres" id="30_2aps5"]
 [ext_resource type="PackedScene" uid="uid://cgqa2lmah1lbu" path="res://Assets/Decorations/Gurney2.glb" id="30_j4o43"]
 [ext_resource type="Resource" uid="uid://6pwa6miwmkli" path="res://tasks/tasks/escape_with_documents.tres" id="31_oldfm"]
@@ -46,6 +47,8 @@
 [ext_resource type="PackedScene" uid="uid://bvpla1b4kbr4t" path="res://Assets/Decorations/Bed1.glb" id="38_i473s"]
 [ext_resource type="PackedScene" uid="uid://cfr78n4gdhrwm" path="res://Assets/Map/Map.StraightHall-col.glb" id="40_j4o43"]
 [ext_resource type="PackedScene" uid="uid://dgtwp2dxd3ooi" path="res://Assets/Map/Map.SmallRoom-col.glb" id="41_j4o43"]
+[ext_resource type="PackedScene" uid="uid://bs45nr460ofx3" path="res://Assets/Decorations/SurgeryLight.glb" id="41_tibhs"]
+[ext_resource type="PackedScene" uid="uid://85lojrp77vs6" path="res://Assets/Decorations/DeadTable.glb" id="49_tibhs"]
 
 [node name="TestMap1" type="Node3D" unique_id=1315758349]
 
@@ -234,6 +237,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.82
 
 [node name="CoatHanger3" parent="MapSegments/Map_MediumRoom-col2" unique_id=257201604 instance=ExtResource("19_1qhnv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2117934, 0.008785248, -2.0107918)
+
+[node name="DeskChair" parent="MapSegments/Map_MediumRoom-col2" unique_id=400938985 instance=ExtResource("29_p7p4e")]
+transform = Transform3D(0.075878054, 0, -0.494209, 0, 0.5, 0, 0.494209, 0, 0.075878054, -2.5109215, 0.4340558, -1.5349388)
 
 [node name="Map_OperatingRooms-col2" parent="MapSegments" unique_id=392701293 instance=ExtResource("19_oldfm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.233227, 0, -3.0426354)
@@ -424,6 +430,9 @@ transform = Transform3D(-0.0051541743, 0, 0.008569392, 0, 0.01, 0, -0.008569392,
 [node name="BunkerDoor(BottomLeft)" parent="MapSegments/Map_OperatingRooms-col2" unique_id=1160988113 instance=ExtResource("4_6nvh2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1697044, 0.99992365, 2.8985834)
 
+[node name="SurgeryLight" parent="MapSegments/Map_OperatingRooms-col2" unique_id=1584528025 instance=ExtResource("41_tibhs")]
+transform = Transform3D(-0.47798553, 0, -0.8783678, 0, 1, 0, 0.8783678, 0, -0.47798553, 7.1175346, 0.7798091, -6.384585)
+
 [node name="Hallways" type="Node3D" parent="MapSegments" unique_id=1639831172]
 
 [node name="Map_StraightHall(West)" parent="MapSegments/Hallways" unique_id=190754321 instance=ExtResource("40_j4o43")]
@@ -518,3 +527,6 @@ light_energy = 1.071
 distance_fade_enabled = true
 distance_fade_begin = 7.0
 omni_range = 7.0218453
+
+[node name="DeadTable" parent="." unique_id=756724169 instance=ExtResource("49_tibhs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.536217, 0.3108571, -11.121695)
