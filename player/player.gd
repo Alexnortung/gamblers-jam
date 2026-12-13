@@ -7,7 +7,7 @@ enum Hand {
 }
 
 # How fast the player moves in meters per second.
-@export var SPEED = 2.5 # 1.4 is approximately 5km/h so it should be pretty natural walking speed. But for testing, lets have it a bit higher
+@export var SPEED = 3.5 # 1.4 is approximately 5km/h so it should be pretty natural walking speed. But for testing, lets have it a bit higher
 @export var JUMP_VELOCITY = 4.5
 @export var mouse_sensitivity = 0.0005
 
