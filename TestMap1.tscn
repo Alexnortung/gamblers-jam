@@ -44,6 +44,7 @@
 [ext_resource type="PackedScene" uid="uid://ly4e0dcgjhhm" path="res://Assets/Decorations/Berrel1.glb" id="36_jmx1j"]
 [ext_resource type="PackedScene" uid="uid://bvpla1b4kbr4t" path="res://Assets/Decorations/Bed1.glb" id="38_i473s"]
 [ext_resource type="PackedScene" uid="uid://cfr78n4gdhrwm" path="res://Assets/Map/Map.StraightHall-col.glb" id="40_j4o43"]
+[ext_resource type="PackedScene" uid="uid://dgtwp2dxd3ooi" path="res://Assets/Map/Map.SmallRoom-col.glb" id="41_j4o43"]
 
 [node name="TestMap1" type="Node3D" unique_id=1315758349]
 
@@ -373,23 +374,35 @@ transform = Transform3D(-0.0051541743, 0, 0.008569392, 0, 0.01, 0, -0.008569392,
 
 [node name="Hallways" type="Node3D" parent="MapSegments" unique_id=1639831172]
 
-[node name="Map_HallwayBend-col2" parent="MapSegments/Hallways" unique_id=296851950 instance=ExtResource("9_fhwba")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25.824345, 0, -4.0871606)
+[node name="Map_StraightHall(West)" parent="MapSegments/Hallways" unique_id=190754321 instance=ExtResource("40_j4o43")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -36.449673, 0, -14.558113)
 
-[node name="Map_HallwayBend-col3" parent="MapSegments/Hallways" unique_id=509597920 instance=ExtResource("9_fhwba")]
+[node name="Map_HallwayBend(EastBottom)" parent="MapSegments/Hallways" unique_id=296851950 instance=ExtResource("9_fhwba")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25.891758, 0, -4.0871606)
+
+[node name="Map_HallwayBend(West)" parent="MapSegments/Hallways" unique_id=509597920 instance=ExtResource("9_fhwba")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -35.307007, 0, -4.0764446)
 
-[node name="Map_StraightHall-col2" parent="MapSegments/Hallways" unique_id=1951785115 instance=ExtResource("40_j4o43")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 26.960848, 0, -12.962537)
+[node name="Map_StraightHall(EastBottom)" parent="MapSegments/Hallways" unique_id=1951785115 instance=ExtResource("40_j4o43")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 27.028261, 0, -14.027009)
 
-[node name="Map_StraightHall-col3" parent="MapSegments/Hallways" unique_id=904706790 instance=ExtResource("40_j4o43")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 26.957674, 9.536743e-07, -23.098402)
+[node name="Map_StraightHall(EastTop)" parent="MapSegments/Hallways" unique_id=904706790 instance=ExtResource("40_j4o43")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.025087, 9.536743e-07, -24.991957)
 
-[node name="Map_HallwayBend-col4" parent="MapSegments/Hallways" unique_id=719747943 instance=ExtResource("9_fhwba")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25.80805, 9.536743e-07, -32.6438)
+[node name="Map_HallwayBend(EastTop)" parent="MapSegments/Hallways" unique_id=719747943 instance=ExtResource("9_fhwba")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25.875463, 9.536743e-07, -34.79676)
 
-[node name="Map_StraightHall-col2" parent="MapSegments" unique_id=190754321 instance=ExtResource("40_j4o43")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -36.449673, 0, -14.558113)
+[node name="Map_StraightHall-col2" parent="MapSegments/Hallways" unique_id=1081445080 instance=ExtResource("40_j4o43")]
+transform = Transform3D(0.8698705, 0, 0, 0, 1, 0, 0, 0, 1, 17.90455, 0, -35.93913)
+
+[node name="Map_StraightHall-col3" parent="MapSegments/Hallways" unique_id=140687277 instance=ExtResource("40_j4o43")]
+transform = Transform3D(0.5833602, 0, 0, 0, 1, 0, 0, 0, 1, -16.7737, 0, -35.93913)
+
+[node name="Map_SmallRoom(Right)" parent="MapSegments" unique_id=449068617 instance=ExtResource("41_j4o43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.142378, 0, -45.36728)
+
+[node name="Map_SmallRoom(Left)" parent="MapSegments" unique_id=149887030 instance=ExtResource("41_j4o43")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.134018, 0, -26.499678)
 
 [node name="TaskManager" type="Node" parent="." unique_id=971580511]
 script = ExtResource("28_he8n3")
