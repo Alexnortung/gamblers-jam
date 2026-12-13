@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://caf30ow2cukq1"
-path="res://.godot/imported/Map.StraightHall.glb-e81c870ae23dbfefc3b820b6526b582a.scn"
+uid="uid://dd03xen3lnt3s"
+path="res://.godot/imported/Map.HallwayBend-col.glb-7ee88d86b78f209d564c39163e08122d.scn"
 
 [deps]
 
-source_file="res://Assets/Map/Map.StraightHall.glb"
-dest_files=["res://.godot/imported/Map.StraightHall.glb-e81c870ae23dbfefc3b820b6526b582a.scn"]
+source_file="res://Assets/Map/Map.HallwayBend-col.glb"
+dest_files=["res://.godot/imported/Map.HallwayBend-col.glb-7ee88d86b78f209d564c39163e08122d.scn"]
 
 [params]
 

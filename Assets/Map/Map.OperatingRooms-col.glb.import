@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cqcxli6e5ilsx"
-path="res://.godot/imported/Map.SpawnRoom.glb-0b76540be84f0a747bd0f815ea3e9ac6.scn"
+uid="uid://cg2fpv75n66wn"
+path="res://.godot/imported/Map.OperatingRooms-col.glb-6d68cd9f2679857d7a2d23855341fe1b.scn"
 
 [deps]
 
-source_file="res://Assets/Map/Map.SpawnRoom.glb"
-dest_files=["res://.godot/imported/Map.SpawnRoom.glb-0b76540be84f0a747bd0f815ea3e9ac6.scn"]
+source_file="res://Assets/Map/Map.OperatingRooms-col.glb"
+dest_files=["res://.godot/imported/Map.OperatingRooms-col.glb-6d68cd9f2679857d7a2d23855341fe1b.scn"]
 
 [params]
 

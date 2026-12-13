@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://8nxf8td70muk"
-path="res://.godot/imported/Map.HallwayBend.glb-ba259da04e202831890cd353263f5c81.scn"
+uid="uid://dgtwp2dxd3ooi"
+path="res://.godot/imported/Map.SmallRoom-col.glb-630f26a73ddaeda51f73e2ae582223f3.scn"
 
 [deps]
 
-source_file="res://Assets/Map/Map.HallwayBend.glb"
-dest_files=["res://.godot/imported/Map.HallwayBend.glb-ba259da04e202831890cd353263f5c81.scn"]
+source_file="res://Assets/Map/Map.SmallRoom-col.glb"
+dest_files=["res://.godot/imported/Map.SmallRoom-col.glb-630f26a73ddaeda51f73e2ae582223f3.scn"]
 
 [params]
 

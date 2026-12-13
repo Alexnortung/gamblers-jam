@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bvoriqfhn3f0s"
-path="res://.godot/imported/Map.MediumRoom.glb-50caf9f71d2d9dbfc5c9bc0975d956ec.scn"
+uid="uid://tdrgyqvww537"
+path="res://.godot/imported/Map.BigRoom-col.glb-a7f9c8074f47a2043e2f718be61e6ce5.scn"
 
 [deps]
 
-source_file="res://Assets/Map/Map.MediumRoom.glb"
-dest_files=["res://.godot/imported/Map.MediumRoom.glb-50caf9f71d2d9dbfc5c9bc0975d956ec.scn"]
+source_file="res://Assets/Map/Map.BigRoom-col.glb"
+dest_files=["res://.godot/imported/Map.BigRoom-col.glb-a7f9c8074f47a2043e2f718be61e6ce5.scn"]
 
 [params]
 

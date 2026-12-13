@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cbuje5yrp0wmr"
-path="res://.godot/imported/Map.SmallRoom1.glb-5650ddf75df156e127af6e9faa162ea7.scn"
+uid="uid://cfr78n4gdhrwm"
+path="res://.godot/imported/Map.StraightHall-col.glb-e24785c64c46cb4141c7dfe2f28f3d5a.scn"
 
 [deps]
 
-source_file="res://Assets/Map/Map.SmallRoom1.glb"
-dest_files=["res://.godot/imported/Map.SmallRoom1.glb-5650ddf75df156e127af6e9faa162ea7.scn"]
+source_file="res://Assets/Map/Map.StraightHall-col.glb"
+dest_files=["res://.godot/imported/Map.StraightHall-col.glb-e24785c64c46cb4141c7dfe2f28f3d5a.scn"]
 
 [params]
 
