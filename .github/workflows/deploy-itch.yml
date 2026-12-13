@@ -50,8 +50,8 @@ jobs:
           chmod +x butler
 
       # 7. Upload to itch.io
-      # - name: Deploy to itch.io
-      #   env:
-      #     BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
-      #   run: |
-      #     ./butler push build "${{ vars.ITCH_TARGET }}:html5"
+      - name: Deploy to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          ./butler push build "${{ vars.ITCH_TARGET }}:html5"
