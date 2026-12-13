@@ -4,9 +4,9 @@ extends Node3D
 @export var Ditems_need_spawning: Array[PackedScene] = []
 #Reference of the nodes holding the marker3D's
 #G=Generator, F=Fuel, D=Document
-@onready var Gspawn_container: Node3D = $GeneratorSpawns
-@onready var Fspawn_container: Node3D = $FuelSpawns
-@onready var Dspawn_container: Node3D = $DocumentSpawns
+@onready var generator_spawns: Node3D = $"."
+@onready var fuel_spawns: Node3D = $"../FuelSpawns"
+@onready var document_spawns: Node3D = $"../DocumentSpawns"
 
 
 # Called when the node enters the scene tree for the first time.
@@ -19,7 +19,7 @@ func _ready() -> void:
 #Item spawn function
 func Grandom_spawn() -> void:
 	#Pull "Marker3D" from spawnpoint parrents
-	var Gspawn: Array[Node] = Gspawn_container.get_children()
+	var Gspawn: Array[Node] = generator_spawns.get_children()
 	#Verify available spawns
 	if Gspawn.size() < Gitems_need_spawning.size():
 		push_warning("There isn't enough spawnpoints for all items!")
@@ -42,7 +42,7 @@ func Grandom_spawn() -> void:
 	
 func Frandom_spawn() -> void:
 	#Pull "Marker3D" from spawnpoint parrents
-	var Fspawn: Array[Node] = Fspawn_container.get_children()
+	var Fspawn: Array[Node] = fuel_spawns.get_children()
 	#Verify available spawns
 	if Fspawn.size() < Fitems_need_spawning.size():
 		push_warning("There isn't enough spawnpoints for all items!")
@@ -63,7 +63,7 @@ func Frandom_spawn() -> void:
 
 func Drandom_spawn() -> void:
 	#Pull "Marker3D" from spawnpoint parrents
-	var Dspawn: Array[Node] = Dspawn_container.get_children()
+	var Dspawn: Array[Node] = document_spawns.get_children()
 	#Verify available spawns
 	if Dspawn.size() < Ditems_need_spawning.size():
 		push_warning("There isn't enough spawnpoints for all items!")
