@@ -28,13 +28,14 @@
 [ext_resource type="Resource" uid="uid://bj04siesihllx" path="res://tasks/tasks/fuel_generator.tres" id="40_0fav5"]
 [ext_resource type="PackedScene" uid="uid://cfr78n4gdhrwm" path="res://Assets/Map/Map.StraightHall-col.glb" id="40_j4o43"]
 [ext_resource type="PackedScene" uid="uid://dgtwp2dxd3ooi" path="res://Assets/Map/Map.SmallRoom-col.glb" id="41_j4o43"]
+[ext_resource type="PackedScene" uid="uid://dy7vhvu3occn1" path="res://structures/generator/generator.tscn" id="42_0fav5"]
+[ext_resource type="PackedScene" uid="uid://b1tw7if3e0ml7" path="res://item/fuel/fuel.tscn" id="42_j4o43"]
 [ext_resource type="PackedScene" uid="uid://gvsjwsoo353i" path="res://Assets/Decorations/Poster3Ripped.glb" id="43_2yya2"]
+[ext_resource type="PackedScene" uid="uid://6lj0doa6u8fn" path="res://item/document/document.tscn" id="44_0fav5"]
 [ext_resource type="PackedScene" uid="uid://cjlna1c16uttf" path="res://Assets/Decorations/WoodenCrate.glb" id="44_qt1sk"]
 >>>>>>> e6f72f56b5b4b8b2549f8514fcd3415c875f894e
 [ext_resource type="PackedScene" uid="uid://ci06c1t75xpxu" path="res://structures/map_segments/spawn_room.tscn" id="51_8apfn"]
 [ext_resource type="Script" uid="uid://d0ovg3xkutpm" path="res://itemSpawn.gd" id="59_jb1f2"]
-[ext_resource type="PackedScene" uid="uid://gh7kihbb42hi" path="res://structures/jerry_can.tscn" id="60_6wauf"]
-[ext_resource type="PackedScene" uid="uid://dt8lkq441pdji" path="res://structures/document.tscn" id="61_m8cq0"]
 [ext_resource type="PackedScene" uid="uid://btp2w14llvsr6" path="res://enemies/answang/answang.tscn" id="62_73fd7"]
 [ext_resource type="NavigationMesh" uid="uid://ccmr7j4n4jibo" path="res://nav/test_map_nav.tres" id="63_navmesh"]
 
@@ -158,6 +159,7 @@ omni_range = 7.0218453
 
 [node name="GeneratorSpawns" type="Node3D" parent="." unique_id=1189915449]
 script = ExtResource("59_jb1f2")
+Gitems_need_spawning = Array[PackedScene]([ExtResource("42_0fav5")])
 
 [node name="BarracksSpawn" type="Marker3D" parent="GeneratorSpawns" unique_id=1619864637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.970142, 0.0075427145, -31.161215)
@@ -170,7 +172,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.496742, 0.0075427145, -20
 
 [node name="FuelSpawns" type="Node3D" parent="." unique_id=802981231]
 script = ExtResource("59_jb1f2")
-Fitems_need_spawning = Array[PackedScene]([ExtResource("60_6wauf")])
+Fitems_need_spawning = Array[PackedScene]([ExtResource("42_j4o43")])
 
 [node name="BathroomSpawn" type="Marker3D" parent="FuelSpawns" unique_id=1390969230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6240013, 0.11658335, -28.25671)
@@ -186,10 +188,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.655064, 0.29369342, -40.3
 
 [node name="DocumentSpawns" type="Node3D" parent="." unique_id=665120224]
 script = ExtResource("59_jb1f2")
-Ditems_need_spawning = Array[PackedScene]([ExtResource("61_m8cq0")])
+Ditems_need_spawning = Array[PackedScene]([ExtResource("44_0fav5")])
 
 [node name="OfficeSpawn1" type="Marker3D" parent="DocumentSpawns" unique_id=815901652]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.525859, 0.8710018, -10.633864)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.525859, 0.9937143, -10.633864)
 
 [node name="OfficeSpawn2" type="Marker3D" parent="DocumentSpawns" unique_id=2106394549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.699152, 0.8710018, -14.484731)
