@@ -3,3 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bqdyr4tu0jx6c" path="res://Assets/Decorations/JerryCan.glb" id="1_ne131"]
 
 [node name="JerryCan" unique_id=159648369 instance=ExtResource("1_ne131")]
+
+[node name="Object_2" parent="." index="0" unique_id=1715481193]
+transform = Transform3D(0.08, 0, 0, 0, -3.496911e-09, 0.08, 0, -0.08, -3.496911e-09, 0, 0, 0)

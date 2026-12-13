@@ -165,16 +165,16 @@ script = ExtResource("59_jb1f2")
 Fitems_need_spawning = Array[PackedScene]([ExtResource("42_j4o43")])
 
 [node name="BathroomSpawn" type="Marker3D" parent="FuelSpawns" unique_id=1390969230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6240013, 0.11658335, -28.25671)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -2.6240013, 0.11658335, -28.25671)
 
 [node name="KitchenSpawn" type="Marker3D" parent="FuelSpawns" unique_id=1846774277]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.750777, 0.11658335, -49.18198)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 10.750777, 0.11658335, -49.18198)
 
 [node name="EastHallSpawn" type="Marker3D" parent="FuelSpawns" unique_id=1998131993]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.016535, 0.11658335, -24.910603)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 29.016535, 0.11658335, -24.910603)
 
 [node name="BarracksSpawn" type="Marker3D" parent="FuelSpawns" unique_id=18978338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.655064, 0.29369342, -40.32062)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -36.655064, 0.29369342, -40.32062)
 
 [node name="DocumentSpawns" type="Node3D" parent="." unique_id=665120224]
 script = ExtResource("59_jb1f2")
